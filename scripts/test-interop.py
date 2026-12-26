@@ -5,10 +5,12 @@ This is a conformance/test tool, not a production importer or identity verifier.
 It checks transport, canonical bytes, content hashes, references and decision
 unions; it does not render photos, validate full inspection semantics or sign.
 """
+import base64
 import hashlib
 import io
 import json
 import re
+import struct
 import unittest
 import uuid
 import zipfile
@@ -98,6 +100,72 @@ def decrypt_envelope(raw, password):
     return AESGCM(key).decrypt(header[25:37], ciphertext, header)
 
 
+# Closed v3 shape. Keep independent of Kotlin to detect accidental drift.
+def shape(value, required, optional=None):
+    optional = optional or {}
+    require(type(value) is dict and required.keys() <= value.keys()
+            and value.keys() <= (required | optional).keys(), "missing or unsupported v3 field")
+    for key, expected in (required | optional).items():
+        if key in value:
+            permitted = expected if type(expected) is tuple else (expected,)
+            require(type(value[key]) in permitted, "invalid field type: " + key)
+
+
+def strings(names):
+    return dict.fromkeys(names.split(), str)
+
+
+def v3_shape(manifest, document, parties, signatures):
+    def photos(values):
+        for photo in values:
+            shape(photo, strings("id path sha256 addedAt"), {"captureMetadata": (str, type(None))})
+
+    def inspection(i):
+        shape(i, strings("id propertyId kind propertyName address owner tenant createdAt")
+              | {"rooms": list, "records": list}, strings("observedDate"))
+        for r in i["rooms"]:
+            shape(r, strings("id sourceId kind name") | {"items": list})
+            for t in r["items"]:
+                shape(t, strings("id logicalId kind name condition comment damageSize repairCost repairDue repairStatus")
+                      | {"needsRepair": bool, "photos": list})
+                photos(t["photos"])
+        for r in i["records"]:
+            shape(r, strings("id logicalId category label identifier issued returned reading unit quantity condition note"),
+                  strings("recordDate") | {"inventory": dict, "photos": list})
+            if "photos" in r:
+                photos(r["photos"])
+            if "inventory" in r:
+                shape(r["inventory"], strings("inventoryKind manufacturer model serialNumber barcode estimatedValue valueCurrency"))
+
+    shape(manifest, strings("documentId contentSha256 createdAt title lifecycle documentType") |
+          {"formatVersion": int, "revision": int, "ready": bool, "sent": bool}, strings("recipientId"))
+    shape(document, {"signingPolicy": str, "inspection": dict, "baseline": (dict, type(None)),
+                     "attachments": list, "annotations": list, "history": list}, {"leaseAgreement": dict})
+    inspection(document["inspection"])
+    if document["baseline"] is not None:
+        inspection(document["baseline"])
+    for a in document["attachments"]:
+        shape(a, strings("path sha256"), strings("id name mimeType"))
+    for a in document["annotations"]:
+        if "photoId" in a:
+            shape(a, strings("path sha256 photoId sourceSha256") | {"marks": list})
+            for m in a["marks"]:
+                shape(m, strings("kind color text") | {"points": list})
+        else:
+            shape(a, strings("path sha256"))
+    for event in document["history"]:
+        shape(event, strings("id at action") | {"parentSha256": (str, type(None))}, {"targetId": (str, type(None))})
+    if "leaseAgreement" in document:
+        shape(document["leaseAgreement"], strings("propertyType area ownerContact tenantContact start end rent currency deposit payment utilities termination terms"))
+    shape(parties, {"participants": list})
+    for p in parties["participants"]:
+        shape(p, strings("id name role customRole"))
+    shape(signatures, {"decisions": list})
+    for d in signatures["decisions"]:
+        shape(d, strings("id participantId documentId contentSha256 decision at reason deviceTag") |
+              {"revision": int, "acknowledged": bool, "path": (str, type(None)), "sha256": (str, type(None))})
+
+
 def read_package(source):
     """Read plain ZIP fixtures with bounds and CRC checks, never extract to disk."""
     with zipfile.ZipFile(source) as archive:
@@ -145,6 +213,7 @@ def read_package(source):
     require(manifest["lifecycle"] in ("ACTIVE", "ANNULLED", "ARCHIVED"), "lifecycle")
     require(manifest["title"] == document["inspection"]["propertyName"], "title mismatch")
     if version == 3:
+        v3_shape(manifest, document, parties, signatures)
         require(document.get("signingPolicy") == "ONE_DEVICE_PER_PARTICIPANT", "signing policy")
         require(manifest["documentType"] == ("LEASE" if "leaseAgreement" in document else "INSPECTION"), "document type")
         if "recipientId" in manifest:
@@ -267,6 +336,50 @@ class InteropTests(unittest.TestCase):
             with self.assertRaises(InvalidTag):
                 decrypt_envelope(bytes(changed), password)
 
+    def test_rentback_v4_independent_vector(self):
+        vector = json.loads((FIXTURES/"rentback-v4-vector.json").read_text(encoding="utf-8"))
+        raw = base64.b64decode(vector["encryptedBase64"])
+        def decrypt_backup(data, password):
+            require(data.startswith(b"RENTBACK1") and len(data) >= 33, "backup header")
+            header = data[:33]
+            key = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), header[9:25], 600000, 32)
+            pos, index = 33, 0
+            output = bytearray()
+            while True:
+                require(pos + 4 <= len(data), "missing final frame")
+                size_bytes = data[pos:pos+4]
+                size, = struct.unpack(">I", size_bytes)
+                require(size <= 1 << 20 and pos+20+size <= len(data), "invalid frame size")
+                seq = struct.pack(">I", index)
+                clear = AESGCM(key).decrypt(header[25:33]+seq, data[pos+4:pos+20+size], header+seq+size_bytes)
+                pos += 20+size
+                index += 1
+                if size == 0:
+                    require(pos == len(data), "trailing bytes")
+                    return bytes(output)
+                output.extend(clear)
+                require(len(output) <= 2 << 30, "backup size limit")
+
+        plain = decrypt_backup(raw, vector["password"])
+        self.assertEqual(digest(plain), vector["plainSha256"])
+        with zipfile.ZipFile(io.BytesIO(plain)) as archive:
+            data = archive.read("data.json")
+            manifest = json.loads(archive.read("manifest.json"))
+            self.assertEqual(manifest, dict(version=4, dataSha256=digest(data), dataSize=len(data), files=[]))
+            tables = json.loads(data)["tables"]
+            self.assertEqual(tables["properties"][0]["id"], vector["propertyId"])
+            self.assertEqual(tables["inspection_templates"][0]["id"], vector["templateId"])
+        with self.assertRaises(ValueError):
+            decrypt_backup(raw[:-20], vector["password"])
+        with self.assertRaises(ValueError):
+            decrypt_backup(raw+b"x", vector["password"])
+        with self.assertRaises(InvalidTag):
+            decrypt_backup(raw, "incorrect password")
+        changed = bytearray(raw)
+        changed[40] ^= 1
+        with self.assertRaises(InvalidTag):
+            decrypt_backup(bytes(changed), vector["password"])
+
     def test_noncanonical(self):
         for raw in [b'{"a":1,"a":1}', b'{"a":1.0}', b'{"a":-0}', b'{"a": 1}',
                     b'{"a":"\\n"}', b'{"a":"\\ud800"}', b'{"a":"\xff"}',
@@ -274,6 +387,33 @@ class InteropTests(unittest.TestCase):
             with self.subTest(raw=raw):
                 with self.assertRaises(ValueError):
                     parse(raw)
+
+    def test_rehashed_unknown_signed_fields(self):
+        for kind in ("unknown_document", "unknown_item", "wrong_type", "unknown_participant"):
+            with zipfile.ZipFile(FIXTURES/"v3-tenant-invitation.rentpdf") as z:
+                files = {name: z.read(name) for name in z.namelist()}
+            m, d, p = [parse(files[name + ".json"]) for name in ("manifest", "document", "participants")]
+            item = d["inspection"]["rooms"][0]["items"][0]
+            if kind == "unknown_document":
+                d["newTerms"] = "Unrecognized obligation"
+            elif kind == "unknown_item":
+                item["futureObligation"] = "Unrecognized obligation"
+            elif kind == "wrong_type":
+                item["comment"] = 10
+            else:
+                p["participants"][0]["additionalConsent"] = True
+            m["contentSha256"] = digest(encode(dict(documentId=m["documentId"], revision=m["revision"],
+                                                      document=d, participants=p)))
+            files.update({"manifest.json": encode(m), "document.json": encode(d), "participants.json": encode(p)})
+            files["checksums.json"] = encode(dict(files={n: digest(v) for n,v in files.items() if n != "checksums.json"}))
+            output = io.BytesIO()
+            with zipfile.ZipFile(output, "w") as archive:
+                for name, value in files.items():
+                    archive.writestr(name, value)
+            output.seek(0)
+            with self.subTest(kind=kind):
+                with self.assertRaises(ValueError):
+                    read_package(output)
 
     def test_corruption_and_path_traversal(self):
         with zipfile.ZipFile(FIXTURES/"v3-tenant-invitation.rentpdf") as z:

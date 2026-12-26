@@ -316,7 +316,8 @@ class PortableSession(val stage:File,var manifest:JSONObject,var document:JSONOb
     }
     /** Reject ambiguity, never overwrite a local decision or discard an already received signature. */
     fun merge(other:PortableSession){
-        if(id!=other.id||revision!=other.revision||hash!=other.hash)throw ExchangeConflict("Different revision or content")
+        if(id!=other.id||revision!=other.revision||hash!=other.hash||manifest.getInt("formatVersion")!=other.manifest.getInt("formatVersion"))
+            throw ExchangeConflict("Different format version, revision or content")
         if(manifest.text("lifecycle")!=other.manifest.text("lifecycle")&&(closed||other.closed))throw ExchangeConflict("Lifecycle conflict")
         val existing=signed.associateBy{it.id("participantId")}
         other.signed.forEach{incoming->existing[incoming.id("participantId")]?.let{
@@ -407,6 +408,8 @@ object Container {
     }
     fun validate(s:PortableSession){
         require(s.manifest.get("formatVersion") in setOf(1,2,3)&&s.manifest.get("revision") is Int&&s.revision>=1&&s.revision<1000000)
+        // Validate the full v3 shape before decoding or presenting content to a signer.
+        if(s.devicePolicy)PortableSchema.validate(s)
         s.id;iso(s.manifest.text("createdAt"));require(sha(s.hash)==s.contentHash())
         require(s.title==s.manifest.text("title"))
         require(s.manifest.text("lifecycle") in setOf("ACTIVE","ARCHIVED","ANNULLED"))

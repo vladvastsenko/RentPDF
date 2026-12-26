@@ -119,3 +119,52 @@ The independently generated fixtures under `docs/fixtures` are:
 Regenerate with `python3 scripts/generate-v3-fixtures.py`. Fixture data is
 synthetic, including device tags and signature images. Real Android-to-iOS
 interchange needs a future Swift implementation and physical-device tests.
+
+
+## Closed v3 schema and subsequent versions
+
+v3 readers must validate the supported object shape and exact scalar types
+before presenting content for signature. The supported fields are those emitted
+by the reference encoders (see Snapshot, LeaseTerms, PortableSchema and
+fixtures). Unknown fields in a v3 manifest, document, participant, decision,
+inspection, room, item, record, asset, mark or history object are rejected,
+even if all checksums are recalculated. The version-1/2 legacy reader keeps
+historical behavior; old files are not retroactively rewritten. A legacy
+document containing an extension unsupported in v3 must be explicitly
+reviewed and recreated in a supported version, never silently dropped or
+signed as though the new field had been understood.
+
+To keep the wire contract implementable independently, the exact known fields
+are listed below. All values are strings unless stated otherwise. Brackets
+indicate optional fields, not part of the name. Nullability is explicit.
+
+- Manifest: documentId, contentSha256, createdAt, title, lifecycle,
+  documentType, formatVersion (integer), revision (integer), ready/sent
+  (boolean), [recipientId].
+- Document: signingPolicy, inspection (object), baseline (object/null),
+  attachments/annotations/history (arrays), [leaseAgreement] (object).
+- Inspection: id, propertyId, kind, propertyName, address, owner, tenant,
+  createdAt, rooms/records (arrays), [observedDate].
+- Room: id, sourceId, kind, name, items (array).
+- Item: id, logicalId, kind, name, condition, comment, damageSize, repairCost,
+  repairDue, repairStatus, needsRepair (boolean), photos (array).
+- Record: id, logicalId, category, label, identifier, issued, returned,
+  reading, unit, quantity, condition, note, [recordDate], [inventory]
+  (object per v2), [photos] (array).
+- Photo: id, path, sha256, addedAt, [captureMetadata] (string/null).
+- Attachment: path, sha256, [id], [name], [mimeType].
+- Unlinked annotation: path, sha256. Linked annotation: path, sha256,
+  photoId, sourceSha256, marks (array). Each mark: kind, color, text,
+  points (array of integer pairs).
+- History: id, at, action, parentSha256 (string/null), [targetId] (string/null).
+- Participants root: participants (array); each id, name, role, customRole.
+- Decisions root: decisions (array); each id, participantId, documentId,
+  contentSha256, decision, at, reason, deviceTag, revision (integer),
+  acknowledged (boolean), path/sha256 (string/null).
+- Lease: the thirteen exact string keys in the table above.
+
+A merge also requires the same formatVersion. The Android importer recovers
+its local participant reservation from an imported own-tag decision only if
+consistent with any existing reservation; a mismatching participant is
+rejected. Filename codes are a usability aid only; canonical document and
+participant UUIDs are authoritative.

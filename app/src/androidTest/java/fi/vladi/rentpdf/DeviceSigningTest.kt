@@ -78,6 +78,12 @@ class DeviceSigningTest{
                 s.prepare();val owner=s.parties.first().id("id");val tenant=s.parties.last().id("id")
                 val l=Labels(localizedContext(ctx,"ru"))
                 assertTrue(l.exchangeName(s,tenant).contains("Арендатор",ignoreCase=true))
+                val encryptedName=l.exchangeName(s,tenant,true)
+                assertTrue(encryptedName.contains("Арендатор",ignoreCase=true))
+                assertFalse(encryptedName.contains(property.address))
+                assertFalse(encryptedName.contains(property.tenant))
+                assertTrue(l.exchangeName(s,tenant).toByteArray(Charsets.UTF_8).size<=200)
+                assertNotEquals(l.exchangeName(s,owner),l.exchangeName(s,tenant))
                 store.save(slot,s)
                 val invite=store.shareCopy(slot,l.exchangeName(s,tenant),tenant)
                 outgoing=invite.parentFile
@@ -101,6 +107,43 @@ class DeviceSigningTest{
                 assertFalse(s.canDecide(s.parties.last().id("id")))
             }
         }finally{store.saved(slot).delete();revisionSlot?.let{store.saved(it).delete()};outgoing?.deleteRecursively()}
+    }
+    @Test fun importedDecisionCannotClaimAnotherParticipantWithLocalTag(){
+        val store=ExchangeStore(ctx)
+        val p=Property(name="Role test",address="Example 99",owner="Owner",tenant="Tenant")
+        val i=Inspection(propertyId=p.id,kind="MOVE_IN",propertyName=p.name,address=p.address,owner=p.owner,tenant=p.tenant)
+        val slot=store.create(InspectionDetails(i,emptyList(),emptyList(),emptyList()),null,PhotoStore(ctx))
+        try{
+            store.open(slot).useClose{s->
+                s.prepare()
+                val owner=s.parties.first().id("id")
+                val tenant=s.parties.last().id("id")
+                s.sign(owner,ink,true);store.save(slot,s)
+                // A file can be structurally valid but still contradict the local reservation.
+                s.signed.single().put("participantId",tenant)
+                val incoming=ByteArrayOutputStream().also{Container.write(s,it)}.toByteArray()
+                assertThrows(IllegalStateException::class.java){store.import(incoming.inputStream())}
+                store.open(slot).useClose{saved->
+                    assertEquals(owner,saved.signed.single().id("participantId"))
+                    assertFalse(saved.canDecide(tenant))
+                }
+            }
+        }finally{store.saved(slot).delete()}
+    }
+    @Test fun v3RefusesUnknownSignedFieldsEvenWithValidContentHash(){
+        val s=fixture("v3-tenant-invitation.rentpdf")
+        try{
+            val inspection=s.document.getJSONObject("inspection")
+            val item=inspection.getJSONArray("rooms").getJSONObject(0).getJSONArray("items").getJSONObject(0)
+            item.put("futureObligation","Unrecognized signing term")
+            s.rehash()
+            assertEquals(s.hash,s.contentHash())
+            assertThrows(IllegalArgumentException::class.java){Container.validate(s)}
+            item.remove("futureObligation")
+            item.put("comment",10)
+            s.rehash()
+            assertThrows(IllegalArgumentException::class.java){Container.validate(s)}
+        }finally{s.close()}
     }
     @Test fun leasePremiumCreationFreeSigningAndFinalPdf()=runBlocking{
         val store=ExchangeStore(ctx)

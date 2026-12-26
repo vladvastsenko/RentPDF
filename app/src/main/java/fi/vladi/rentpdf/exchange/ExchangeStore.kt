@@ -27,7 +27,7 @@ class ExchangeStore(context:Context){
     }
     /** Each export is an immutable new cache file, with a friendly basename. */
     fun shareCopy(slot:String,name:String,recipient:String?=null,password:String?=null):File{
-        require(name.endsWith(".rentpdf")&&name==File(name).name&&name.length<=200)
+        require(name.endsWith(".rentpdf")&&name==File(name).name&&name.toByteArray(Charsets.UTF_8).size<=200)
         val folder=File(outgoing,newId()).apply{check(mkdir())}
         val out=File(folder,name)
         val s=open(slot)
@@ -72,7 +72,9 @@ class ExchangeStore(context:Context){
         try{
             val binding=devices.forDocument(s.id)
             s.useDevice(binding)
-            s.localDecision?.let{if(binding.participant()==null)binding.claim(it.id("participantId"))}
+            // Recover the role after local data loss, but never accept a decision
+            // bearing our own tag for a different already-reserved participant.
+            s.localDecision?.let{binding.claim(it.id("participantId"))}
             return s
         }catch(t:Throwable){s.close();throw t}
     }

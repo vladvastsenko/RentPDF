@@ -127,14 +127,23 @@ The format and fixtures are platform-neutral for later Swift/iOS or desktop
 implementations. Device separation is a client-side offline restriction,
 not physical-device attestation. No mandatory registration, ads or live payments.
 
-## Cross-platform development
 
-The existing Android 0.7.0 format is preserved. Native Apple development
-starts in `ios/RentPDFCore` with a Swift canonical JSON/hash codec,
-document-scoped device-tag derivation and the compatible encrypted envelope.
-The independent Python suite verifies shared fixtures and malformed packages
-on Windows, macOS and Linux. The cross-platform GitHub Actions workflow also
-runs Swift unit tests and compiles the library for iOS Simulator.
-See [cross-platform implementation and acceptance plan](docs/CROSS-PLATFORM.md).
-The iOS application, full portable importer/signing UI and desktop apps are
-not yet implemented; no physical inter-device compatibility claims are made.
+## 0.7.1 — platform-neutral Android exchange foundation
+
+Android remains the only client under active development. The existing
+RENTPDF v1-v3 and RENTBACK v1-v4 formats, application ID and Room schema are
+preserved. New v3 imports validate a closed supported field schema and exact
+scalar types before presenting content to a signer, so a later client cannot
+add undisplayed material terms without a supported new version. Merges
+require the same wire version; imports cannot contradict a previously bound
+local signing role. Names distinguish the document and participant with
+opaque short codes. Password-protected exports avoid address/person/custom
+role in the filename while preserving generic role and status.
+
+Independent fixtures and tests verify canonical bytes, archive integrity,
+decision conflicts, unknown signed fields, encrypted .rentpdf and the
+multi-frame .rentbackup format on Windows, macOS and Linux. Native iOS,
+desktop and optional web implementation are deferred. See the
+[cross-platform contract and acceptance plan](docs/CROSS-PLATFORM.md).
+Physical cross-OS app signing has not yet been tested. No server, production
+release, billing, ads, or database migration are introduced.

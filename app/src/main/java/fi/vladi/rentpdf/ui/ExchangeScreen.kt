@@ -68,9 +68,15 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         else->statusName(s.status)
     }
     val address=s.current.inspection.address.ifBlank{s.title}
-    return listOfNotNull("RentPDF",safe(address,50),safe(state,40),
-        party?.let{safe(partyRole(it),32)},party?.let{safe(it.text("name"),40)},
-        "r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
+    // A name is a delivery convenience, not document/participant identity.
+    // Short opaque codes distinguish same-name properties and multiple same-role signers.
+    val documentCode=Canonical.hash(s.id.toByteArray(Charsets.UTF_8)).take(8)
+    val partyCode=party?.let{Canonical.hash(it.id("id").toByteArray(Charsets.UTF_8)).take(8)}
+    val role=party?.let{if(encrypted)roleName(PartyRole.valueOf(it.text("role")))else partyRole(it)}
+    // Password protection would be misleading if the basename leaked names/addresses.
+    return listOfNotNull("RentPDF",if(encrypted)null else safe(address,42),safe(state,30),
+        role?.let{safe(it,28)},if(encrypted)null else party?.let{safe(it.text("name"),32)},
+        documentCode,partyCode,"r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
     ).filter{it.isNotBlank()}.joinToString("_")+".rentpdf"
 }
 @Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:()->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},onBusyChange:(Boolean)->Unit={}){

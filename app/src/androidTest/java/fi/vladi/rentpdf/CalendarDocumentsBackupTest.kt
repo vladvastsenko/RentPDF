@@ -16,6 +16,27 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class CalendarDocumentsBackupTest {
+    @Test fun independentlyEncryptedV4BackupRestoresWithoutAndroidDatabase()=runBlocking{
+        val instrumentation=InstrumentationRegistry.getInstrumentation()
+        val ctx=instrumentation.targetContext
+        val dest=Room.inMemoryDatabaseBuilder(ctx,RentDatabase::class.java).build()
+        val root=File(ctx.cacheDir,"test-independent-backup-"+newId()).apply{mkdirs()}
+        try{
+            val vector=instrumentation.context.assets.open("rentback-v4-vector.json").bufferedReader(Charsets.UTF_8).use{org.json.JSONObject(it.readText())}
+            val encrypted=android.util.Base64.decode(vector.getString("encryptedBase64"),android.util.Base64.DEFAULT)
+            val pass=vector.getString("password")
+            val clear=ByteArrayOutputStream()
+            BackupCipher.decrypt(encrypted.inputStream(),clear,pass)
+            assertEquals(vector.getString("plainSha256"),Canonical.hash(clear.toByteArray()))
+            val restore=BackupStore(ctx,dest,root)
+            assertTrue(runCatching{restore.restore(encrypted.copyOf(encrypted.size-20).inputStream(),pass)}.isFailure)
+            assertTrue(dest.dao().properties().first().isEmpty())
+            assertEquals(2,restore.restore(encrypted.inputStream(),pass).inserted)
+            assertEquals("Synthetic apartment – ÄΩ",dest.dao().property(vector.getString("propertyId"))!!.name)
+            assertEquals("Synthetic entry",dest.dao().inspectionTemplate(vector.getString("templateId"))!!.name)
+            assertEquals(0,restore.restore(encrypted.inputStream(),pass).inserted)
+        }finally{dest.close();root.deleteRecursively()}
+    }
     @Test fun backupRoundTripAndConflictAreNonDestructive()=runBlocking{
         val ctx=InstrumentationRegistry.getInstrumentation().targetContext
         val source=Room.inMemoryDatabaseBuilder(ctx,RentDatabase::class.java).build()

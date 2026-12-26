@@ -23,3 +23,15 @@ v3. Readers of earlier versions must reject v4 rather than silently drop data.
 - Restore validates the layout and merges without overwriting existing rows.
   Portable signed documents continue to carry only their frozen inspection
   structure, not the reusable template catalog.
+
+
+## Independent multi-frame transport fixture
+
+docs/fixtures/rentback-v4-vector.json contains a public synthetic encrypted
+backup encoded in Base64, its fixture password, SHA-256 of exact decrypted
+ZIP bytes, and the expected property/template UUIDs. It includes a real v4
+logical payload with one property and one reusable layout (no personal data),
+two authenticated nonempty frames and the mandatory authenticated final
+empty frame. Regenerate using python scripts/generate-backup-vector.py.
+The fixed salt and nonce are for this vector only. The Android restore test
+and independent Python tests verify it without exporting an Android database.
