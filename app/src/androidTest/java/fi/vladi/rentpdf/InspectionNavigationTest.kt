@@ -3,6 +3,9 @@ package fi.vladi.rentpdf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.platform.app.InstrumentationRegistry
 import fi.vladi.rentpdf.data.*
 import kotlinx.coroutines.flow.first
@@ -138,6 +141,21 @@ class InspectionNavigationTest {
         tap("select-condition-GOOD")
         ui.onNodeWithTag("item-screen").performScrollToNode(hasTestTag("item-comment"))
         ui.onNodeWithTag("item-comment").performTextInput("Checked in UI")
+        // A system IME resize/bring-into-view is asynchronous and is not part
+        // of Compose idleness on older Android. Dismiss the keyboard like a
+        // user before scrolling to a distant control; wait for its insets.
+        // DateField itself still clears focus/hides IME when tapped directly.
+        val activity=ui.activity
+        val window=activity.window
+        ui.runOnIdle{
+            WindowCompat.getInsetsController(window,window.decorView).hide(WindowInsetsCompat.Type.ime())
+        }
+        ui.waitUntil(timeoutMillis=10000){
+            ui.runOnIdle{
+                ViewCompat.getRootWindowInsets(window.decorView)?.isVisible(WindowInsetsCompat.Type.ime())==false
+            }
+        }
+        ui.waitForIdle()
         ui.onNodeWithTag("item-screen").performScrollToNode(hasTestTag("repair-due"))
         chooseDate("repair-due",20,false)
         ui.onNodeWithTag("item-screen").performScrollToNode(hasTestTag("save-item"))

@@ -359,3 +359,5 @@ terms are generated, no schema or billing changes, no actual iOS device test.
 ## 0.7.14 — Android compile correction
 
 The media staging helper now returns Unit to its UI callers, and photo annotation commits explicitly retain the nullable String identifying the old unreferenced annotation. This addresses the 0.7.13 Android Kotlin compiler failure without changing the commit/rollback policy or portable schemas.
+
+The full Android navigation test explicitly dismisses the system keyboard and waits for IME insets before scrolling from the comment field to the repair-date selector. This avoids an asynchronous focus-driven scroll during the API 26 IME resize, while continuing to assert the selected date and the persisted comment in Room. No app binary behavior changes.
