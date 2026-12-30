@@ -130,13 +130,13 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             closeCurrent();slot=id;session=opened;opened=null;integrity=true;stamp++
         }finally{opened?.close()}
     }
-    fun mutate(block:(PortableSession)->Unit){
-        val id=slot?:return;val old=session
+    fun mutate(material:Boolean=true,block:(PortableSession)->Unit){
+        val id=slot?:return;val old=session;val grant=entitlement
         runWork{
             // Work on a validated private copy. Publish only after successful atomic save.
             var next:PortableSession?=null
             try{
-                withContext(Dispatchers.IO){val s=store.open(id);next=s;block(s);store.save(id,s)}
+                withContext(Dispatchers.IO){val s=store.open(id);next=s;check(!material||s.lease==null||grant.permits(Feature.LEASE_BUILDER));block(s);store.save(id,s)}
                 old?.close();session=next;next=null;integrity=true;stamp++;pdf=null;incomingPdf=null;refresh()
             }catch(e:Exception){
                 // Reopen the current state if the review or saved copy went stale.
@@ -289,7 +289,7 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         },confirmButton={},dismissButton={TextButton(onClick={exportChoice=null}){Text(l.s(R.string.cancel))}})
     }
     if(!locked&&chooseProperty)LeasePropertyPicker(l,properties,{chooseProperty=false}){p->chooseProperty=false;newLeaseProperty=p}
-    if(!locked)newLeaseProperty?.let{p->LeaseEditor(l,LeaseTerms.from(p),{newLeaseProperty=null}){terms->
+    if(!locked)newLeaseProperty?.let{p->LeaseEditor(l,LeaseTerms.from(p),{newLeaseProperty=null},entitlement.permits(Feature.LEASE_BUILDER)){terms->
         newLeaseProperty=null
         runWork{open(withContext(Dispatchers.IO){store.createLease(p,terms,entitlement,photos)});refresh()}
     }}
@@ -390,6 +390,9 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                 }
                 if(mayEdit)item{
                     OutlinedButton(enabled=!busy,onClick={adding=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_add_party))}
+                }
+                if(s.editable)item{
+                    if(lease!=null&&!mayEdit)Text(l.s(R.string.premium),style=MaterialTheme.typography.bodySmall)
                     Button(enabled=!busy&&s.canPrepare,onClick={confirmation="ready"},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_ready))}
                     if(lease!=null&&!s.canPrepare)Text(l.s(R.string.lease_required),style=MaterialTheme.typography.bodySmall)
                 }
@@ -517,20 +520,20 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                 }
                 }
             }
-            if(editingLease&&lease!=null)LeaseEditor(l,lease,{editingLease=false}){value->editingLease=false;mutate{it.putLease(value,entitlement)}}
+            if(editingLease&&lease!=null)LeaseEditor(l,lease,{editingLease=false},mayEdit){value->editingLease=false;mutate{it.putLease(value,entitlement)}}
             editingRecord?.let{r->RecordDialog(l,r,photos,r.valueCurrency,{editingRecord=null}){value->editingRecord=null;mutate{it.putRecord(value)}}}
             editingPhoto?.let{p->PhotoEditor(l,s.file(p.original),p.marks,{editingPhoto=null}){marks->editingPhoto=null;mutate{it.annotatePhoto(p.id,marks)}}}
-            if(adding)PartyDialog(l,{adding=false}){name,role,custom->adding=false;mutate{it.addParty(name,role,custom)}}
+            if(adding)PartyDialog(l,{adding=false},mayEdit){name,role,custom->adding=false;mutate{it.addParty(name,role,custom)}}
             if(!locked)reviewing?.let{id->SigningReviewDialog(l,s,id,{reviewing=null},openedAttachments,{a->openAttachment(s,a)}){stamp->
                 reviewing=null;signing=stamp
             }}
             if(!locked)signing?.let{review->SigningDialog(l,s.party(review.participantId),{signing=null}){strokes->
-                signing=null;mutate{it.requireReview(review);it.sign(review.participantId,strokes,true)}
+                signing=null;mutate(material=false){it.requireReview(review);it.sign(review.participantId,strokes,true)}
             }}
             if(!locked)rejecting?.let{review->
                 var reason by remember{mutableStateOf("")}
                 AlertDialog(onDismissRequest={rejecting=null},title={Text(l.s(R.string.exchange_reject))},text={OutlinedTextField(reason,{reason=it.take(10000)},label={Text(l.s(R.string.comment))})},
-                    confirmButton={TextButton(enabled=reason.isNotBlank(),onClick={rejecting=null;mutate{it.requireReview(review);it.reject(review.participantId,reason)}}){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={rejecting=null}){Text(l.s(R.string.cancel))}})
+                    confirmButton={TextButton(enabled=reason.isNotBlank(),onClick={rejecting=null;mutate(material=false){it.requireReview(review);it.reject(review.participantId,reason)}}){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={rejecting=null}){Text(l.s(R.string.cancel))}})
             }
             editing?.let{item->PortableItemDialog(l,item,{editing=null}){value->editing=null;mutate{it.editItem(value)}}}
             roomAction?.let{(action,room)->DraftRoomDialog(l,action,room,{roomAction=null}){kind,name->
@@ -547,13 +550,13 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     dismissButton={TextButton(onClick={addingItem=null}){Text(l.s(R.string.cancel))}})
             }
             removal?.let{(msg,action)->AlertDialog(onDismissRequest={removal=null},text={Text(l.s(msg))},
-                confirmButton={TextButton(onClick={removal=null;mutate(action)}){Text(l.s(R.string.delete))}},
+                confirmButton={TextButton(enabled=mayEdit,onClick={removal=null;mutate(block=action)}){Text(l.s(R.string.delete))}},
                 dismissButton={TextButton(onClick={removal=null}){Text(l.s(R.string.cancel))}})}
             confirmation?.let{action->
                 AlertDialog(onDismissRequest={confirmation=null},text={Text(l.s(if(action=="ready")R.string.exchange_lock else if(action=="revision")R.string.revision_warning else R.string.exchange_confirm_status))},
-                    confirmButton={TextButton(onClick={
+                    confirmButton={TextButton(enabled=action!="revision"||lease==null||entitlement.permits(Feature.LEASE_BUILDER),onClick={
                         confirmation=null
-                        when(action){"ready"->mutate{it.prepare()};"revision"->runWork{open(withContext(Dispatchers.IO){store.newRevision(requireNotNull(slot))});refresh()};else->mutate{it.setLifecycle(action)}}
+                        when(action){"ready"->mutate(material=false){it.prepare()};"revision"->runWork{open(withContext(Dispatchers.IO){store.newRevision(requireNotNull(slot),entitlement)});refresh()};else->mutate(material=false){it.setLifecycle(action)}}
                     }){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={confirmation=null}){Text(l.s(R.string.cancel))}})
             }
         }
@@ -615,13 +618,13 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
     var open by remember{mutableStateOf(false)}
     Box{OutlinedButton(onClick={open=true},modifier=Modifier.fillMaxWidth()){Text(label+": "+display(selected))};DropdownMenu(open,{open=false}){values.forEach{v->DropdownMenuItem(text={Text(display(v))},onClick={choose(v);open=false})}}}
 }
-@Composable private fun PartyDialog(l:Labels,dismiss:()->Unit,save:(String,PartyRole,String)->Unit){
+@Composable private fun PartyDialog(l:Labels,dismiss:()->Unit,saveAllowed:Boolean=true,save:(String,PartyRole,String)->Unit){
     var name by remember{mutableStateOf("")};var role by remember{mutableStateOf(PartyRole.OWNER)};var custom by remember{mutableStateOf("")}
     AlertDialog(onDismissRequest=dismiss,title={Text(l.s(R.string.exchange_add_party))},text={Column{
         OutlinedTextField(name,{name=it},label={Text(l.s(R.string.name))})
         ExchangeChoice(l.s(R.string.role),PartyRole.entries.map{it.name},role.name,{l.roleName(PartyRole.valueOf(it))}){role=PartyRole.valueOf(it)}
         if(role==PartyRole.CUSTOM)OutlinedTextField(custom,{custom=it},label={Text(l.s(R.string.role))})
-    }},confirmButton={TextButton(enabled=name.isNotBlank()&&(role!=PartyRole.CUSTOM||custom.isNotBlank()),onClick={save(name,role,custom)}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick=dismiss){Text(l.s(R.string.cancel))}})
+    }},confirmButton={TextButton(enabled=saveAllowed&&name.isNotBlank()&&(role!=PartyRole.CUSTOM||custom.isNotBlank()),onClick={save(name,role,custom)}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick=dismiss){Text(l.s(R.string.cancel))}})
 }
 @Composable private fun SigningDialog(l:Labels,p:JSONObject,dismiss:()->Unit,save:(List<List<Point>>)->Unit){
     var ack by remember{mutableStateOf(false)};var strokes by remember{mutableStateOf<List<List<Point>>>(emptyList())}

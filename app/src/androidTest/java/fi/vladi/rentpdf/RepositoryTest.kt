@@ -170,4 +170,36 @@ class RepositoryTest {
             assertNotNull(repo.dao.load(repo.start(first.id,CheckKind.PERIODIC,null,entitlement=personal)))
         }finally{db.close()}
     }
+    @Test fun premiumFreePremiumKeepsHistoryAndRestoresTemplateAccess()=runBlocking{
+        val db=Room.inMemoryDatabaseBuilder(InstrumentationRegistry.getInstrumentation().targetContext,RentDatabase::class.java).build()
+        try{
+            val repo=Repository(db)
+            val premium=Entitlement(Plan.PREMIUM);val free=Entitlement(Plan.FREE)
+            val first=Property(name="First");val second=Property(name="Second")
+            repo.createProperty(first,premium,null);repo.createProperty(second,premium,first.id)
+            val tpl=InspectionTemplate(name="Kitchen",layout=TemplateCodec.encode(listOf(
+                TemplateRoom(kind="KITCHEN",elements=listOf(TemplateElement(kind="FLOOR")))
+            )))
+            repo.saveTemplate(tpl,premium)
+            val historyId=repo.start(second.id,CheckKind.MOVE_IN,null,entitlement=premium,templateId=tpl.id)
+            val oldItem=repo.dao.load(historyId)!!.rooms.single().items.single().item
+            repo.update(oldItem.copy(comment="Existing evidence",condition="GOOD"));repo.finish(historyId)
+            val before=repo.dao.load(historyId)!!
+            val draftId=repo.start(second.id,CheckKind.PERIODIC,null,entitlement=premium,templateId=tpl.id)
+            assertEquals(setOf(first.id),free.activeIds(repo.dao.propertyIds(),first.id))
+            assertTrue(runCatching{repo.start(second.id,CheckKind.PERIODIC,null,entitlement=free,selection=first.id)}.isFailure)
+            assertTrue(runCatching{repo.saveTemplate(tpl.copy(name="Changed"),free)}.isFailure)
+            assertEquals(tpl,repo.dao.inspectionTemplate(tpl.id))
+            assertEquals(before,repo.dao.load(historyId))
+            val draftItem=repo.dao.load(draftId)!!.rooms.single().items.single().item
+            repo.update(draftItem.copy(comment="Completed while Free",condition="GOOD"));repo.finish(draftId)
+            assertEquals("Completed while Free",repo.dao.load(draftId)!!.rooms.single().items.single().item.comment)
+            assertEquals(setOf(first.id,second.id),premium.activeIds(repo.dao.propertyIds(),first.id))
+            val restored=repo.start(second.id,CheckKind.PERIODIC,null,entitlement=premium,templateId=tpl.id)
+            assertEquals(tpl.id,repo.dao.load(restored)!!.inspection.layoutTemplateId)
+            assertEquals(before,repo.dao.load(historyId))
+            assertNotNull(repo.dao.load(draftId)!!.inspection.completedAt)
+        }finally{db.close()}
+    }
+
 }

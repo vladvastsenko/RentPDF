@@ -174,9 +174,10 @@ class ExchangeStore internal constructor(context:Context,directory:File,private 
         val slot=newId()
         try{save(slot,s);return slot}finally{s.close()}
     }
-    fun newRevision(slot:String):String{
+    fun newRevision(slot:String,entitlement:Entitlement=PrototypeEntitlements.current()):String{
         val s=open(slot)
         try{
+            check(s.lease==null||entitlement.permits(Feature.LEASE_BUILDER))
             s.revise();return keep(s)
         }finally{s.close()}
     }

@@ -41,6 +41,7 @@ import kotlinx.coroutines.*
     var zoom by remember{mutableStateOf<ImportedDocument?>(null)}
     var deletion by remember{mutableStateOf<ImportedDocument?>(null)}
     var cameraPath by rememberSaveable(property.id){mutableStateOf("")}
+    var galleryPending by rememberSaveable(property.id){mutableStateOf(false)}
     fun work(block:suspend ()->Unit){
         if(busy)return
         busy=true;error=false;onBusyChange(true)
@@ -54,7 +55,9 @@ import kotlinx.coroutines.*
         try{repo.dao.insertDocument(value)}catch(t:Throwable){withContext(NonCancellable+Dispatchers.IO){store.discard(value)};throw t}
     }
     val gallery=rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()){uris->
-        if(active&&uris.isNotEmpty())work{
+        val started=galleryPending;galleryPending=false
+        // Finish a picker started while the property was active, even after downgrade.
+        if(started&&uris.isNotEmpty())work{
             // Continue with the remaining selected images if one is unreadable.
             for(uri in uris)try{add(uri)}catch(e:CancellationException){throw e}catch(_:Exception){error=true}
         }
@@ -63,7 +66,7 @@ import kotlinx.coroutines.*
         val path=cameraPath;cameraPath=""
         if(path.isNotBlank()){
             val f=File(path)
-            if(ok&&active&&!busy&&f.length()>0)work{try{add(Uri.fromFile(f))}finally{f.delete()}}
+            if(ok&&!busy&&f.length()>0)work{try{add(Uri.fromFile(f))}finally{f.delete()}}
             else f.delete()
         }
     }
@@ -84,7 +87,10 @@ import kotlinx.coroutines.*
                     try{val f=photos.cameraFile();cameraPath=f.path;camera.launch(photos.cameraUri(f))}
                     catch(_:Exception){if(cameraPath.isNotBlank())File(cameraPath).delete();cameraPath="";error=true}
                 },modifier=Modifier.weight(1f).testTag("property-photo-camera")){Text(l.s(R.string.camera))}
-                OutlinedButton(enabled=!busy,onClick={gallery.launch(arrayOf("image/*"))},modifier=Modifier.weight(1f).testTag("property-photo-import")){Text(l.s(R.string.gallery))}
+                OutlinedButton(enabled=!busy,onClick={
+                    try{galleryPending=true;gallery.launch(arrayOf("image/*"))}
+                    catch(_:Exception){galleryPending=false;error=true}
+                },modifier=Modifier.weight(1f).testTag("property-photo-import")){Text(l.s(R.string.gallery))}
             }
         }
         if(images.isEmpty())item{Text(l.s(R.string.property_photos_empty))}
@@ -106,6 +112,6 @@ import kotlinx.coroutines.*
     }
     zoom?.let{PhotoZoom(l,store.file(it),null){zoom=null}}
     deletion?.let{value->AlertDialog(onDismissRequest={deletion=null},text={Text(l.s(R.string.property_photo_delete))},
-        confirmButton={TextButton(onClick={deletion=null;work{repo.dao.deleteDocument(value);withContext(Dispatchers.IO){store.discard(value)}}}){Text(l.s(R.string.delete))}},
+        confirmButton={TextButton(enabled=active&&!busy,onClick={deletion=null;work{repo.dao.deleteDocument(value);withContext(Dispatchers.IO){store.discard(value)}}}){Text(l.s(R.string.delete))}},
         dismissButton={TextButton(onClick={deletion=null}){Text(l.s(R.string.cancel))}})}
 }

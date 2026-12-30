@@ -187,7 +187,9 @@ class DeviceSigningTest{
                 assertEquals(terms,s.lease);assertTrue(s.canPrepare)
                 assertTrue(store.list().single{it.slot==slot}.isLease)
                 assertThrows(IllegalStateException::class.java){s.putLease(terms.copy(rent="800"),free)}
-                s.putLease(terms.copy(rent="800"),premium);s.prepare()
+                s.putLease(terms.copy(rent="800"),premium);store.save(slot,s)
+                // The paid term was saved before downgrade. Freeze and sign without a paid grant.
+                assertFalse(free.permits(Feature.LEASE_BUILDER));assertTrue(s.canPrepare);s.prepare()
                 assertThrows(IllegalStateException::class.java){s.putLease(terms,premium)}
                 s.sign(s.parties.first().id("id"),ink,true);store.save(slot,s)
                 val remote=clone(s).useDevice(testDevice("ios-simulation"))
@@ -200,6 +202,11 @@ class DeviceSigningTest{
             val reopened=store.open(slot)
             try{
                 assertEquals("800",reopened.lease!!.rent)
+                assertThrows(IllegalStateException::class.java){store.newRevision(slot,free)}
+                val revision=store.newRevision(slot,premium)
+                try{store.open(revision).useClose{next->assertEquals("800",next.lease!!.rent);assertTrue(next.signed.isEmpty())}}
+                finally{store.saved(revision).delete()}
+                assertTrue(reopened.allSigned)
                 val pdf=finalPdf(ctx,reopened,PdfOptions("ru","en"))
                 try{PdfRenderer(ParcelFileDescriptor.open(pdf,ParcelFileDescriptor.MODE_READ_ONLY)).use{assertTrue(it.pageCount>=2)}}
                 finally{pdf.parentFile?.deleteRecursively()}

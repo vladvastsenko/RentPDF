@@ -169,15 +169,15 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                     "properties"->Properties(l,properties,entitlement,activeIds,canCreate,busy,::createProperty,{propertyId=it;page="property"},::selectActive,::showPlans)
                     "property"->if(property!=null)PropertyScreen(l,repo,property,inspections.filter{it.propertyId==property.id},property.id in activeIds,::act,{page="new"},{inspectionId=it;page="inspection"},{documentsProperty=property.id;page="documents"},{page="property_photos"})
                     "property_photos"->property?.let{PropertyPhotosScreen(l,repo,it,store,it.id in activeIds){busy=it}}
-                    "new"->NewCheck(l,activeProperties,properties.isNotEmpty(),canCreate,inspections,propertyId,busy,if(entitlement.permits(Feature.TEMPLATES))templates else emptyList(),::createProperty,{page="properties"}){p,k,b,date,t->act{inspectionId=repo.start(p,k,b,date,entitlement,settingsRepo.values.first().activePropertyId,t);propertyId=p;page="inspection"}}
+                    "new"->NewCheck(l,activeProperties,properties.isNotEmpty(),canCreate,inspections,propertyId,busy,if(entitlement.permits(Feature.TEMPLATES))templates else emptyList(),entitlement.permits(Feature.TEMPLATES),::createProperty,{page="properties"}){p,k,b,date,t->act{inspectionId=repo.start(p,k,b,date,entitlement,settingsRepo.values.first().activePropertyId,t);propertyId=p;page="inspection"}}
                     "history"->History(l,inspections){inspectionId=it;page="inspection"}
                     "templates"->TemplatesList(l,templates,entitlement.permits(Feature.TEMPLATES),busy,
                         {editTemplate(InspectionTemplate(name="",layout="[]"))},
                         {editTemplate(it)},
                         {v->editTemplate(InspectionTemplate(name=v.name,layout=TemplateCodec.encode(TemplateCodec.decode(v.layout).map{it.duplicate()})))},
                         {id->act{repo.deleteTemplate(id)}},::showPlans)
-                    "template_edit"->if(entitlement.permits(Feature.TEMPLATES)&&templateEditId.isNotEmpty()){
-                        TemplateEditor(l,InspectionTemplate(templateEditId,templateSeedName,templateSeedLayout),templateRoomId,busy,{templateRoomId=it},{templateDirty=it}){value->act{
+                    "template_edit"->if(templateEditId.isNotEmpty()){
+                        TemplateEditor(l,InspectionTemplate(templateEditId,templateSeedName,templateSeedLayout),templateRoomId,busy,entitlement.permits(Feature.TEMPLATES),{templateRoomId=it},{templateDirty=it}){value->act{
                             repo.saveTemplate(value,entitlement);templateDirty=false;templateRoomId="";page=templateReturn
                         }}
                     }else Text(l.s(R.string.template_premium))
@@ -310,14 +310,15 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
             }
         }
     }
-    if(editing)PropertyDialog(l,null,{editing=false}){save(it);editing=false}
-    archive?.let{Confirm(l,l.s(R.string.plan_archive_confirm)){yes->archive=null;if(yes)selectActive("")}}
+    if(editing)PropertyDialog(l,null,{editing=false},canCreate&&!busy){save(it);editing=false}
+    archive?.let{Confirm(l,l.s(R.string.plan_archive_confirm),entitlement.plan==Plan.FREE&&it in activeIds){yes->archive=null;if(yes)selectActive("")}}
 }
-@Composable private fun PropertyDialog(l:Labels,existing:Property?,dismiss:()->Unit,save:(Property)->Unit){
+@Composable private fun PropertyDialog(l:Labels,existing:Property?,dismiss:()->Unit,saveAllowed:Boolean=true,save:(Property)->Unit){
     val init=remember{existing?:Property(name="")}
     var p by remember{mutableStateOf(init)}
     AlertDialog(onDismissRequest=dismiss,title={Text(l.s(if(existing==null)R.string.add_property else R.string.edit))},text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            if(!saveAllowed)Text(l.s(if(existing==null)R.string.plan_limit else R.string.plan_archived_note))
             Field(l.s(R.string.name),p.name,Modifier.testTag("property-name")){p=p.copy(name=it)}
             Field(l.s(R.string.address),p.address){p=p.copy(address=it)}
             Field(l.s(R.string.property_type),p.type){p=p.copy(type=it)}
@@ -330,7 +331,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
             Field(l.s(R.string.deposit),p.deposit){p=p.copy(deposit=it)}
             Field(l.s(R.string.currency),p.currency){p=p.copy(currency=it)}
         }
-    },confirmButton={TextButton(enabled=p.name.isNotBlank(),onClick={save(p.copy(name=p.name.trim()))},modifier=Modifier.testTag("save-property")){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick=dismiss){Text(l.s(R.string.cancel))}})
+    },confirmButton={TextButton(enabled=p.name.isNotBlank()&&saveAllowed,onClick={save(p.copy(name=p.name.trim()))},modifier=Modifier.testTag("save-property")){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick=dismiss){Text(l.s(R.string.cancel))}})
 }
 @Composable private fun Field(label:String,value:String,modifier:Modifier=Modifier,change:(String)->Unit){OutlinedTextField(value,change,label={Text(label)},modifier=modifier.fillMaxWidth())}
 @Composable private fun PropertyScreen(l:Labels,repo:Repository,p:Property,history:List<Inspection>,active:Boolean,act:(suspend ()->Unit)->Unit,newCheck:()->Unit,open:(String)->Unit,documents:()->Unit,photos:()->Unit){
@@ -350,18 +351,18 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
         item{Text(l.s(R.string.history),style=MaterialTheme.typography.titleLarge)}
         items(history,key={it.id}){CheckCard(l,it){open(it.id)}}
     }
-    if(edit)PropertyDialog(l,p,{edit=false}){act{repo.dao.saveProperty(it)};edit=false}
+    if(edit)PropertyDialog(l,p,{edit=false},active){act{repo.dao.saveProperty(it)};edit=false}
     roomEdit?.let{initial->
         var r by remember(initial.id){mutableStateOf(initial)}
-        AlertDialog(onDismissRequest={roomEdit=null},title={Text(l.s(R.string.rooms))},text={Column(Modifier.verticalScroll(rememberScrollState())){Choice(l.s(R.string.room_type),RoomKind.entries.map{it.name},r.kind,{l.room(it,"")}){r=r.copy(kind=it)};Field(l.s(R.string.custom_name),r.name){r=r.copy(name=it)}}},confirmButton={TextButton(onClick={act{repo.dao.saveRoom(r)};roomEdit=null}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick={roomEdit=null}){Text(l.s(R.string.cancel))}})
+        AlertDialog(onDismissRequest={roomEdit=null},title={Text(l.s(R.string.rooms))},text={Column(Modifier.verticalScroll(rememberScrollState())){Choice(l.s(R.string.room_type),RoomKind.entries.map{it.name},r.kind,{l.room(it,"")}){r=r.copy(kind=it)};Field(l.s(R.string.custom_name),r.name){r=r.copy(name=it)}}},confirmButton={TextButton(enabled=active,onClick={act{repo.dao.saveRoom(r)};roomEdit=null}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick={roomEdit=null}){Text(l.s(R.string.cancel))}})
     }
-    delete?.let{r->Confirm(l,l.s(R.string.delete_room)){yes->if(yes)act{repo.dao.deleteRoom(r)};delete=null}}
+    delete?.let{r->Confirm(l,l.s(R.string.delete_room),active){yes->if(yes)act{repo.dao.deleteRoom(r)};delete=null}}
 }
 @Composable internal fun Choice(label:String,values:List<String>,selected:String,display:(String)->String,tag:String="",choose:(String)->Unit){
     var expanded by remember{mutableStateOf(false)}
     Column{Text(label,style=MaterialTheme.typography.labelMedium);Box{OutlinedButton(onClick={expanded=true},modifier=Modifier.fillMaxWidth().then(if(tag.isNotEmpty())Modifier.testTag(tag) else Modifier)){Text(display(selected),Modifier.weight(1f));Icon(Icons.Default.ArrowDropDown,null)};DropdownMenu(expanded,{expanded=false}){values.forEach{v->DropdownMenuItem(text={Text(display(v))},modifier=if(tag.isNotEmpty())Modifier.testTag("$tag-$v") else Modifier,onClick={choose(v);expanded=false})}}}}
 }
-@Composable private fun NewCheck(l:Labels,properties:List<Property>,hasAnyProperty:Boolean,canCreate:Boolean,history:List<Inspection>,initial:String,busy:Boolean,templates:List<InspectionTemplate>,saveProperty:(Property)->Unit,openProperties:()->Unit,create:(String,CheckKind,String?,String,String?)->Unit){
+@Composable internal fun NewCheck(l:Labels,properties:List<Property>,hasAnyProperty:Boolean,canCreate:Boolean,history:List<Inspection>,initial:String,busy:Boolean,templates:List<InspectionTemplate>,templatesAllowed:Boolean,saveProperty:(Property)->Unit,openProperties:()->Unit,create:(String,CheckKind,String?,String,String?)->Unit){
     var selected by rememberSaveable{mutableStateOf(initial)}
     var kind by rememberSaveable{mutableStateOf(CheckKind.MOVE_IN.name)}
     var baseline by rememberSaveable{mutableStateOf("")}
@@ -369,8 +370,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
     var date by rememberSaveable{mutableStateOf(DateOnly.today().toString())}
     var addingProperty by rememberSaveable{mutableStateOf(false)}
     val choices=comparisonChoices(history,selected).filter{it.kind==CheckKind.MOVE_IN.name&&it.completedAt!=null}
-    LaunchedEffect(templates){if(templates.none{it.id==selectedTemplate})selectedTemplate=""}
-    LaunchedEffect(properties){if(properties.none{it.id==selected})selected=properties.firstOrNull()?.id.orEmpty()}
+    LaunchedEffect(properties){if(selected.isBlank())selected=properties.firstOrNull()?.id.orEmpty()}
     LaunchedEffect(selected,kind,choices){if(kind==CheckKind.MOVE_OUT.name&&choices.none{it.id==baseline})baseline=choices.firstOrNull()?.id.orEmpty()}
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical=16.dp).testTag("new-check-screen"),verticalArrangement=Arrangement.spacedBy(14.dp)){
         if(properties.isEmpty()){
@@ -378,24 +378,30 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
             if(canCreate)Button(enabled=!busy,onClick={addingProperty=true},modifier=Modifier.fillMaxWidth().testTag("add-property-inline")){Text(l.s(R.string.add_property))}
             if(hasAnyProperty||!canCreate)OutlinedButton(onClick=openProperties,modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.properties))}
         }else{
-            Choice(l.s(R.string.properties),properties.map{it.id},selected,{id->properties.find{it.id==id}?.name.orEmpty()},"select-property"){selected=it;baseline=""}
+            Choice(l.s(R.string.properties),properties.map{it.id},selected,{id->properties.find{it.id==id}?.name?:l.s(R.string.exchange_archived)},"select-property"){selected=it;baseline=""}
+            if(properties.none{it.id==selected})Text(l.s(R.string.plan_archived_note),style=MaterialTheme.typography.bodySmall)
             Choice(l.s(R.string.check_kind),CheckKind.entries.map{it.name},kind,l::kind,"select-kind"){kind=it;baseline=""}
             if(kind==CheckKind.MOVE_OUT.name){
                 Choice(l.s(R.string.baseline),listOf("")+choices.map{it.id},baseline,{id->choices.find{it.id==id}?.let{l.inspectionChoice(it)}?:l.s(R.string.no_baseline)}){baseline=it}
                 Text(l.s(R.string.baseline_note),style=MaterialTheme.typography.bodySmall)
             }
             val linked=kind==CheckKind.MOVE_OUT.name&&baseline.isNotBlank()
+            val templateAvailable=linked||selectedTemplate.isBlank()||templates.any{it.id==selectedTemplate}
             if(!linked&&templates.isNotEmpty()){
                 Choice(l.s(R.string.templates_title),listOf("")+templates.map{it.id},selectedTemplate,
-                    {id->templates.find{it.id==id}?.name?:l.s(R.string.template_property_layout)},"select-template"){selectedTemplate=it}
+                    {id->templates.find{it.id==id}?.name?:l.s(if(id.isBlank())R.string.template_property_layout else R.string.exchange_archived)},"select-template"){selectedTemplate=it}
                 if(selectedTemplate.isNotEmpty())Text(l.s(R.string.template_structure_note),style=MaterialTheme.typography.bodySmall)
             }
+            if(!templateAvailable){
+                if(!templatesAllowed)Text(l.s(R.string.template_premium),style=MaterialTheme.typography.bodySmall)
+                TextButton(onClick={selectedTemplate=""},modifier=Modifier.testTag("reset-template")){Text(l.s(R.string.template_property_layout))}
+            }
             DateField(l,R.string.inspection_date,date,Modifier.testTag("new-inspection-date"),enabled=!busy,allowClear=false){date=it}
-            Button(enabled=!busy&&properties.any{it.id==selected},onClick={create(selected,CheckKind.valueOf(kind),baseline.takeIf{linked},date,selectedTemplate.takeIf{!linked&&it.isNotBlank()&&templates.any{t->t.id==it}})},modifier=Modifier.fillMaxWidth().testTag("start-inspection")){Text(l.s(R.string.start))}
+            Button(enabled=!busy&&templateAvailable&&properties.any{it.id==selected},onClick={create(selected,CheckKind.valueOf(kind),baseline.takeIf{linked},date,selectedTemplate.takeIf{!linked&&it.isNotBlank()&&templates.any{t->t.id==it}})},modifier=Modifier.fillMaxWidth().testTag("start-inspection")){Text(l.s(R.string.start))}
             Text(l.s(R.string.rooms_required),style=MaterialTheme.typography.bodySmall)
         }
     }
-    if(addingProperty)PropertyDialog(l,null,{addingProperty=false}){saveProperty(it);addingProperty=false}
+    if(addingProperty)PropertyDialog(l,null,{addingProperty=false},canCreate&&!busy){saveProperty(it);addingProperty=false}
 }
 
 @Composable private fun CheckCard(l:Labels,v:Inspection,open:()->Unit){
@@ -462,7 +468,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
     if(revisionConfirm)Confirm(l,l.s(R.string.revision_warning)){yes->revisionConfirm=false;if(yes)revise()}
     if(confirm)Confirm(l,l.s(R.string.finish_warning)){yes->confirm=false;if(yes)finish()}
 }
-@Composable private fun Confirm(l:Labels,message:String,result:(Boolean)->Unit){AlertDialog(onDismissRequest={result(false)},text={Text(message)},confirmButton={TextButton(onClick={result(true)}){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={result(false)}){Text(l.s(R.string.cancel))}})}
+@Composable private fun Confirm(l:Labels,message:String,enabled:Boolean=true,result:(Boolean)->Unit){AlertDialog(onDismissRequest={result(false)},text={Text(message)},confirmButton={TextButton(enabled=enabled,onClick={result(true)}){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={result(false)}){Text(l.s(R.string.cancel))}})}
 private fun statusColor(value:String):Color=when(value){Condition.NEW.name,Condition.EXCELLENT.name,Condition.GOOD.name->Color(0xFF2E7D60);Condition.FAIR.name,Condition.WORN.name->Color(0xFFAB721D);Condition.DAMAGED.name,Condition.BROKEN.name->Color(0xFFBE4942);else->Color(0xFF7C8789)}
 @Composable private fun RoomScreen(l:Labels,r:RoomItems,readOnly:Boolean,busy:Boolean,open:(String)->Unit,add:(String)->Unit){
     var adding by remember{mutableStateOf(false)}

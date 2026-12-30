@@ -26,7 +26,7 @@ fun Labels.leaseLines(t:LeaseTerms)=listOf(
 ).filter{it.second.isNotBlank()}
 
 @Composable
-internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,save:(LeaseTerms)->Unit){
+internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,saveAllowed:Boolean=true,save:(LeaseTerms)->Unit){
     var t by remember{mutableStateOf(initial)}
     @Composable fun field(label:String,value:String,limit:Int=1000,change:(String)->Unit){
         OutlinedTextField(value,{change(it.take(limit))},label={Text(label)},modifier=Modifier.fillMaxWidth(),minLines=if(limit>1000)3 else 1)
@@ -36,6 +36,7 @@ internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,save:(LeaseT
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
                 Text(l.s(R.string.lease_agreement),style=MaterialTheme.typography.headlineSmall)
                 Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
+                    if(!saveAllowed)Text(l.s(R.string.premium))
                     Text(l.s(R.string.lease_neutral),style=MaterialTheme.typography.bodySmall)
                     field(l.s(R.string.property_type),t.propertyType){t=t.copy(propertyType=it)}
                     field(l.s(R.string.area),t.area){t=t.copy(area=it)}
@@ -54,7 +55,7 @@ internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,save:(LeaseT
                 }
                 Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     OutlinedButton(onClick=close,modifier=Modifier.weight(1f)){Text(l.s(R.string.cancel))}
-                    Button(enabled=t.valid(),onClick={save(t)},modifier=Modifier.weight(1f)){Text(l.s(R.string.save))}
+                    Button(enabled=t.valid()&&saveAllowed,onClick={save(t)},modifier=Modifier.weight(1f)){Text(l.s(R.string.save))}
                 }
             }
         }

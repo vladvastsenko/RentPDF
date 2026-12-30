@@ -266,3 +266,15 @@ package/product, pending receipt, altered signature, cache tampering,
 expiry and clearing. Manual restore clears prior checkout errors before
 the ownership check. No Play Console changes, no live payments, and no
 document/backup wire change. See [Premium QA](docs/PREMIUM.md).
+
+
+## 0.7.8 — safe Free/Premium transitions
+
+Keep in-progress template text and explicit inspection selections during
+downgrade and restoration. Block new premium saves, prevent late dialog
+saves on archived properties, and allow existing valid leases to be
+prepared and signed without a subscription. Gate new lease revisions and
+material lease changes. Preserve existing inspection history, exported
+PDFs, attachments and signatures. Added Compose transition tests and
+extended lease signing regression coverage. No changes to portable or
+backup schemas, store configuration, or production billing.

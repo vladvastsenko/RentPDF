@@ -11,6 +11,18 @@ continues to work offline. No ads or direct cloud synchronization are
 enabled. On downgrade only new premium operations are gated; user data,
 history, existing PDFs and signing evidence are not erased.
 
+When the grant changes during an open editor, keep the user's selection
+and unsaved template or lease terms in that editor; disable premium
+persistence until access is restored. Never silently substitute another
+property or inspection layout. A valid previously saved lease can be
+prepared for signatures, signed on separate devices, shared and rendered
+as a final PDF even under Free; changing its terms, participants or
+attachments or creating a new lease revision requires Premium.
+A photo capture or picker already started for an active property can
+finish after downgrade. New edits to archived property metadata and
+inventory are gated. Draft inspections and existing evidence remain
+available independently of the active-property limit.
+
 ## Google Play configuration (not yet activated)
 
 The app uses these stable store identifiers:
