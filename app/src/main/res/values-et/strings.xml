@@ -376,4 +376,5 @@
     <string name="billing_offline">Oste ei saanud kontrollida. Ühendu internetiga ja taasta ostud.</string>
     <string name="billing_personal_planned">Pole veel saadaval.</string>
     <string name="billing_offline_limit">Premium töötab võrguühenduseta kuni %1$d päeva pärast kontrollimist. Juurdepääsu kontrollimiseks loo võrguühendus.</string>
+    <string name="billing_test_mode">Ainult maksete testimiseks. Kasuta litsentsitesti kontot ja Google Play testmakseviisi. Tegeliku makse pakkumisel tühista ost.</string>
 </resources>

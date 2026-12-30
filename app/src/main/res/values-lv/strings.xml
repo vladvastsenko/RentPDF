@@ -376,4 +376,5 @@
     <string name="billing_offline">Neizdevās pārbaudīt pirkumus. Izveidojiet savienojumu un atjaunojiet pirkumus.</string>
     <string name="billing_personal_planned">Vēl nav pieejams.</string>
     <string name="billing_offline_limit">Premium darbojas bezsaistē līdz %1$d dienām pēc pārbaudes. Izveidojiet savienojumu, lai pārbaudītu piekļuvi.</string>
+    <string name="billing_test_mode">Tikai maksājumu testēšanai. Izmantojiet licences testētāja kontu un Google Play testa maksājuma veidu. Atceliet, ja tiek piedāvāts īsts maksājums.</string>
 </resources>

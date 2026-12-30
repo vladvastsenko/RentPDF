@@ -376,4 +376,5 @@
     <string name="billing_offline">Nakupov ni bilo mogoče preveriti. Poveži se in obnovi nakupe.</string>
     <string name="billing_personal_planned">Še ni na voljo.</string>
     <string name="billing_offline_limit">Premium deluje brez povezave do %1$d dni po preverjanju. Poveži se za preverjanje dostopa.</string>
+    <string name="billing_test_mode">Samo testiranje plačil. Uporabi račun preizkuševalca licenc in testni način plačila Google Play. Prekliči, če je ponujeno pravo plačilo.</string>
 </resources>

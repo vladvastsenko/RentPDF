@@ -376,4 +376,5 @@
     <string name="billing_offline">Kupnje nije moguće provjeriti. Poveži se s internetom i vrati kupnje.</string>
     <string name="billing_personal_planned">Još nije dostupno.</string>
     <string name="billing_offline_limit">Premium radi izvanmrežno do %1$d dana nakon provjere. Poveži se radi provjere pristupa.</string>
+    <string name="billing_test_mode">Samo testiranje plaćanja. Koristi račun testera licenci i probni način plaćanja Google Playa. Otkaži ako se ponudi stvarno plaćanje.</string>
 </resources>

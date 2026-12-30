@@ -48,7 +48,12 @@ class EntitlementsTest {
         assertEquals(299,BillingPlan.MONTHLY_EUR_CENTS)
         assertEquals(2499,BillingPlan.YEARLY_EUR_CENTS)
         assertEquals(7,BillingPlan.TRIAL_DAYS)
-        assertTrue(PrototypeEntitlements.current().premium) // testDebugUnitTest
+        assertEquals(BuildConfig.DEVELOPER_PREMIUM,PrototypeEntitlements.current().premium)
+        if(BuildConfig.BILLING_QA){
+            assertEquals("fi.vladi.rentpdf",BuildConfig.APPLICATION_ID)
+            assertFalse(PrototypeEntitlements.current().premium)
+            assertTrue(BuildConfig.DEBUG)
+        }
     }
     @Test fun storedPdfPreferencesCannotBypassPlanButSigningKeepsComparison(){
         val options=PdfOptions(language="fi",second="ru",comparison=true)

@@ -376,4 +376,5 @@
     <string name="billing_offline">Не удалось проверить покупки. Подключитесь к интернету и восстановите покупки.</string>
     <string name="billing_personal_planned">Пока недоступно.</string>
     <string name="billing_offline_limit">Premium работает без интернета до %1$d дней после проверки. Подключитесь к интернету для проверки доступа.</string>
+    <string name="billing_test_mode">Только тестирование покупок. Используйте аккаунт тестировщика лицензий и тестовый способ оплаты Google Play. Если предлагается реальная оплата, отмените покупку.</string>
 </resources>

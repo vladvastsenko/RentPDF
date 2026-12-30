@@ -17,9 +17,9 @@ import javax.crypto.spec.GCMParameterSpec
 
 internal data class CachedPremium(val purchase: Purchase, val checked: PremiumPolicy.Time)
 
-internal class PremiumCache(private val context: Context, private val publicKey: PublicKey) {
-    private val preferences = context.getSharedPreferences("premium_store_private", Context.MODE_PRIVATE)
-    private val alias = "rentpdf-premium-cache-v1"
+internal class PremiumCache(private val context: Context, private val publicKey: PublicKey,
+    storageName: String = "premium_store_private", private val alias: String = "rentpdf-premium-cache-v1") {
+    private val preferences = context.getSharedPreferences(storageName, Context.MODE_PRIVATE)
 
     fun time() = PremiumPolicy.Time(System.currentTimeMillis(), SystemClock.elapsedRealtime(),
         runCatching { Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT) }.getOrDefault(-1))

@@ -252,3 +252,17 @@ The Personal property-bound purchase is deferred. Platform billing
 credentials never enter portable documents or backups. The device test
 for signed PDF evidence now has an explicit Unit return so JUnit can
 execute it. See [PREMIUM.md](docs/PREMIUM.md) for console and QA requirements.
+
+
+## 0.7.7 — isolated billing QA and encrypted proof tests
+
+An opt-in debug-signed Billing QA variant uses the production package
+for Play license testing, but never grants developer Premium. It has a
+distinct label and checkout warning; standard .dev remains unchanged.
+The build requires a valid public licensing key. CI validates this
+variant using a fictional public key and discards the resulting APK.
+Adds actual Android SDK Purchase and Keystore cache checks for incorrect
+package/product, pending receipt, altered signature, cache tampering,
+expiry and clearing. Manual restore clears prior checkout errors before
+the ownership check. No Play Console changes, no live payments, and no
+document/backup wire change. See [Premium QA](docs/PREMIUM.md).

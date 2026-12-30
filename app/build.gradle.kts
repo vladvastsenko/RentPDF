@@ -1,3 +1,8 @@
+import java.security.KeyFactory
+import java.security.interfaces.RSAPublicKey
+import java.security.spec.X509EncodedKeySpec
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -8,6 +13,13 @@ plugins {
 val playLicenseKey = providers.gradleProperty("rentpdfPlayPublicKey").orElse("").get().filterNot(Char::isWhitespace)
 require(playLicenseKey.matches(Regex("[A-Za-z0-9+/=]*"))) { "Invalid Play public key encoding" }
 val billingTest = providers.gradleProperty("rentpdfBillingTest").orElse("false").get().toBoolean()
+val billingQa = providers.gradleProperty("rentpdfBillingQa").orElse("false").get().toBoolean()
+if (billingQa) {
+    require(runCatching {
+        val key = KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(playLicenseKey)))
+        key is RSAPublicKey && key.modulus.bitLength() >= 2048
+    }.getOrDefault(false)) { "Billing QA requires the application's valid public Play licensing key" }
+}
 android {
     namespace = "fi.vladi.rentpdf"
     compileSdk = 36
@@ -15,8 +27,9 @@ android {
         applicationId = "fi.vladi.rentpdf"
         minSdk = 26
         targetSdk = 36
-        versionCode = 27
-        versionName = "0.7.6"
+        versionCode = 28
+        versionName = "0.7.7"
+        buildConfigField("boolean", "BILLING_QA", "false")
         buildConfigField("String", "BILLING_PUBLIC_KEY", "\"$playLicenseKey\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -26,6 +39,18 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             buildConfigField("boolean", "DEVELOPER_PREMIUM", (!billingTest).toString())
+        }
+        // License testers can sideload a debug-signed APK with the configured
+        // Play package. Never reuse this variant as a release or as the .dev APK.
+        if (billingQa) create("billingQa") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = null
+            versionNameSuffix = "-billing-qa"
+            isDebuggable = true
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("debug")
+            buildConfigField("boolean", "DEVELOPER_PREMIUM", "false")
+            buildConfigField("boolean", "BILLING_QA", "true")
         }
     }
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/ocr-assets"))

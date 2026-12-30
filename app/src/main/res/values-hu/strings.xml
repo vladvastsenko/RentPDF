@@ -376,4 +376,5 @@
     <string name="billing_offline">A vásárlásokat nem sikerült ellenőrizni. Csatlakozz, és állítsd vissza a vásárlásokat.</string>
     <string name="billing_personal_planned">Még nem érhető el.</string>
     <string name="billing_offline_limit">A Premium az ellenőrzés után legfeljebb %1$d napig működik offline. Csatlakozz a hozzáférés ellenőrzéséhez.</string>
+    <string name="billing_test_mode">Csak fizetési teszt. Használj licenctesztelői fiókot és Google Play-tesztfizetési módot. Valódi fizetés esetén szakítsd meg.</string>
 </resources>

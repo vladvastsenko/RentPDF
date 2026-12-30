@@ -142,6 +142,12 @@ class PlayPremiumController(context: Context) {
         }
     }
 
+    /** Manual restore is a fresh ownership query and clears any previous checkout error. */
+    fun restore() {
+        mutable.value = mutable.value.copy(purchaseError = false)
+        refresh()
+    }
+
     /** Re-check cached expiration even during a lengthy foreground session. */
     fun tick() {
         if (cache == null || !loaded || closed) return

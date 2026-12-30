@@ -376,4 +376,5 @@
     <string name="billing_offline">Nákupy nelze ověřit. Připojte se k internetu a obnovte nákupy.</string>
     <string name="billing_personal_planned">Zatím nedostupné.</string>
     <string name="billing_offline_limit">Premium funguje offline až %1$d dní po ověření. Připojte se k internetu a ověřte přístup.</string>
+    <string name="billing_test_mode">Pouze test plateb. Použijte účet testera licencí a testovací platební metodu Google Play. Zrušte, pokud je nabídnuta skutečná platba.</string>
 </resources>

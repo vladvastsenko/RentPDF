@@ -376,4 +376,5 @@
     <string name="billing_offline">Achizițiile nu au putut fi verificate. Conectează-te și restabilește achizițiile.</string>
     <string name="billing_personal_planned">Nu este încă disponibil.</string>
     <string name="billing_offline_limit">Premium funcționează offline până la %1$d zile după verificare. Conectează-te pentru a verifica accesul.</string>
+    <string name="billing_test_mode">Doar testarea plăților. Folosește un cont de tester de licențe și o metodă de plată de test Google Play. Anulează dacă apare o plată reală.</string>
 </resources>

@@ -376,4 +376,5 @@
     <string name="billing_offline">Ostoksia ei voitu tarkistaa. Yhdistä verkkoon ja palauta ostokset.</string>
     <string name="billing_personal_planned">Ei vielä saatavilla.</string>
     <string name="billing_offline_limit">Premium toimii offline-tilassa enintään %1$d päivää tarkistuksen jälkeen. Tarkista käyttöoikeus verkossa.</string>
+    <string name="billing_test_mode">Vain maksujen testaukseen. Käytä lisenssitestaajan tiliä ja Google Playn testimaksutapaa. Peruuta, jos tarjotaan oikeaa maksua.</string>
 </resources>

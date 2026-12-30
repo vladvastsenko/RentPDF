@@ -28,6 +28,23 @@ jobs:
         run: python3 scripts/check-locales.py
       - name: Compile, test and assemble
         run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:compileDebugAndroidTestKotlin
+      - name: Compile isolated billing QA with synthetic public key
+        run: |
+          set -euo pipefail
+          # Never use the merchant license key or release signing secrets in PRs.
+          qa_key="$(openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null | openssl pkey -pubout -outform DER | base64 -w0)"
+          ORG_GRADLE_PROJECT_rentpdfPlayPublicKey="$qa_key" ./gradlew --no-daemon --stacktrace -PrentpdfBillingQa=true :app:testBillingQaUnitTest :app:assembleBillingQa
+          qa_apk=app/build/outputs/apk/billingQa/app-billingQa.apk
+          aapt="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          badging="$("$aapt" dump badging "$qa_apk")"
+          grep -Fq "package: name='fi.vladi.rentpdf'" <<< "$badging"
+          grep -Fq "versionName='0.7.7-billing-qa'" <<< "$badging"
+          grep -Fq "application-label:'RentPDF Billing QA'" <<< "$badging"
+          dev_badging="$("$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)"
+          grep -Fq "package: name='fi.vladi.rentpdf.dev'" <<< "$dev_badging"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$qa_apk"
+          # This key is fictional; do not retain or publish this test APK.
+          rm "$qa_apk"
       - name: Sign trusted main APK with the permanent development key
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
@@ -71,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          name: RentPDF-0.7.6-dev
+          name: RentPDF-0.7.7-dev
           path: app/build/outputs/apk/debug/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4

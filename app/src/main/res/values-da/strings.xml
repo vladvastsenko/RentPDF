@@ -376,4 +376,5 @@
     <string name="billing_offline">Køb kunne ikke verificeres. Opret forbindelse, og gendan køb.</string>
     <string name="billing_personal_planned">Ikke tilgængeligt endnu.</string>
     <string name="billing_offline_limit">Premium fungerer offline i op til %1$d dage efter verificering. Opret forbindelse for at verificere adgangen.</string>
+    <string name="billing_test_mode">Kun betalingstest. Brug en licenstestkonto og en testbetalingsmetode i Google Play. Annuller, hvis der tilbydes en rigtig betaling.</string>
 </resources>

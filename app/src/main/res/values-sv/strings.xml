@@ -376,4 +376,5 @@
     <string name="billing_offline">Köpen kunde inte verifieras. Anslut till internet och återställ köp.</string>
     <string name="billing_personal_planned">Inte tillgängligt ännu.</string>
     <string name="billing_offline_limit">Premium fungerar offline i upp till %1$d dagar efter verifiering. Anslut för att verifiera åtkomsten.</string>
+    <string name="billing_test_mode">Endast betalningstest. Använd ett licenstestkonto och en testbetalningsmetod i Google Play. Avbryt om en riktig betalning erbjuds.</string>
 </resources>

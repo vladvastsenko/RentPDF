@@ -376,4 +376,5 @@
     <string name="billing_offline">Nie można zweryfikować zakupów. Połącz się z internetem i przywróć zakupy.</string>
     <string name="billing_personal_planned">Jeszcze niedostępne.</string>
     <string name="billing_offline_limit">Premium działa offline do %1$d dni od weryfikacji. Połącz się z internetem, aby zweryfikować dostęp.</string>
+    <string name="billing_test_mode">Tylko test płatności. Użyj konta testera licencji i testowej metody płatności w Google Play. Anuluj, jeśli pojawi się rzeczywista płatność.</string>
 </resources>

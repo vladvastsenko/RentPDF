@@ -6,7 +6,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -19,8 +19,16 @@ import fi.vladi.rentpdf.BuildConfig
 @Composable
 fun PlansScreen(l: Labels, state: PremiumUiState, restore: () -> Unit, buy: (String) -> Unit, manage: () -> Unit) {
     val entitlement = state.entitlement
+    var pendingQaOffer by remember { mutableStateOf<String?>(null) }
+    if(BuildConfig.BILLING_QA)pendingQaOffer?.let{id->
+        AlertDialog(onDismissRequest={pendingQaOffer=null},title={Text("RentPDF Billing QA")},
+            text={Text(l.s(R.string.billing_test_mode))},
+            confirmButton={TextButton(enabled=state.canBuy&&state.offers.any{it.id==id},onClick={pendingQaOffer=null;buy(id)}){Text(l.s(R.string.confirm))}},
+            dismissButton={TextButton(onClick={pendingQaOffer=null}){Text(l.s(R.string.cancel))}})
+    }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical=12.dp).testTag("plans-screen"),
         verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        if(BuildConfig.BILLING_QA)Text(l.s(R.string.billing_test_mode),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.error)
         Text(l.s(R.string.plan_sign_free),style=MaterialTheme.typography.bodyMedium)
         PlanCard(l,l.s(R.string.plan_free),entitlement.plan==Plan.FREE,
             listOf(R.string.plan_one_property,R.string.plan_core,R.string.plan_basic_reports,R.string.plan_offline,R.string.plan_no_ads))
@@ -42,7 +50,7 @@ fun PlansScreen(l: Labels, state: PremiumUiState, restore: () -> Unit, buy: (Str
                     state.offers.forEach { option ->
                         val price=option.price+" / "+l.s(if(option.period==PremiumPeriod.MONTH)R.string.plan_month else R.string.plan_year)
                         if (option.trialDays>0) Text(l.s(R.string.plan_trial,option.trialDays),style=MaterialTheme.typography.labelLarge)
-                        Button(enabled=state.canBuy,onClick={buy(option.id)},modifier=Modifier.fillMaxWidth().testTag("premium-"+option.id)){
+                        Button(enabled=state.canBuy,onClick={if(BuildConfig.BILLING_QA)pendingQaOffer=option.id else buy(option.id)},modifier=Modifier.fillMaxWidth().testTag("premium-"+option.id)){
                             Text(l.s(R.string.billing_subscribe)+" · "+price)
                         }
                     }

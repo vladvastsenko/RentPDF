@@ -376,4 +376,5 @@
     <string name="billing_offline">Kunne ikke verifisere kjøp. Koble til nettet og gjenopprett kjøp.</string>
     <string name="billing_personal_planned">Ikke tilgjengelig ennå.</string>
     <string name="billing_offline_limit">Premium fungerer frakoblet i opptil %1$d dager etter verifisering. Koble til nettet for å verifisere tilgang.</string>
+    <string name="billing_test_mode">Kun betalingstest. Bruk en lisens-testkonto og en testbetalingsmåte i Google Play. Avbryt hvis du tilbys en ekte betaling.</string>
 </resources>

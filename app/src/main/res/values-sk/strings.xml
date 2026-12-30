@@ -376,4 +376,5 @@
     <string name="billing_offline">Nákupy sa nepodarilo overiť. Pripojte sa k internetu a obnovte nákupy.</string>
     <string name="billing_personal_planned">Zatiaľ nedostupné.</string>
     <string name="billing_offline_limit">Premium funguje offline až %1$d dní po overení. Pripojte sa a overte prístup.</string>
+    <string name="billing_test_mode">Iba test platieb. Použite účet testera licencií a testovací spôsob platby Google Play. Zrušte, ak sa ponúka skutočná platba.</string>
 </resources>

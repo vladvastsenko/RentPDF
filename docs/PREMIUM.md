@@ -34,12 +34,36 @@ Set the application's **public** Google Play licensing RSA key as
 `ORG_GRADLE_PROJECT_rentpdfPlayPublicKey` in the build environment). Never
 provide a private signing key or service-account credentials. An empty
 or invalid public key disables store checkout and grants no paid access.
-Normal debug builds retain the compile-time development Premium override.
-For a dedicated billing test build, use `-PrentpdfBillingTest=true` to
-turn it off. Debug uses a distinct `.dev` package; live store tests must
-use a matching Play test app and catalog/key or an authorized test-track
-build for the production application ID. The production release guard
-remains in force until the owner authorizes release QA.
+Normal debug builds retain the compile-time development Premium override
+and the distinct `.dev` package. `-PrentpdfBillingTest=true` turns off
+the override for a separately configured .dev catalog, if needed.
+
+For a **license-tester-only** build of the production package, the explicit
+`billingQa` build type (0.7.7) uses the base app ID, debug signature, a
+distinct app label/version suffix, a visible warning plus confirmation
+before checkout, and no development Premium override. It is not a
+release-signed app. After the app and subscription catalog are configured
+in Play Console and an account is enrolled in license testing, build
+with the matching public key:
+
+    ORG_GRADLE_PROJECT_rentpdfPlayPublicKey="<public RSA key>" ./gradlew \
+      -PrentpdfBillingQa=true :app:assembleBillingQa
+
+Use only a license tester account and the Play **test payment instrument**.
+A non-tester account could see a real charge; cancel immediately if that
+occurs. Google permits license testers to sideload debug-signed builds
+with the configured package name. Do not remove any installed production
+or development app to resolve a signature conflict. Do not upload
+Billing QA as a production release. The normal .dev package and the
+production release guard are unchanged. CI builds Billing QA with a
+locally generated synthetic public key solely to verify compilation,
+feature gates, app identity and signature; it removes that APK instead
+of offering it to the user. No real receipt or business key is used.
+
+The owner has deferred Play Console access and live catalog setup. No
+subscription is active from this development work. See the official
+[Play billing testing guide](https://developer.android.com/google/play/billing/test)
+before the eventual license-testing session.
 
 ## Client-side security and offline allowance
 
@@ -99,3 +123,13 @@ review, sign and return without a store purchase.
   final PDFs, existing drafts, backup import and independent languages.
 - Device test of the actual subscription using a license tester and
   matching app/key; verify the purchase in Play Console after purchase.
+
+
+## Synthetic QA (no merchant account)
+
+The Android instrumentation suite verifies actual SDK Purchase parsing
+and receipt signatures using a generated key, wrong package/product,
+pending purchase, corrupted signature and token absence. It stores a
+fictional receipt in an isolated encrypted Keystore cache, reopens it,
+then verifies tampering, expiry and clear operations fail closed. No
+real receipts, licensing keys or production preferences are touched.

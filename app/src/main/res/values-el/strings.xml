@@ -376,4 +376,5 @@
     <string name="billing_offline">Δεν ήταν δυνατή η επαλήθευση αγορών. Συνδεθείτε και επαναφέρετε τις αγορές.</string>
     <string name="billing_personal_planned">Δεν είναι ακόμη διαθέσιμο.</string>
     <string name="billing_offline_limit">Το Premium λειτουργεί εκτός σύνδεσης έως %1$d ημέρες μετά την επαλήθευση. Συνδεθείτε για επαλήθευση πρόσβασης.</string>
+    <string name="billing_test_mode">Μόνο δοκιμή πληρωμών. Χρησιμοποιήστε λογαριασμό δοκιμαστή αδειών και δοκιμαστικό τρόπο πληρωμής Google Play. Ακυρώστε αν προτείνεται πραγματική πληρωμή.</string>
 </resources>

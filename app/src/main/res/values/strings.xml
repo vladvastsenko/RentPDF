@@ -376,4 +376,5 @@
     <string name="billing_offline">Unable to verify purchases now. Reconnect and restore purchases.</string>
     <string name="billing_personal_planned">Not available yet.</string>
     <string name="billing_offline_limit">Premium works offline for up to %1$d days after verification. Reconnect to verify access.</string>
+    <string name="billing_test_mode">Billing test only. Use a licensed tester account and a Google Play test payment method. Cancel if a real payment is offered.</string>
 </resources>

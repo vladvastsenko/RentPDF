@@ -108,7 +108,7 @@ class MainActivity:AppCompatActivity(){
                 ProtectionGate(appLock.locked,labels,appLock.authenticating,appLock.available(),{done->appLock.unlock(labels,done)},welcomeName=settings.name){
                     RentApp(repo,settingsRepo,settings,labels,store,if(appLock.locked)null else incoming.first,
                         entitlement=premiumState.entitlement,appLock=appLock,showInitialWelcome=showRegularWelcome,
-                        premiumState=premiumState,onRestorePremium=premium::refresh,
+                        premiumState=premiumState,onRestorePremium=premium::restore,
                         onBuyPremium={premium.buy(this@MainActivity,it)},onManagePremium={premium.manage(this@MainActivity)},
                         consumed=incoming::consume)
                 }
