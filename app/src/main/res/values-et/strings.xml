@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Vali teema ja kirjuta ainult poolte kokkulepe.</string>
     <string name="lease_clause_topics">Üüri muutmine|Tagatisraha tagastamine|Elanikud ja külalised|Lemmikloomad|Suitsetamine|Remont ja hooldus|Külastused ja ligipääs|Allüür|Kindlustus|Üleandmine ja tagastamine|Teated|Lisad</string>
     <string name="dev_preview_free">Free eelvaade (ainult testimiseks)</string>
+    <string name="lease_appendix">Üürilepingu lisa</string>
+    <string name="lease_add_appendix">Seo lõpetatud ülevaatus</string>
+    <string name="lease_no_completed">Selle lepinguga sobivat lõpetatud sisse- või väljakolimise ülevaatust ei ole.</string>
+    <string name="lease_parent_missing">Enne lisa allkirjastamist impordi täpselt see täielikult allkirjastatud ja tühistamata üürileping.</string>
 </resources>

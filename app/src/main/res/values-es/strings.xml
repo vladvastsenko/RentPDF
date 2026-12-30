@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Elige un tema e introduce solo lo acordado por las partes.</string>
     <string name="lease_clause_topics">Actualización de la renta|Devolución de la fianza|Ocupantes e invitados|Mascotas|Tabaco|Reparaciones y mantenimiento|Visitas y acceso|Subarriendo|Seguro|Entrega y devolución|Notificaciones|Anexos</string>
     <string name="dev_preview_free">Vista previa Free (solo pruebas)</string>
+    <string name="lease_appendix">Anexo al contrato de alquiler</string>
+    <string name="lease_add_appendix">Vincular una inspección completada</string>
+    <string name="lease_no_completed">No hay una inspección de entrada o salida completada que corresponda a este contrato.</string>
+    <string name="lease_parent_missing">Antes de firmar el anexo, importa exactamente ese contrato firmado por todas las partes y no anulado.</string>
 </resources>

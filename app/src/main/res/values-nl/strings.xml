@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Kies een onderwerp en vul alleen de afspraak van de partijen in.</string>
     <string name="lease_clause_topics">Huuraanpassing|Terugbetaling borg|Bewoners en gasten|Huisdieren|Roken|Reparaties en onderhoud|Bezoeken en toegang|Onderverhuur|Verzekering|Overdracht en teruggave|Kennisgevingen|Bijlagen</string>
     <string name="dev_preview_free">Free-voorbeeld (alleen testen)</string>
+    <string name="lease_appendix">Bijlage bij huurovereenkomst</string>
+    <string name="lease_add_appendix">Voltooide inspectie koppelen</string>
+    <string name="lease_no_completed">Geen voltooide opleverings- of vertrekinspectie komt overeen met deze overeenkomst.</string>
+    <string name="lease_parent_missing">Importeer vóór ondertekening van de bijlage exact deze volledig ondertekende, niet geannuleerde huurovereenkomst.</string>
 </resources>

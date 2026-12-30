@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Choose a topic and enter only what the parties have agreed.</string>
     <string name="lease_clause_topics">Rent adjustments|Deposit return|Occupants and guests|Pets|Smoking|Repairs and maintenance|Visits and access|Subletting|Insurance|Handover and return|Notices|Attachments</string>
     <string name="dev_preview_free">Preview Free (development only)</string>
+    <string name="lease_appendix">Appendix to lease agreement</string>
+    <string name="lease_add_appendix">Link a completed inspection</string>
+    <string name="lease_no_completed">No completed move-in or move-out inspection matches this agreement.</string>
+    <string name="lease_parent_missing">Import the exact fully signed, non-annulled lease agreement before signing this appendix.</string>
 </resources>

@@ -5,9 +5,9 @@ Approved product rules (0.7.16):
 - Premium: multiple properties, handover/return records and inventory, comparison, new signing packages, lease builder, advanced and bilingual PDFs, templates, backups. Verified Premium can work offline according to the existing store-proof grace period. Ads are only eligible in Free; actual ads and payments remain development-only/disabled until explicitly configured. The existing Play adapter handles an eligible seven-day offer from the store; there is no resettable local trial.
 - Keep legal content neutral: users enter agreed conditions. Never preselect penalties, legal deadlines, deposit deductions, access rights or other legally sensitive terms. The 25-language guided clause picker writes explicit user-entered text into existing LeaseTerms. No wire-format change in 0.7.16.
 
-## Next implementation phase: persistent contract package
+## Persistent contract package — first implementation in 0.7.17
 
-This is a proposed architecture, not an already implemented file format. Extend the cross-platform schema deliberately, with backward-compatible readers and independent fixtures before enabling sharing. Existing V1–V4 .rentpdf containers and previously signed snapshots must not be modified.
+The first phase implements V4 linked move-in and move-out appendices. See [RENTPDF-v4](RENTPDF-v4.md). Existing V1–V3 .rentpdf files and signed snapshots remain unchanged. The full multi-file package, amendments and signed baseline comparison remain planned.
 
 A lease package should have a stable portable identifier; immutable document references should include document ID, kind, revision and canonical content hash. A handover record is an integral appendix to the specific lease; the return record and comparison are linked to that same lease, not merely to the property name. Preserve separate dates and signer decisions. Explicitly record how an appendix is bound to the agreement: sign the agreement and the appendices independently, and have parties acknowledge the package/appendix references. Do not silently add an attachment to a revision which has already been signed. Do not infer identity or legal effectiveness from a handwritten signature.
 

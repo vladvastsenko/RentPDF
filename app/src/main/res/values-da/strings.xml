@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Vælg emne og angiv kun det, parterne har aftalt.</string>
     <string name="lease_clause_topics">Lejeregulering|Tilbagebetaling af depositum|Beboere og gæster|Kæledyr|Rygning|Reparation og vedligehold|Besøg og adgang|Fremleje|Forsikring|Overdragelse og tilbagelevering|Meddelelser|Bilag</string>
     <string name="dev_preview_free">Free-forhåndsvisning (kun test)</string>
+    <string name="lease_appendix">Bilag til lejeaftale</string>
+    <string name="lease_add_appendix">Tilknyt et afsluttet eftersyn</string>
+    <string name="lease_no_completed">Intet afsluttet ind- eller fraflytningseftersyn matcher denne aftale.</string>
+    <string name="lease_parent_missing">Importér præcis denne fuldt underskrevne, ikke annullerede lejeaftale før bilaget underskrives.</string>
 </resources>

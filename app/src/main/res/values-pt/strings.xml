@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Escolha um tema e indique apenas o que as partes acordaram.</string>
     <string name="lease_clause_topics">Atualização da renda|Devolução da caução|Ocupantes e convidados|Animais de estimação|Tabaco|Reparações e manutenção|Visitas e acesso|Subarrendamento|Seguro|Entrega e devolução|Notificações|Anexos</string>
     <string name="dev_preview_free">Pré-visualização Free (só testes)</string>
+    <string name="lease_appendix">Anexo ao contrato de arrendamento</string>
+    <string name="lease_add_appendix">Associar uma inspeção concluída</string>
+    <string name="lease_no_completed">Nenhuma inspeção de entrada ou saída concluída corresponde a este contrato.</string>
+    <string name="lease_parent_missing">Antes de assinar este anexo, importa exatamente este contrato totalmente assinado e não anulado.</string>
 </resources>

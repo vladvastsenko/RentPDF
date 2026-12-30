@@ -129,7 +129,10 @@ class RepositoryTest {
             assertEquals("Door seal",repo.dao.load(id)!!.rooms.single().items.single().item.name)
             repo.deleteTemplate(tpl.id)
             assertNull(repo.dao.inspectionTemplate(tpl.id))
-            val out=repo.start(p.id,CheckKind.MOVE_OUT,id,entitlement=free)
+            // The new plan gates creating a comparison, not retaining the signed/finished source.
+            assertTrue(runCatching{repo.start(p.id,CheckKind.MOVE_OUT,id,entitlement=free)}.isFailure)
+            assertNotNull(repo.dao.load(id))
+            val out=repo.start(p.id,CheckKind.MOVE_OUT,id,entitlement=premium)
             val result=repo.dao.load(out)!!
             assertEquals(tpl.id,result.inspection.layoutTemplateId)
             assertEquals(original.room.sourceId,result.rooms.single().room.sourceId)

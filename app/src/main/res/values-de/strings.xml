@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Wählen Sie ein Thema und tragen Sie nur die Vereinbarung der Parteien ein.</string>
     <string name="lease_clause_topics">Mietanpassung|Kautionsrückzahlung|Bewohner und Gäste|Haustiere|Rauchen|Reparaturen und Instandhaltung|Besuche und Zutritt|Untervermietung|Versicherung|Übergabe und Rückgabe|Mitteilungen|Anlagen</string>
     <string name="dev_preview_free">Free-Vorschau (nur Test)</string>
+    <string name="lease_appendix">Anlage zum Mietvertrag</string>
+    <string name="lease_add_appendix">Abgeschlossene Prüfung verknüpfen</string>
+    <string name="lease_no_completed">Keine abgeschlossene Ein- oder Auszugsprüfung passt zu diesem Vertrag.</string>
+    <string name="lease_parent_missing">Importiere vor der Unterzeichnung der Anlage genau diesen vollständig unterschriebenen, nicht annullierten Mietvertrag.</string>
 </resources>

@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Válasszon témát, és csak a felek megállapodását írja be.</string>
     <string name="lease_clause_topics">Bérleti díj módosítása|Kaució visszaadása|Lakók és vendégek|Háziállatok|Dohányzás|Javítás és karbantartás|Látogatás és belépés|Albérletbe adás|Biztosítás|Átadás és visszaadás|Értesítések|Mellékletek</string>
     <string name="dev_preview_free">Free előnézet (csak teszt)</string>
+    <string name="lease_appendix">Bérleti szerződés melléklete</string>
+    <string name="lease_add_appendix">Befejezett szemle csatolása</string>
+    <string name="lease_no_completed">Nincs a szerződéshez illő lezárt beköltözési vagy kiköltözési szemle.</string>
+    <string name="lease_parent_missing">A melléklet aláírása előtt importálja pontosan ezt a teljesen aláírt, nem érvénytelenített bérleti szerződést.</string>
 </resources>

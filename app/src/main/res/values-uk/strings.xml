@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Виберіть тему й зазначте лише те, про що домовилися сторони.</string>
     <string name="lease_clause_topics">Зміна орендної плати|Повернення застави|Мешканці та гості|Домашні тварини|Куріння|Ремонт і обслуговування|Відвідування й доступ|Суборенда|Страхування|Передача і повернення|Сповіщення|Додатки</string>
     <string name="dev_preview_free">Режим Free (лише для перевірки)</string>
+    <string name="lease_appendix">Додаток до договору оренди</string>
+    <string name="lease_add_appendix">Прив’язати завершений огляд</string>
+    <string name="lease_no_completed">Немає завершеного огляду при передачі або поверненні, що відповідає договору.</string>
+    <string name="lease_parent_missing">Перед підписанням додатка імпортуйте саме цю повністю підписану та не анульовану редакцію договору.</string>
 </resources>

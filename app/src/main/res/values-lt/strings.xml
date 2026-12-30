@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Pasirinkite temą ir įrašykite tik tai, ką šalys sutarė.</string>
     <string name="lease_clause_topics">Nuomos mokesčio keitimas|Užstato grąžinimas|Gyventojai ir svečiai|Augintiniai|Rūkymas|Remontas ir priežiūra|Apsilankymai ir prieiga|Subnuoma|Draudimas|Perdavimas ir grąžinimas|Pranešimai|Priedai</string>
     <string name="dev_preview_free">Free peržiūra (tik bandymams)</string>
+    <string name="lease_appendix">Nuomos sutarties priedas</string>
+    <string name="lease_add_appendix">Susieti baigtą apžiūrą</string>
+    <string name="lease_no_completed">Nėra šią sutartį atitinkančios baigtos įsikraustymo ar išsikraustymo apžiūros.</string>
+    <string name="lease_parent_missing">Prieš pasirašydami priedą importuokite būtent šią visų šalių pasirašytą ir nepanaikintą sutartį.</string>
 </resources>

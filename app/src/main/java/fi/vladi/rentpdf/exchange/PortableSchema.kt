@@ -59,7 +59,8 @@ internal object PortableSchema {
             text("recipientId"))
         keys(s.document,text("signingPolicy")+mapOf("inspection" to Kind.OBJECT,"baseline" to Kind.NULLABLE_OBJECT,
             "attachments" to Kind.ARRAY,"annotations" to Kind.ARRAY,"history" to Kind.ARRAY),
-            mapOf("leaseAgreement" to Kind.OBJECT))
+            if(s.manifest.getInt("formatVersion")==4)mapOf("leaseReference" to Kind.OBJECT) else mapOf("leaseAgreement" to Kind.OBJECT))
+        if(s.manifest.getInt("formatVersion")==4)LeaseReference.decode(s.document.getJSONObject("leaseReference"))
         inspection(s.document.getJSONObject("inspection"))
         s.document.optJSONObject("baseline")?.let(::inspection)
         s.document.getJSONArray("attachments").objects().forEach{a->keys(a,text("path","sha256"),text("id","name","mimeType"))}

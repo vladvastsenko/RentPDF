@@ -12,7 +12,7 @@ import java.security.DigestInputStream
 import java.security.MessageDigest
 import java.util.zip.ZipFile
 
-data class StoredDocument(val slot:String,val title:String,val documentId:String,val revision:Int,val hash:String,val isLease:Boolean=false,val partyNames:List<String> = emptyList(),val recipientId:String?=null)
+data class StoredDocument(val slot:String,val title:String,val documentId:String,val revision:Int,val hash:String,val isLease:Boolean=false,val partyNames:List<String> = emptyList(),val recipientId:String?=null,val leaseReference:LeaseReference?=null)
 sealed interface ImportResult{
     data class Accepted(val slot:String):ImportResult
     data class Conflict(val incoming:PortableSession,val existing:List<StoredDocument>):ImportResult
@@ -79,7 +79,7 @@ class ExchangeStore internal constructor(context:Context,directory:File,private 
             val decisions=read("signatures.json").getJSONArray("decisions").objects()
             val recipient=m.nullString("recipientId")
             val relevant=people.filter{p->p.id("id")==recipient||decisions.any{it.id("participantId")==p.id("id")}}.ifEmpty{people}
-            StoredDocument(f.nameWithoutExtension,m.text("title"),m.id("documentId"),m.getInt("revision"),sha(m.text("contentSha256")),m.optString("documentType")=="LEASE",relevant.map{it.text("name")},recipient)
+            StoredDocument(f.nameWithoutExtension,m.text("title"),m.id("documentId"),m.getInt("revision"),sha(m.text("contentSha256")),m.optString("documentType")=="LEASE",relevant.map{it.text("name")},recipient,if(m.getInt("formatVersion")==4)LeaseReference.decode(read("document.json").getJSONObject("leaseReference"))else null)
         }}.getOrNull()
     }.sortedWith(compareByDescending<StoredDocument>{saved(it.slot).lastModified()}.thenBy{it.slot})
     fun open(slot:String):PortableSession{
@@ -88,7 +88,24 @@ class ExchangeStore internal constructor(context:Context,directory:File,private 
         val digest=MessageDigest.getInstance("SHA-256")
         val s=DigestInputStream(saved(slot).inputStream(),digest).use{Container.extract(it,stage())}
         s.savedCopyVersion=SavedCopyVersion(slot,digest.digest().joinToString(""){(it.toInt() and 255).toString(16).padStart(2,'0')})
-        return attach(s)
+        val attached=attach(s)
+        try{
+            attached.leaseReference?.let{ref->
+                var found=false
+                var annulled=false
+                list().filter{it.isLease&&ref.matches(it.documentId,it.revision,it.hash)}.forEach{entry->
+                    runCatching{
+                        val parent=saved(entry.slot).inputStream().use{Container.extract(it,stage())}
+                        try{
+                            if(ref.matches(parent.id,parent.revision,parent.hash)&&parent.status==DocumentStatus.ANNULLED)annulled=true
+                            if(ref.verifies(parent,attached))found=true
+                        }finally{parent.close()}
+                    }
+                }
+                attached.leaseParentVerified=found&&!annulled
+            }
+            return attached
+        }catch(t:Throwable){attached.close();throw t}
     }
     private fun attach(s:PortableSession,recover:Boolean=true):PortableSession{
         try{
@@ -130,10 +147,25 @@ class ExchangeStore internal constructor(context:Context,directory:File,private 
         val i=Inspection(propertyId=property.id,kind=CheckKind.CUSTOM.name,propertyName=property.name,address=property.address,owner=property.owner,tenant=property.tenant,observedDate=DateOnly.today().toString())
         return createDocument(InspectionDetails(i,emptyList(),emptyList(),emptyList()),null,photos,terms)
     }
-    private fun createDocument(after:InspectionDetails,before:InspectionDetails?,photos:PhotoStore,lease:LeaseTerms?):String {
+    /** The agreement stays untouched; its exact signed revision is frozen into the new appendix. */
+    fun createLeaseAppendix(agreementSlot:String,after:InspectionDetails,photos:PhotoStore,entitlement:Entitlement):String=synchronized(commitLock){
+        check(entitlement.permits(Feature.LEASE_BUILDER)&&entitlement.permits(Feature.HANDOVER))
+        val parent=open(agreementSlot)
+        try{
+            check(parent.lease!=null&&parent.allSigned&&parent.status!=DocumentStatus.ANNULLED)
+            val base=parent.current.inspection;val i=after.inspection
+            val ref=LeaseReference(parent.id,parent.revision,parent.hash,i.kind)
+            require(i.completedAt!=null&&i.propertyId==base.propertyId&&i.address==base.address&&i.owner==base.owner&&i.tenant==base.tenant)
+            require(after.rooms.isNotEmpty()||after.records.isNotEmpty())
+            // Preserve the signed property title. Never relabel a different tenant or owner.
+            val frozen=after.copy(inspection=i.copy(propertyName=base.propertyName,owner=base.owner,tenant=base.tenant))
+            createDocument(frozen,null,photos,null,ref,JSONObject(parent.participants.toString()))
+        }finally{parent.close()}
+    }
+    private fun createDocument(after:InspectionDetails,before:InspectionDetails?,photos:PhotoStore,lease:LeaseTerms?,reference:LeaseReference?=null,linkedParticipants:JSONObject?=null):String {
         val root=stage()
         try{
-            val m=obj("formatVersion" to 3,"documentId" to newId(),"revision" to 1,"contentSha256" to "",
+            val m=obj("formatVersion" to (if(reference!=null)4 else 3),"documentId" to newId(),"revision" to 1,"contentSha256" to "",
                 "createdAt" to nowIso(),"title" to after.inspection.propertyName,"ready" to false,"sent" to false,"lifecycle" to "ACTIVE")
             val annotations=mutableListOf<JSONObject>()
             val current=Snapshot.encode(after,photos,root,annotations)
@@ -143,11 +175,12 @@ class ExchangeStore internal constructor(context:Context,directory:File,private 
                 "history" to arr(listOf(obj("id" to newId(),"at" to nowIso(),"action" to "CREATE","parentSha256" to null))),
                 "signingPolicy" to "ONE_DEVICE_PER_PARTICIPANT")
             lease?.let{document.put("leaseAgreement",it.json())}
+            reference?.let{document.put("leaseReference",it.json())}
             val people=mutableListOf<JSONObject>()
             val i=after.inspection
             if(i.owner.isNotBlank())people.add(obj("id" to newId(),"name" to i.owner,"role" to "OWNER","customRole" to ""))
             if(i.tenant.isNotBlank())people.add(obj("id" to newId(),"name" to i.tenant,"role" to "TENANT","customRole" to ""))
-            val s=PortableSession(root,m,document,obj("participants" to arr(people)),obj("decisions" to arr(emptyList<Any>())))
+            val s=PortableSession(root,m,document,linkedParticipants?:obj("participants" to arr(people)),obj("decisions" to arr(emptyList<Any>())))
             val slot=newId();save(slot,s);return slot
         }finally{root.deleteRecursively()}
     }

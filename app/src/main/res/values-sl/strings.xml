@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Izberite temo in vnesite le dogovor strank.</string>
     <string name="lease_clause_topics">Sprememba najemnine|Vračilo varščine|Stanovalci in gostje|Hišni ljubljenčki|Kajenje|Popravila in vzdrževanje|Obiski in dostop|Podnajem|Zavarovanje|Predaja in vračilo|Obvestila|Priloge</string>
     <string name="dev_preview_free">Predogled Free (samo test)</string>
+    <string name="lease_appendix">Priloga k najemni pogodbi</string>
+    <string name="lease_add_appendix">Poveži zaključen pregled</string>
+    <string name="lease_no_completed">Noben zaključen pregled ob vselitvi ali izselitvi ne ustreza pogodbi.</string>
+    <string name="lease_parent_missing">Pred podpisom priloge uvozite točno to v celoti podpisano in nerazveljavljeno najemno pogodbo.</string>
 </resources>

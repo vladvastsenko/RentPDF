@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Wybierz temat i wpisz wyłącznie uzgodnienia stron.</string>
     <string name="lease_clause_topics">Zmiana czynszu|Zwrot kaucji|Mieszkańcy i goście|Zwierzęta|Palenie|Naprawy i konserwacja|Wizyty i dostęp|Podnajem|Ubezpieczenie|Przekazanie i zwrot|Powiadomienia|Załączniki</string>
     <string name="dev_preview_free">Podgląd Free (tylko test)</string>
+    <string name="lease_appendix">Załącznik do umowy najmu</string>
+    <string name="lease_add_appendix">Powiąż ukończone oględziny</string>
+    <string name="lease_no_completed">Brak ukończonych oględzin przy przekazaniu lub zwrocie zgodnych z tą umową.</string>
+    <string name="lease_parent_missing">Przed podpisaniem załącznika zaimportuj dokładnie tę w pełni podpisaną i nieanulowaną umowę najmu.</string>
 </resources>

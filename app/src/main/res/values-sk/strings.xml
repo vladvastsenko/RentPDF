@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Vyberte tému a zadajte len dohodu strán.</string>
     <string name="lease_clause_topics">Zmena nájomného|Vrátenie zábezpeky|Obyvatelia a hostia|Domáce zvieratá|Fajčenie|Opravy a údržba|Návštevy a prístup|Podnájom|Poistenie|Odovzdanie a vrátenie|Oznámenia|Prílohy</string>
     <string name="dev_preview_free">Náhľad Free (len test)</string>
+    <string name="lease_appendix">Príloha k nájomnej zmluve</string>
+    <string name="lease_add_appendix">Pripojiť dokončenú obhliadku</string>
+    <string name="lease_no_completed">Tejto zmluve nezodpovedá žiadna dokončená obhliadka pri prevzatí alebo vrátení.</string>
+    <string name="lease_parent_missing">Pred podpisom prílohy importujte presne túto úplne podpísanú a nezrušenú nájomnú zmluvu.</string>
 </resources>

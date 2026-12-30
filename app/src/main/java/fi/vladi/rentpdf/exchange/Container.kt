@@ -29,17 +29,20 @@ class PortableSession(val stage:File,var manifest:JSONObject,var document:JSONOb
     private var device:SigningDevice?=null
     internal var savedCopyVersion:SavedCopyVersion?=null
     internal fun useDevice(value:SigningDevice):PortableSession{device=value;return this}
-    val devicePolicy get()=manifest.getInt("formatVersion")==3
+    val devicePolicy get()=manifest.getInt("formatVersion")>=3
     val recipient get()=manifest.nullString("recipientId")
     /** An unsigned invitation keeps its address even when shared as an ordinary copy. */
     val pendingRecipient get()=recipient?.takeIf{ready&&!closed&&status!=DocumentStatus.REJECTED&&decision(it)==null}
     val localDecision get()=device?.let{d->signed.singleOrNull{it.optString("deviceTag")==d.tag}}
     val localParticipantId get()=device?.participant()?:localDecision?.id("participantId")
     val lease get()=document.optJSONObject("leaseAgreement")?.let(LeaseTerms::decode)
-    val canPrepare get()=editable&&parties.isNotEmpty()&&(lease?.let{it.complete()&&current.inspection.address.isNotBlank()&&parties.any{p->p.text("role")=="OWNER"}&&parties.any{p->p.text("role")=="TENANT"}}?:true)
+    val leaseReference get()=document.optJSONObject("leaseReference")?.let(LeaseReference::decode)
+    internal var leaseParentVerified=false
+    val leaseParentAvailable get()=leaseReference==null||leaseParentVerified
+    val canPrepare get()=leaseParentAvailable&&editable&&parties.isNotEmpty()&&(lease?.let{it.complete()&&current.inspection.address.isNotBlank()&&parties.any{p->p.text("role")=="OWNER"}&&parties.any{p->p.text("role")=="TENANT"}}?:true)
     fun canDecide(participant:String):Boolean{
         val d=device?:return false
-        return devicePolicy&&ready&&!closed&&status!=DocumentStatus.REJECTED&&decision(participant)==null&&parties.any{it.id("id")==participant}&&
+        return leaseParentAvailable&&devicePolicy&&ready&&!closed&&status!=DocumentStatus.REJECTED&&decision(participant)==null&&parties.any{it.id("id")==participant}&&
             (recipient==null||recipient==participant)&&
             (d.participant()==null||d.participant()==participant)&&localDecision==null
     }
@@ -70,7 +73,7 @@ class PortableSession(val stage:File,var manifest:JSONObject,var document:JSONOb
     fun decision(id:String)=signed.firstOrNull{it.text("participantId")==id}
     fun file(path:String):File{require(Container.allowed(path));return File(stage,path)}
     fun contentHash()=Canonical.hash(Canonical.encode(obj("documentId" to id,"revision" to revision,"document" to document,"participants" to participants)))
-    fun rehash(){manifest.put("contentSha256",contentHash());manifest.put("title",title);if(devicePolicy)manifest.put("documentType",if(lease!=null)"LEASE" else "INSPECTION")}
+    fun rehash(){manifest.put("contentSha256",contentHash());manifest.put("title",title);if(devicePolicy)manifest.put("documentType",if(leaseReference!=null)"LEASE_APPENDIX" else if(lease!=null)"LEASE" else "INSPECTION")}
     private fun history(action:String,parent:String?,target:String?=null){
         document.getJSONArray("history").put(obj("id" to newId(),"at" to nowIso(),"action" to action,"parentSha256" to parent,"targetId" to target))
     }
@@ -78,17 +81,17 @@ class PortableSession(val stage:File,var manifest:JSONObject,var document:JSONOb
         val previous=hash
         manifest.put("revision",revision+1).put("ready",false).put("sent",false).put("lifecycle","ACTIVE")
         manifest.remove("recipientId")
-        manifest.put("formatVersion",3)
+        manifest.put("formatVersion",if(leaseReference!=null)4 else 3)
         document.put("signingPolicy","ONE_DEVICE_PER_PARTICIPANT")
         history(action,previous,target);rehash()
     }
     fun addParty(name:String,role:PartyRole,custom:String){
-        check(editable);require(name.isNotBlank()&&name.length<=300&&custom.length<=300&& (role!=PartyRole.CUSTOM||custom.isNotBlank()))
+        check(editable&&leaseReference==null);require(name.isNotBlank()&&name.length<=300&&custom.length<=300&& (role!=PartyRole.CUSTOM||custom.isNotBlank()))
         participants.getJSONArray("participants").put(obj("id" to newId(),"name" to name.trim(),"role" to role.name,"customRole" to if(role==PartyRole.CUSTOM)custom.trim()else ""))
         advance("ADD_PARTICIPANT")
     }
     fun removeParty(id:String){
-        check(editable);party(id)
+        check(editable&&leaseReference==null);party(id)
         participants.put("participants",arr(parties.filterNot{it.id("id")==id}));advance("REMOVE_PARTICIPANT",id)
     }
     private fun inspectionJson():JSONObject{check(lease==null);return document.getJSONObject("inspection")}
@@ -420,7 +423,7 @@ object Container {
         }
     }
     fun validate(s:PortableSession){
-        require(s.manifest.get("formatVersion") in setOf(1,2,3)&&s.manifest.get("revision") is Int&&s.revision>=1&&s.revision<1000000)
+        require(s.manifest.get("formatVersion") in setOf(1,2,3,4)&&s.manifest.get("revision") is Int&&s.revision>=1&&s.revision<1000000)
         // Validate the full v3 shape before decoding or presenting content to a signer.
         if(s.devicePolicy)PortableSchema.validate(s)
         s.id;iso(s.manifest.text("createdAt"));require(sha(s.hash)==s.contentHash())
@@ -440,14 +443,19 @@ object Container {
         // Older clients must reject extensions instead of signing a partial rendering.
         val extended=listOfNotNull(s.document.getJSONObject("inspection"),s.document.optJSONObject("baseline")).any{j->j.getJSONArray("records").objects().any{it.has("inventory")||it.has("photos")}}
         require(!extended||s.manifest.getInt("formatVersion")>=2)
-        require(if(s.devicePolicy)s.document.text("signingPolicy")=="ONE_DEVICE_PER_PARTICIPANT" else !s.document.has("signingPolicy")&&!s.document.has("leaseAgreement"))
+        require(if(s.devicePolicy)s.document.text("signingPolicy")=="ONE_DEVICE_PER_PARTICIPANT" else !s.document.has("signingPolicy")&&!s.document.has("leaseAgreement")&&!s.document.has("leaseReference"))
         if(s.devicePolicy){
             require(!s.document.has("leaseAgreement")||s.document.optJSONObject("leaseAgreement")!=null)
-            require(s.manifest.text("documentType")==if(s.lease!=null)"LEASE" else "INSPECTION")
+            require(s.manifest.text("documentType")==if(s.leaseReference!=null)"LEASE_APPENDIX" else if(s.lease!=null)"LEASE" else "INSPECTION")
             s.recipient?.let{s.party(it);require(s.ready)}
             val devices=s.signed.map{sha(it.text("deviceTag"))}
             require(devices.distinct().size==devices.size){"One device supplied multiple decisions"}
         }else require(!s.manifest.has("recipientId")&&s.signed.none{it.has("deviceTag")})
+        require((s.manifest.getInt("formatVersion")==4)==(s.leaseReference!=null))
+        s.leaseReference?.let{ref->
+            require(ref.agreementId!=s.id&&s.lease==null&&before==null&&after.inspection.kind==ref.kind)
+            require(after.inspection.address.isNotBlank()&&s.parties.any{it.text("role")=="OWNER"}&&s.parties.any{it.text("role")=="TENANT"})
+        }
         s.lease?.let{terms->
             require(after.rooms.isEmpty()&&after.records.isEmpty()&&before==null&&s.annotations.isEmpty())
             require(!s.ready||(terms.complete()&&after.inspection.address.isNotBlank()&&s.parties.any{it.text("role")=="OWNER"}&&s.parties.any{it.text("role")=="TENANT"}))

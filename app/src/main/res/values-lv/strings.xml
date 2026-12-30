@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Izvēlies tēmu un ieraksti tikai pušu saskaņoto.</string>
     <string name="lease_clause_topics">Nomas maksas maiņa|Drošības naudas atmaksa|Iedzīvotāji un viesi|Mājdzīvnieki|Smēķēšana|Remonts un apkope|Apmeklējumi un piekļuve|Apakšnoma|Apdrošināšana|Nodošana un atdošana|Paziņojumi|Pielikumi</string>
     <string name="dev_preview_free">Free priekšskatījums (tikai testiem)</string>
+    <string name="lease_appendix">Īres līguma pielikums</string>
+    <string name="lease_add_appendix">Piesaistīt pabeigtu apskati</string>
+    <string name="lease_no_completed">Nav pabeigtas ievākšanās vai izvākšanās apskates, kas atbilst šim līgumam.</string>
+    <string name="lease_parent_missing">Pirms pielikuma parakstīšanas importējiet tieši šo pilnībā parakstīto un neatcelto īres līgumu.</string>
 </resources>

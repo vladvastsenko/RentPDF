@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Alege un subiect și introdu doar ce au convenit părțile.</string>
     <string name="lease_clause_topics">Modificarea chiriei|Restituirea garanției|Ocupanți și oaspeți|Animale de companie|Fumat|Reparații și întreținere|Vizite și acces|Subînchiriere|Asigurare|Predare și returnare|Notificări|Anexe</string>
     <string name="dev_preview_free">Previzualizare Free (doar test)</string>
+    <string name="lease_appendix">Anexă la contractul de închiriere</string>
+    <string name="lease_add_appendix">Asociază o inspecție finalizată</string>
+    <string name="lease_no_completed">Nicio inspecție finalizată la predare sau restituire nu corespunde contractului.</string>
+    <string name="lease_parent_missing">Înainte de semnarea anexei, importă exact acest contract semnat integral și neanulat.</string>
 </resources>

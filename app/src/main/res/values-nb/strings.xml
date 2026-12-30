@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Velg tema og skriv bare det partene har avtalt.</string>
     <string name="lease_clause_topics">Leiejustering|Tilbakebetaling av depositum|Beboere og gjester|Kjæledyr|Røyking|Reparasjoner og vedlikehold|Besøk og adgang|Fremleie|Forsikring|Overlevering og tilbakelevering|Varsler|Vedlegg</string>
     <string name="dev_preview_free">Free-forhåndsvisning (kun testing)</string>
+    <string name="lease_appendix">Vedlegg til leieavtale</string>
+    <string name="lease_add_appendix">Knytt til en fullført inspeksjon</string>
+    <string name="lease_no_completed">Ingen fullført inn- eller utflyttingsinspeksjon samsvarer med avtalen.</string>
+    <string name="lease_parent_missing">Importer nøyaktig denne fullstendig signerte, ikke annullerte leieavtalen før vedlegget signeres.</string>
 </resources>

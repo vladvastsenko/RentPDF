@@ -79,7 +79,7 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
     val partyCode=party?.let{Canonical.hash(it.id("id").toByteArray(Charsets.UTF_8)).take(8)}
     val role=party?.let{if(encrypted)roleName(PartyRole.valueOf(it.text("role")))else partyRole(it)}
     // Password protection would be misleading if the basename leaked names/addresses.
-    return listOfNotNull("RentPDF",if(encrypted)null else safe(address,42),safe(state,30),
+    return listOfNotNull("RentPDF",if(encrypted)null else safe(address,42),safe(state,30),s.leaseReference?.let{safe(kind(it.kind),16)},
         role?.let{safe(it,28)},if(encrypted)null else party?.let{safe(it.text("name"),32)},
         documentCode,partyCode,"r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
     ).filter{it.isNotBlank()}.joinToString("_")+".rentpdf"
@@ -112,6 +112,7 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
     var pendingExport by rememberSaveable{mutableStateOf<String?>(null)}
     var pendingExportSlot by rememberSaveable{mutableStateOf<String?>(null)}
     var pendingSaveUri by rememberSaveable{mutableStateOf<Uri?>(null)}
+    val inspections by remember(repo){repo.dao.inspections()}.collectAsState(initial=emptyList())
     var chooseProperty by rememberSaveable{mutableStateOf(false)}
     var newLeaseProperty by rememberSaveable(stateSaver=NullablePropertySaver){mutableStateOf<Property?>(null)}
     var editingLeaseKey by rememberSaveable{mutableStateOf<String?>(null)}
@@ -399,8 +400,8 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
             Button(enabled=!busy,onClick={importLauncher.launch(arrayOf(Container.MIME,"application/zip","application/octet-stream","*/*"))},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_import))}
             LazyColumn(verticalArrangement=Arrangement.spacedBy(8.dp),contentPadding=PaddingValues(vertical=12.dp)){
                 item{Text(l.s(if(leaseMode)R.string.lease_neutral else R.string.exchange_intro),style=MaterialTheme.typography.bodyMedium)}
-                items(listing.filter{!leaseMode||it.isLease},key={it.slot}){d->Card(enabled=!busy,onClick={runWork{open(d.slot)}},modifier=Modifier.fillMaxWidth()){
-                    Column(Modifier.padding(12.dp)){Text(d.title,style=MaterialTheme.typography.titleMedium);if(d.isLease)Text(l.s(R.string.lease_agreement));Text(l.s(R.string.revision_number,d.revision));if(d.partyNames.isNotEmpty())Text(d.partyNames.joinToString(" · "),style=MaterialTheme.typography.bodySmall)}
+                items(listing.filter{!leaseMode||it.isLease||it.leaseReference!=null},key={it.slot}){d->Card(enabled=!busy,onClick={runWork{open(d.slot)}},modifier=Modifier.fillMaxWidth()){
+                    Column(Modifier.padding(12.dp)){Text(d.title,style=MaterialTheme.typography.titleMedium);if(d.isLease)Text(l.s(R.string.lease_agreement));d.leaseReference?.let{Text(l.s(R.string.lease_appendix)+" · "+l.kind(it.kind))};Text(l.s(R.string.revision_number,d.revision));if(d.partyNames.isNotEmpty())Text(d.partyNames.joinToString(" · "),style=MaterialTheme.typography.bodySmall)}
                 }}
             }
         }else key(stamp){
@@ -422,6 +423,10 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
             var removal by remember{mutableStateOf<Pair<Int,(PortableSession)->Unit>?>(null)}
             val current=s.current
             val lease=s.lease
+            val reference=s.leaseReference
+            var chooseAppendix by remember{mutableStateOf(false)}
+            val eligible=inspections.filter{i->i.completedAt!=null&&i.propertyId==current.inspection.propertyId&&
+                i.address==current.inspection.address&&i.owner==current.inspection.owner&&i.tenant==current.inspection.tenant&&i.kind in setOf(CheckKind.MOVE_IN.name,CheckKind.MOVE_OUT.name)}
             val mayEdit=s.editable&&entitlement.permits(Feature.DOCUMENT_CREATION)
             val signedCount=s.signed.count{it.text("decision")=="SIGN"}
             val baseline=s.baseline
@@ -430,6 +435,13 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                 item{
                     TextButton(enabled=!busy,onClick={closeCurrent()}){Text(l.s(R.string.back))}
                     if(lease!=null)Text(l.s(R.string.lease_agreement),style=MaterialTheme.typography.titleLarge)
+                    reference?.let{ref->
+                        Text(l.s(R.string.lease_appendix)+" · "+l.kind(ref.kind),style=MaterialTheme.typography.titleLarge)
+                        Text(l.s(R.string.lease_agreement)+" · "+l.s(R.string.revision_number,ref.agreementRevision))
+                        Text("ID: "+ref.agreementId,style=MaterialTheme.typography.labelSmall)
+                        Text(l.s(R.string.document_checksum)+": "+ref.agreementSha256,style=MaterialTheme.typography.labelSmall)
+                        if(!s.leaseParentAvailable)Text(l.s(R.string.lease_parent_missing),color=MaterialTheme.colorScheme.error)
+                    }
                     Text(s.title,style=MaterialTheme.typography.headlineSmall)
                     Text(l.statusName(s.status),color=MaterialTheme.colorScheme.primary)
                     Text(l.s(R.string.revision_number,s.revision)+" · "+l.s(R.string.exchange_progress,signedCount,s.parties.size))
@@ -446,6 +458,23 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                     l.leaseLines(lease).forEach{(field,value)->Text(field,style=MaterialTheme.typography.labelMedium);Text(value);Spacer(Modifier.height(6.dp))}
                     if(mayEdit)OutlinedButton(enabled=!busy,onClick={error=false;editingLeaseKey=currentEditKey},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.edit))}
                 }
+                if(lease!=null){
+                    item{
+                        Text(l.s(R.string.lease_appendix),style=MaterialTheme.typography.titleLarge)
+                        if(s.allSigned&&s.status!=DocumentStatus.ANNULLED&&entitlement.permits(Feature.LEASE_BUILDER)){
+                            OutlinedButton(enabled=!busy,onClick={chooseAppendix=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.lease_add_appendix))}
+                        }
+                    }
+                    items(listing.filter{it.leaseReference?.matches(s.id,s.revision,s.hash)==true},key={"appendix-"+it.slot}){d->
+                        Card(enabled=!busy,onClick={runWork{open(d.slot)}},modifier=Modifier.fillMaxWidth()){
+                            Column(Modifier.padding(12.dp)){
+                                Text(l.kind(requireNotNull(d.leaseReference).kind),style=MaterialTheme.typography.titleMedium)
+                                Text(l.s(R.string.revision_number,d.revision))
+                                Text(d.partyNames.joinToString(" · "),style=MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
                 item{
                     Text(l.s(R.string.exchange_participants),style=MaterialTheme.typography.titleLarge)
                     Text(l.s(R.string.exchange_device_rule),style=MaterialTheme.typography.bodySmall)
@@ -459,7 +488,7 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                         Text(p.text("name")+" · "+l.partyRole(p),style=MaterialTheme.typography.titleMedium)
                         Text(when(decision?.text("decision")){"SIGN"->l.s(R.string.exchange_copy_signed)+" "+p.text("name");"REJECT"->l.s(R.string.exchange_rejected);else->l.s(R.string.exchange_waiting)})
                         decision?.let{d->Text(d.text("at"));if(d.text("decision")=="SIGN"){Text(l.s(R.string.exchange_ack));PortableImage(l,s.file(d.text("path")),100)}else Text(d.text("reason"))}
-                        if(mayEdit)TextButton(enabled=!busy,onClick={mutate{it.removeParty(pid)}}){Text(l.s(R.string.delete))}
+                        if(mayEdit&&reference==null)TextButton(enabled=!busy,onClick={mutate{it.removeParty(pid)}}){Text(l.s(R.string.delete))}
                         if(s.canDecide(pid)){
                             Row{Button(enabled=!busy&&integrity==true,onClick={reviewing=pid}){Text(l.s(R.string.sign))};TextButton(enabled=!busy&&integrity==true,onClick={runCatching{s.reviewStamp(pid)}.onSuccess{rejecting=it}.onFailure{error=true}}){Text(l.s(R.string.exchange_reject))}}
                         }
@@ -468,7 +497,7 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                         }
                     }}
                 }
-                if(mayEdit)item{
+                if(mayEdit&&reference==null)item{
                     OutlinedButton(enabled=!busy,onClick={adding=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_add_party))}
                 }
                 if(s.editable)item{
@@ -600,6 +629,28 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                 }
                 }
             }
+            if(!locked&&chooseAppendix)AlertDialog(
+                onDismissRequest={chooseAppendix=false},title={Text(l.s(R.string.lease_add_appendix))},
+                text={Column(Modifier.verticalScroll(rememberScrollState())){
+                    if(eligible.isEmpty())Text(l.s(R.string.lease_no_completed))
+                    eligible.forEach{i->
+                        TextButton(enabled=!busy,onClick={
+                            chooseAppendix=false
+                            runWork{
+                                val agreement=requireNotNull(slot)
+                                val id=withContext(Dispatchers.IO){
+                                    MediaTransactions.snapshot{
+                                        val after=requireNotNull(repo.dao.load(i.id))
+                                        store.createLeaseAppendix(agreement,after,photos,entitlement)
+                                    }
+                                }
+                                open(id);refresh()
+                            }
+                        },modifier=Modifier.fillMaxWidth()){
+                            Text(l.kind(i.kind)+" · "+l.dateOnly(i.portableDate()))
+                        }
+                    }
+                }},confirmButton={TextButton(onClick={chooseAppendix=false}){Text(l.s(R.string.cancel))}})
             if(mayEdit)editingRecord?.let{r->RecordDialog(l,r,photos,r.valueCurrency,{editingRecord=null}){value->editingRecord=null;mutate{it.putRecord(value)}}}
             if(mayEdit)editingPhoto?.let{p->PhotoEditor(l,s.file(p.original),p.marks,{editingPhoto=null}){marks->editingPhoto=null;mutate{it.annotatePhoto(p.id,marks)}}}
             if(adding)PartyDialog(l,{adding=false},mayEdit){name,role,custom->adding=false;mutate{it.addParty(name,role,custom)}}

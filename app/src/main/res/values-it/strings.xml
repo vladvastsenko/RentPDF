@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Scegli un argomento e inserisci solo quanto concordato dalle parti.</string>
     <string name="lease_clause_topics">Adeguamento del canone|Restituzione del deposito|Occupanti e ospiti|Animali domestici|Fumo|Riparazioni e manutenzione|Visite e accesso|Sublocazione|Assicurazione|Consegna e riconsegna|Comunicazioni|Allegati</string>
     <string name="dev_preview_free">Anteprima Free (solo test)</string>
+    <string name="lease_appendix">Allegato al contratto di locazione</string>
+    <string name="lease_add_appendix">Collega un’ispezione completata</string>
+    <string name="lease_no_completed">Nessuna ispezione di ingresso o uscita completata corrisponde a questo contratto.</string>
+    <string name="lease_parent_missing">Prima di firmare questo allegato, importa questo esatto contratto firmato da tutte le parti e non annullato.</string>
 </resources>

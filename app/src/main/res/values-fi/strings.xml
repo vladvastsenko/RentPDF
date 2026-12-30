@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Valitse aihe ja kirjaa vain osapuolten sopima ehto.</string>
     <string name="lease_clause_topics">Vuokrankorotukset|Vakuuden palautus|Asukkaat ja vieraat|Lemmikit|Tupakointi|Korjaukset ja kunnossapito|Käynnit ja pääsy|Alivuokraus|Vakuutukset|Luovutus ja palautus|Ilmoitukset|Liitteet</string>
     <string name="dev_preview_free">Free-esikatselu (vain testaus)</string>
+    <string name="lease_appendix">Vuokrasopimuksen liite</string>
+    <string name="lease_add_appendix">Liitä valmis tarkastus</string>
+    <string name="lease_no_completed">Tähän sopimukseen ei löydy valmista muutto- tai poismuuttotarkastusta.</string>
+    <string name="lease_parent_missing">Tuo ennen liitteen allekirjoittamista täsmälleen tämä kokonaan allekirjoitettu, mitätöimätön vuokrasopimus.</string>
 </resources>

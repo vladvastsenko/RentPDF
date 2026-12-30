@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Choisissez un sujet et saisissez uniquement ce que les parties ont convenu.</string>
     <string name="lease_clause_topics">Révision du loyer|Restitution du dépôt|Occupants et invités|Animaux domestiques|Tabac|Réparations et entretien|Visites et accès|Sous-location|Assurance|Remise et restitution|Notifications|Annexes</string>
     <string name="dev_preview_free">Aperçu Free (test uniquement)</string>
+    <string name="lease_appendix">Annexe au bail</string>
+    <string name="lease_add_appendix">Associer un état des lieux terminé</string>
+    <string name="lease_no_completed">Aucun état des lieux d’entrée ou de sortie terminé ne correspond à ce bail.</string>
+    <string name="lease_parent_missing">Avant de signer cette annexe, importe ce bail exact, intégralement signé et non annulé.</string>
 </resources>

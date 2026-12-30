@@ -393,4 +393,8 @@
     <string name="lease_clause_instruction">Välj ämne och ange endast vad parterna har avtalat.</string>
     <string name="lease_clause_topics">Hyresändringar|Återbetalning av deposition|Boende och gäster|Husdjur|Rökning|Reparationer och underhåll|Besök och tillträde|Andrahandsuthyrning|Försäkring|Överlämning och återlämning|Meddelanden|Bilagor</string>
     <string name="dev_preview_free">Free-förhandsvisning (endast test)</string>
+    <string name="lease_appendix">Bilaga till hyresavtal</string>
+    <string name="lease_add_appendix">Koppla en slutförd besiktning</string>
+    <string name="lease_no_completed">Ingen slutförd in- eller utflyttningsbesiktning motsvarar detta avtal.</string>
+    <string name="lease_parent_missing">Importera exakt detta fullständigt undertecknade, ej annullerade avtal innan bilagan undertecknas.</string>
 </resources>

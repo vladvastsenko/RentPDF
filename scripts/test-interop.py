@@ -140,7 +140,17 @@ def v3_shape(manifest, document, parties, signatures):
     shape(manifest, strings("documentId contentSha256 createdAt title lifecycle documentType") |
           {"formatVersion": int, "revision": int, "ready": bool, "sent": bool}, strings("recipientId"))
     shape(document, {"signingPolicy": str, "inspection": dict, "baseline": (dict, type(None)),
-                     "attachments": list, "annotations": list, "history": list}, {"leaseAgreement": dict})
+                     "attachments": list, "annotations": list, "history": list}, {"leaseReference": dict} if manifest["formatVersion"] == 4 else {"leaseAgreement": dict})
+    if manifest["formatVersion"] == 4:
+        require("leaseReference" in document, "missing reference")
+        ref = document["leaseReference"]
+        shape(ref, strings("agreementId agreementSha256 kind") | {"agreementRevision": int})
+        require(canonical_uuid(ref["agreementId"]) != manifest["documentId"]
+                and 1 <= ref["agreementRevision"] < 1000000
+                and SHA.fullmatch(ref["agreementSha256"]), "invalid lease reference")
+        require(ref["kind"] in ("MOVE_IN", "MOVE_OUT") and document["inspection"]["kind"] == ref["kind"]
+                and document["baseline"] is None and bool(document["inspection"]["address"].strip()), "invalid appendix")
+        require({"OWNER", "TENANT"} <= {p["role"] for p in parties["participants"]}, "missing lease roles")
     inspection(document["inspection"])
     if document["baseline"] is not None:
         inspection(document["baseline"])
@@ -197,7 +207,7 @@ def read_package(source):
         ("manifest", "document", "participants", "signatures", "checksums"))
     require(checksums["files"] == {p: h for p, h in hashes.items() if p != "checksums.json"}, "checksum mismatch")
     version, revision = manifest["formatVersion"], manifest["revision"]
-    require(type(version) is int and version in (1, 2, 3), "unsupported version")
+    require(type(version) is int and version in (1, 2, 3, 4), "unsupported version")
     require(type(revision) is int and 1 <= revision < 1000000, "invalid revision")
     doc_id = canonical_uuid(manifest["documentId"])
     payload = dict(documentId=doc_id, revision=revision, document=document, participants=parties)
@@ -212,14 +222,14 @@ def read_package(source):
     require(not decisions or manifest["ready"], "decisions on draft")
     require(manifest["lifecycle"] in ("ACTIVE", "ANNULLED", "ARCHIVED"), "lifecycle")
     require(manifest["title"] == document["inspection"]["propertyName"], "title mismatch")
-    if version == 3:
+    if version >= 3:
         v3_shape(manifest, document, parties, signatures)
         require(document.get("signingPolicy") == "ONE_DEVICE_PER_PARTICIPANT", "signing policy")
-        require(manifest["documentType"] == ("LEASE" if "leaseAgreement" in document else "INSPECTION"), "document type")
+        require(manifest["documentType"] == ("LEASE_APPENDIX" if version == 4 else "LEASE" if "leaseAgreement" in document else "INSPECTION"), "document type")
         if "recipientId" in manifest:
             require(manifest["ready"] and manifest["recipientId"] in people, "recipient")
     else:
-        require(not {"leaseAgreement", "signingPolicy"} & document.keys() and "recipientId" not in manifest, "version extension")
+        require(not {"leaseAgreement", "leaseReference", "signingPolicy"} & document.keys() and "recipientId" not in manifest, "version extension")
     refs = set()
 
     def asset(ref, folder, ext):
@@ -264,10 +274,36 @@ def read_package(source):
     return manifest, decisions
 
 
+def verify_lease_parent(appendix, agreement):
+    """Check exact parent reference, signed participants and property identity.
+    Both paths or seekable streams must first pass independent archive validation.
+    Local-only policy: absence or mismatch cannot authorize a signature.
+    """
+    cm, _ = read_package(appendix)
+    pm, decisions = read_package(agreement)
+    with zipfile.ZipFile(appendix) as z:
+        child = parse(z.read("document.json"))
+        parties = parse(z.read("participants.json"))
+    with zipfile.ZipFile(agreement) as z:
+        parent = parse(z.read("document.json"))
+        parent_parties = parse(z.read("participants.json"))
+    ref = child["leaseReference"]
+    require(cm["formatVersion"] == 4 and pm["documentType"] == "LEASE"
+            and pm["lifecycle"] != "ANNULLED"
+            and (ref["agreementId"], ref["agreementRevision"], ref["agreementSha256"])
+            == (pm["documentId"], pm["revision"], pm["contentSha256"]), "different agreement")
+    require(parties == parent_parties and bool(decisions)
+            and len(decisions) == len(parent_parties["participants"])
+            and all(d["decision"] == "SIGN" for d in decisions), "not fully signed or different participants")
+    require(all(child["inspection"][k] == parent["inspection"][k]
+                for k in ("propertyId", "propertyName", "address", "owner", "tenant")), "different property or parties")
+    return True
+
+
 def validate_union(decisions, version):
     for key in ("id", "participantId"):
         require(len({d[key] for d in decisions}) == len(decisions), "duplicate " + key)
-    if version == 3:
+    if version >= 3:
         tags = [d["deviceTag"] for d in decisions]
         require(all(SHA.fullmatch(tag) for tag in tags) and len(set(tags)) == len(tags), "duplicate or invalid device tag")
     else:
@@ -303,7 +339,7 @@ def local_route(left, right, bound=None):
     union(left, right)
     local = left[0].get("recipientId")
     incoming = pending_recipient(right)
-    if left[0]["formatVersion"] == 3 and bound is None and incoming is not None:
+    if left[0]["formatVersion"] >= 3 and bound is None and incoming is not None:
         require(local is None or local == incoming, "different invitation recipients")
         return incoming
     return local
@@ -343,6 +379,38 @@ class InteropTests(unittest.TestCase):
         lease = self.fixture("v3-lease-signed")
         self.assertEqual(lease[0]["documentType"], "LEASE")
         self.assertEqual(len(lease[1]), 2)
+
+    def test_linked_appendix_and_parent(self):
+        child = FIXTURES/"v4-linked-handover.rentpdf"
+        parent = FIXTURES/"v3-lease-signed.rentpdf"
+        self.assertTrue(verify_lease_parent(child, parent))
+        with zipfile.ZipFile(child) as z:
+            files = {name: z.read(name) for name in z.namelist()}
+        m, d, p = [parse(files[name + ".json"]) for name in ("manifest", "document", "participants")]
+        for mutation in ("wrong_hash", "wrong_revision", "wrong_address", "wrong_party", "missing_link", "self_link", "wrong_kind", "downgrade"):
+            with self.subTest(mutation=mutation):
+                import copy
+                a,b,c = copy.deepcopy((m,d,p))
+                if mutation == "wrong_hash": b["leaseReference"]["agreementSha256"] = "0"*64
+                if mutation == "wrong_revision": b["leaseReference"]["agreementRevision"] += 1
+                if mutation == "wrong_address": b["inspection"]["address"] = "Different address"
+                if mutation == "wrong_party": c["participants"][0]["name"] = "Different name"
+                if mutation == "missing_link": del b["leaseReference"]
+                if mutation == "self_link": b["leaseReference"]["agreementId"] = a["documentId"]
+                if mutation == "wrong_kind": b["leaseReference"]["kind"] = "MOVE_OUT"
+                if mutation == "downgrade": a["formatVersion"] = 3
+                a["contentSha256"] = digest(encode(dict(documentId=a["documentId"], revision=a["revision"], document=b, participants=c)))
+                outfiles = dict(files, **{"manifest.json": encode(a), "document.json": encode(b), "participants.json": encode(c)})
+                outfiles["checksums.json"] = encode(dict(files={n:digest(v) for n,v in outfiles.items() if n!="checksums.json"}))
+                out = io.BytesIO()
+                with zipfile.ZipFile(out, "w") as archive:
+                    for n,v in outfiles.items(): archive.writestr(n,v)
+                out.seek(0)
+                if mutation in ("wrong_hash", "wrong_revision", "wrong_address", "wrong_party"):
+                    read_package(out)
+                    with self.assertRaises(ValueError): verify_lease_parent(out,parent)
+                else:
+                    with self.assertRaises(ValueError): read_package(out)
 
     def test_recipient_routing_and_return(self):
         generic = self.fixture("v3-owner-signed")
@@ -465,7 +533,7 @@ class InteropTests(unittest.TestCase):
                 modified["../secret"] = b"x"
             elif corruption == "version":
                 m = parse(modified["manifest.json"])
-                m["formatVersion"] = 4
+                m["formatVersion"] = 5
                 modified["manifest.json"] = encode(m)
             elif corruption == "content":
                 m = parse(modified["manifest.json"])
