@@ -11,8 +11,8 @@ android {
         applicationId = "fi.vladi.rentpdf"
         minSdk = 26
         targetSdk = 36
-        versionCode = 23
-        versionName = "0.7.2"
+        versionCode = 24
+        versionName = "0.7.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {

@@ -164,3 +164,27 @@ using the UTC creation date without changing signed bytes.
 
 No wire format or database migration, no new platform client. Device tests
 now also run for pull requests on API 26 and 36.
+
+## 0.7.3 — multi-participant return and merge safety
+
+The Android store serializes import/commit operations inside the app process,
+compares each edited copy against the exact saved archive version it came
+from, and refuses a stale replacement before touching the saved archive.
+The screen reloads after a stale save/review. Decisions are never silently
+replaced by older copies. Imports staged for a conflict choice cannot claim
+a local signing role merely by being opened.
+
+A generic export of an unsigned directed invitation preserves the intended
+participant and role-specific filename. The name and bytes are generated
+from the same validated snapshot. An unbound installation adopts a directed
+invitation when merging into an unaddressed copy; differently addressed
+invitations conflict rather than silently switching roles. A bound
+installation keeps its local role, and does not adopt another target.
+Explicitly retained siblings are selected only by an unambiguous exact
+revision/content and directed recipient; an ambiguous return is kept separate
+only with user approval. Existing wire versions and the database are unchanged.
+
+New Android integration tests use three isolated stores and simulated
+installation bindings to exercise encrypted invitations, parallel and
+duplicate returns, refusal, final PDF generation, stale save rejection,
+concurrent imports, recipient conflicts and revision preservation.

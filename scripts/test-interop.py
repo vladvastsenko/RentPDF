@@ -289,6 +289,26 @@ def union(left, right):
     return result
 
 
+def pending_recipient(package):
+    manifest, decisions = package
+    target = manifest.get("recipientId")
+    if (target is not None and manifest["ready"] and manifest["lifecycle"] == "ACTIVE"
+            and not any(d["decision"] == "REJECT" or d["participantId"] == target for d in decisions)):
+        return target
+    return None
+
+
+def local_route(left, right, bound=None):
+    """Client-side delivery policy, separate from the signed decision union."""
+    union(left, right)
+    local = left[0].get("recipientId")
+    incoming = pending_recipient(right)
+    if left[0]["formatVersion"] == 3 and bound is None and incoming is not None:
+        require(local is None or local == incoming, "different invitation recipients")
+        return incoming
+    return local
+
+
 class InteropTests(unittest.TestCase):
     def fixture(self, name):
         return read_package(FIXTURES / (name + ".rentpdf"))
@@ -323,6 +343,25 @@ class InteropTests(unittest.TestCase):
         lease = self.fixture("v3-lease-signed")
         self.assertEqual(lease[0]["documentType"], "LEASE")
         self.assertEqual(len(lease[1]), 2)
+
+    def test_recipient_routing_and_return(self):
+        generic = self.fixture("v3-owner-signed")
+        invitation = self.fixture("v3-tenant-invitation")
+        tenant = invitation[0]["recipientId"]
+        owner = generic[1][0]["participantId"]
+        # The target can differ without changing canonical signed contents.
+        witness = "00000000-0000-0000-0000-00000000000d"
+        other = (dict(invitation[0], recipientId=witness), invitation[1])
+        self.assertEqual(pending_recipient(invitation), tenant)
+        self.assertEqual(local_route(generic, invitation), tenant)
+        self.assertEqual(local_route(invitation, generic), tenant)
+        self.assertEqual(local_route(generic, invitation, bound=owner), None)
+        with self.assertRaises(ValueError):
+            local_route(invitation, other)
+        self.assertEqual(local_route(invitation, other, bound=tenant), tenant)
+        tenant_return = self.fixture("v3-tenant-signed")
+        self.assertIsNone(pending_recipient((dict(tenant_return[0], recipientId=tenant), tenant_return[1])))
+        self.assertEqual(len(union(generic, tenant_return)), 2)
 
     def test_encrypted_envelope(self):
         raw = (FIXTURES / "v1-encrypted.rentpdf").read_bytes()

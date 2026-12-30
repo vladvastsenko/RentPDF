@@ -25,8 +25,11 @@ internal fun PortableSession.reviewStamp(participant:String):ReviewStamp{
         Canonical.hash(Canonical.encode(decisions)),recipient,participant)
 }
 
+internal class ReviewChanged:IllegalStateException("The reviewed document or its decisions changed")
+
 internal fun PortableSession.requireReview(expected:ReviewStamp){
-    check(reviewStamp(expected.participantId)==expected){"The reviewed document or its decisions changed"}
+    val actual=try{reviewStamp(expected.participantId)}catch(_:Exception){throw ReviewChanged()}
+    if(actual!=expected)throw ReviewChanged()
 }
 
 /** Check that every visible evidence image can actually be decoded on this device.

@@ -69,7 +69,7 @@ internal fun SigningReviewDialog(
                             val d=s.decision(p.id("id"))
                             Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){
                                 Text(p.text("name")+" · "+l.partyRole(p),style=MaterialTheme.typography.titleMedium)
-                                Text(l.s(when(d?.text("decision")){"SIGN"->R.string.exchange_copy_signed;"REJECT"->R.string.exchange_rejected;else->R.string.exchange_waiting}))
+                                Text(when(d?.text("decision")){"SIGN"->l.s(R.string.exchange_copy_signed)+" "+p.text("name");"REJECT"->l.s(R.string.exchange_rejected);else->l.s(R.string.exchange_waiting)})
                                 d?.let{v->Text(v.text("at"));if(v.text("decision")=="SIGN"){
                                     Text(l.s(R.string.exchange_ack));PortableImage(l,s.file(v.text("path")),100)
                                 }else Text(v.text("reason"))}

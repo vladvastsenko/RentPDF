@@ -22,12 +22,17 @@ import java.util.zip.ZipOutputStream
 enum class PartyRole { OWNER,TENANT,REPRESENTATIVE,INSPECTOR,WITNESS,CUSTOM }
 enum class DocumentStatus { DRAFT,READY,WAITING,PARTIAL,SIGNED,REJECTED,ANNULLED,ARCHIVED }
 class ExchangeConflict(message:String):IllegalStateException(message)
+internal class StaleSavedCopy:IllegalStateException("The saved document changed; reopen before saving")
+internal data class SavedCopyVersion(val slot:String,val archiveHash:String)
 
 class PortableSession(val stage:File,var manifest:JSONObject,var document:JSONObject,var participants:JSONObject,var decisions:JSONObject){
     private var device:SigningDevice?=null
+    internal var savedCopyVersion:SavedCopyVersion?=null
     internal fun useDevice(value:SigningDevice):PortableSession{device=value;return this}
     val devicePolicy get()=manifest.getInt("formatVersion")==3
     val recipient get()=manifest.nullString("recipientId")
+    /** An unsigned invitation keeps its address even when shared as an ordinary copy. */
+    val pendingRecipient get()=recipient?.takeIf{ready&&!closed&&status!=DocumentStatus.REJECTED&&decision(it)==null}
     val localDecision get()=device?.let{d->signed.singleOrNull{it.optString("deviceTag")==d.tag}}
     val localParticipantId get()=device?.participant()?:localDecision?.id("participantId")
     val lease get()=document.optJSONObject("leaseAgreement")?.let(LeaseTerms::decode)
@@ -319,6 +324,13 @@ class PortableSession(val stage:File,var manifest:JSONObject,var document:JSONOb
         if(id!=other.id||revision!=other.revision||hash!=other.hash||manifest.getInt("formatVersion")!=other.manifest.getInt("formatVersion"))
             throw ExchangeConflict("Different format version, revision or content")
         if(manifest.text("lifecycle")!=other.manifest.text("lifecycle")&&(closed||other.closed))throw ExchangeConflict("Lifecycle conflict")
+        // Preserve a specific invitation on an unbound installation. Do not silently
+        // discard a second, differently addressed invitation; the user can retain it separately.
+        // On an already bound installation the address is merely transport metadata.
+        val incomingTarget=other.pendingRecipient
+        val adoptTarget=devicePolicy&&localParticipantId==null&&incomingTarget!=null
+        if(adoptTarget&&recipient!=null&&recipient!=incomingTarget)
+            throw ExchangeConflict("Different invitation recipients")
         val existing=signed.associateBy{it.id("participantId")}
         other.signed.forEach{incoming->existing[incoming.id("participantId")]?.let{
             if(!Canonical.encode(it).contentEquals(Canonical.encode(incoming)))throw ExchangeConflict("Conflicting participant decisions")
@@ -337,6 +349,7 @@ class PortableSession(val stage:File,var manifest:JSONObject,var document:JSONOb
         }}
         additions.forEach{decisions.getJSONArray("decisions").put(it)}
         manifest.put("ready",ready||other.ready).put("sent",manifest.getBoolean("sent")||other.manifest.getBoolean("sent"))
+        if(adoptTarget&&recipient==null)manifest.put("recipientId",incomingTarget)
         // Reports are derived artifacts, not signed content. Retain all distinct copies.
         other.stage.resolve("reports").listFiles()?.filter{it.isFile}?.forEach{f->val path="reports/"+f.name;val dest=file(path);dest.parentFile!!.mkdirs();if(!dest.exists())f.copyTo(dest)}
     }

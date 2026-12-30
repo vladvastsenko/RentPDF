@@ -60,10 +60,14 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         while(result.toByteArray(Charsets.UTF_8).size>maxBytes)result=result.dropLast(if(result.last().isLowSurrogate())2 else 1)
         return result.trimEnd(' ','.','_')
     }
-    val decision=s.localDecision?:s.signed.singleOrNull()
-    val party=target?.let(s::party)?:decision?.let{s.party(it.id("participantId"))}
+    val decision=if(s.status==DocumentStatus.REJECTED)
+        s.localDecision?.takeIf{it.text("decision")=="REJECT"}?:s.signed.filter{it.text("decision")=="REJECT"}.singleOrNull()
+    else s.localDecision?:s.signed.singleOrNull()
+    val destination=target?:s.pendingRecipient
+    val party=destination?.let(s::party)?:decision?.let{s.party(it.id("participantId"))}
     val state=when{
-        target!=null->this.s(R.string.exchange_for_signing)
+        destination!=null->this.s(R.string.exchange_for_signing)
+        s.closed||s.allSigned||s.status==DocumentStatus.REJECTED->statusName(s.status)
         decision!=null->this.s(if(decision.text("decision")=="SIGN")R.string.exchange_copy_signed else R.string.exchange_rejected)
         else->statusName(s.status)
     }
@@ -135,6 +139,10 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             try{
                 withContext(Dispatchers.IO){val s=store.open(id);next=s;block(s);store.save(id,s)}
                 old?.close();session=next;next=null;integrity=true;stamp++;pdf=null;incomingPdf=null;refresh()
+            }catch(e:Exception){
+                // Reopen the current state if the review or saved copy went stale.
+                if(e is StaleSavedCopy||e is ReviewChanged){open(id);refresh()}
+                throw e
             }finally{next?.close()}
         }
     }
@@ -172,15 +180,17 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
     }
     fun export(mode:String,target:String?=null,password:String?=null){
         val id=slot?:return
-        val current=session?:return
-        val name=l.exchangeName(current,target,password!=null)
+        if(session==null)return
         runWork{
-            val frozen=withContext(Dispatchers.IO){store.shareCopy(id,name,target,password).also{store.markShared(id)}}
+            val frozen=withContext(Dispatchers.IO){
+                store.shareCopy(id,target,password){copy,destination->l.exchangeName(copy,destination,password!=null)}
+                    .also{store.markShared(id)}
+            }
             open(id);refresh()
             if(mode=="save"){pendingExport=frozen.path;exportLauncher.launch(frozen.name)}
             else{
                 val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".files",frozen)
-                ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type=Container.MIME;putExtra(Intent.EXTRA_STREAM,uri);putExtra(Intent.EXTRA_SUBJECT,frozen.nameWithoutExtension);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},l.s(R.string.share)))
+                ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type=Container.MIME;putExtra(Intent.EXTRA_STREAM,uri);putExtra(Intent.EXTRA_SUBJECT,frozen.nameWithoutExtension);clipData=android.content.ClipData.newRawUri(frozen.name,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},l.s(R.string.share)))
             }
         }
     }
@@ -344,7 +354,7 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     val pid=p.id("id");val decision=s.decision(pid)
                     Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){
                         Text(p.text("name")+" · "+l.partyRole(p),style=MaterialTheme.typography.titleMedium)
-                        Text(when(decision?.text("decision")){"SIGN"->l.s(R.string.exchange_signed);"REJECT"->l.s(R.string.exchange_rejected);else->l.s(R.string.exchange_waiting)})
+                        Text(when(decision?.text("decision")){"SIGN"->l.s(R.string.exchange_copy_signed)+" "+p.text("name");"REJECT"->l.s(R.string.exchange_rejected);else->l.s(R.string.exchange_waiting)})
                         decision?.let{d->Text(d.text("at"));if(d.text("decision")=="SIGN"){Text(l.s(R.string.exchange_ack));PortableImage(l,s.file(d.text("path")),100)}else Text(d.text("reason"))}
                         if(mayEdit)TextButton(enabled=!busy,onClick={mutate{it.removeParty(pid)}}){Text(l.s(R.string.delete))}
                         if(s.canDecide(pid)){

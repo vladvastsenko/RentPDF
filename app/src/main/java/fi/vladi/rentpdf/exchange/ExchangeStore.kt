@@ -8,43 +8,54 @@ import java.io.File
 import java.io.InputStream
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.security.DigestInputStream
+import java.security.MessageDigest
 import java.util.zip.ZipFile
 
-data class StoredDocument(val slot:String,val title:String,val documentId:String,val revision:Int,val hash:String,val isLease:Boolean=false,val partyNames:List<String> = emptyList())
+data class StoredDocument(val slot:String,val title:String,val documentId:String,val revision:Int,val hash:String,val isLease:Boolean=false,val partyNames:List<String> = emptyList(),val recipientId:String?=null)
 sealed interface ImportResult{
     data class Accepted(val slot:String):ImportResult
     data class Conflict(val incoming:PortableSession,val existing:List<StoredDocument>):ImportResult
 }
-class ExchangeStore(context:Context){
-    private val dir=File(context.filesDir,"exchange").apply{check(isDirectory||mkdirs())}
+class ExchangeStore internal constructor(context:Context,directory:File,private val deviceFor:(String)->SigningDevice){
+    constructor(context:Context):this(context,File(context.filesDir,"exchange"),DeviceBindings(context)::forDocument)
+    private val dir=directory.apply{check(isDirectory||mkdirs())}
     private val cache=File(context.cacheDir,"exchange-stage").apply{check(isDirectory||mkdirs())}
     private val outgoing=File(context.cacheDir,"exchange-out").apply{check(isDirectory||mkdirs())}
-    private val devices=DeviceBindings(context)
+    // All stores in this app process serialize their import/commit operations.
+    private companion object{val commitLock=Any()}
     // System choosers may read asynchronously. Share a frozen copy, not a mutable saved slot.
-    fun markShared(slot:String){
+    fun markShared(slot:String):Unit=synchronized(commitLock){
         val s=open(slot)
         try{if(!s.closed&&s.ready&&!s.manifest.getBoolean("sent")){s.shared();save(slot,s)}}finally{s.close()}
     }
     /** Each export is an immutable new cache file, with a friendly basename. */
-    fun shareCopy(slot:String,name:String,recipient:String?=null,password:String?=null):File{
-        require(name.endsWith(".rentpdf")&&name==File(name).name&&name.toByteArray(Charsets.UTF_8).size<=200)
-        val folder=File(outgoing,newId()).apply{check(mkdir())}
-        val out=File(folder,name)
+    fun shareCopy(slot:String,name:String,recipient:String?=null,password:String?=null):File=
+        shareCopy(slot,recipient,password){_,_->name}
+
+    /** Name and bytes originate from the same validated snapshot, not an earlier screen state. */
+    internal fun shareCopy(slot:String,recipient:String?,password:String?,nameFor:(PortableSession,String?)->String):File{
         val s=open(slot)
         try{
-            s.directTo(recipient)
+            val target=recipient?:s.pendingRecipient
+            val name=nameFor(s,target)
+            require(name.endsWith(".rentpdf")&&name==File(name).name&&name.toByteArray(Charsets.UTF_8).size<=200)
+            s.directTo(target)
             if(!s.closed&&s.ready)s.shared()
-            if(password==null)out.outputStream().use{Container.write(s,it)}
-            else{
-                val plain=File(folder,"temporary.zip")
-                try{plain.outputStream().use{Container.write(s,it)}
-                    require(plain.length()<=Envelope.ENCRYPTED_LIMIT)
-                    plain.inputStream().use{input->out.outputStream().use{Envelope.encrypt(input,it,password)}}
-                }finally{plain.delete()}
-            }
-            return out
-        }catch(t:Throwable){folder.deleteRecursively();throw t}
-        finally{s.close()}
+            val folder=File(outgoing,newId()).apply{check(mkdir())}
+            val out=File(folder,name)
+            try{
+                if(password==null)out.outputStream().use{Container.write(s,it)}
+                else{
+                    val plain=File(folder,"temporary.zip")
+                    try{plain.outputStream().use{Container.write(s,it)}
+                        require(plain.length()<=Envelope.ENCRYPTED_LIMIT)
+                        plain.inputStream().use{input->out.outputStream().use{Envelope.encrypt(input,it,password)}}
+                    }finally{plain.delete()}
+                }
+                return out
+            }catch(t:Throwable){folder.deleteRecursively();throw t}
+        }finally{s.close()}
     }
     fun attachmentCopy(session:PortableSession,a:JSONObject):File{
         val suffix=if(a.optString("mimeType")=="application/pdf")".pdf" else ".bin"
@@ -68,27 +79,46 @@ class ExchangeStore(context:Context){
             val decisions=read("signatures.json").getJSONArray("decisions").objects()
             val recipient=m.nullString("recipientId")
             val relevant=people.filter{p->p.id("id")==recipient||decisions.any{it.id("participantId")==p.id("id")}}.ifEmpty{people}
-            StoredDocument(f.nameWithoutExtension,m.text("title"),m.id("documentId"),m.getInt("revision"),sha(m.text("contentSha256")),m.optString("documentType")=="LEASE",relevant.map{it.text("name")})
+            StoredDocument(f.nameWithoutExtension,m.text("title"),m.id("documentId"),m.getInt("revision"),sha(m.text("contentSha256")),m.optString("documentType")=="LEASE",relevant.map{it.text("name")},recipient)
         }}.getOrNull()
     }.sortedWith(compareByDescending<StoredDocument>{saved(it.slot).lastModified()}.thenBy{it.slot})
-    fun open(slot:String):PortableSession=saved(slot).inputStream().use{Container.extract(it,stage())}.let{attach(it)}
-    private fun attach(s:PortableSession):PortableSession{
+    fun open(slot:String):PortableSession{
+        // Compute the version from the exact bytes that were parsed, even if another
+        // store atomically replaces the path while this descriptor is open.
+        val digest=MessageDigest.getInstance("SHA-256")
+        val s=DigestInputStream(saved(slot).inputStream(),digest).use{Container.extract(it,stage())}
+        s.savedCopyVersion=SavedCopyVersion(slot,digest.digest().joinToString(""){(it.toInt() and 255).toString(16).padStart(2,'0')})
+        return attach(s)
+    }
+    private fun attach(s:PortableSession,recover:Boolean=true):PortableSession{
         try{
-            val binding=devices.forDocument(s.id)
+            val binding=deviceFor(s.id)
             s.useDevice(binding)
             // Recover the role after local data loss, but never accept a decision
             // bearing our own tag for a different already-reserved participant.
-            s.localDecision?.let{binding.claim(it.id("participantId"))}
+            s.localDecision?.let{
+                val participant=it.id("participantId")
+                check(binding.participant().let{bound->bound==null||bound==participant}){"Local device participant conflict"}
+                // Staged imports are not yet accepted. Do not claim a role just
+                // because the user viewed and then cancelled a conflict dialog.
+                if(recover)binding.claim(participant)
+            }
             return s
         }catch(t:Throwable){s.close();throw t}
     }
-    fun save(slot:String,s:PortableSession){
+    fun save(slot:String,s:PortableSession):Unit=synchronized(commitLock){
         val dest=saved(slot);val tmp=File.createTempFile("write-",".tmp",dir)
         try{
+            val base=s.savedCopyVersion
+            if(dest.exists()){
+                if(base==null||base.slot!=slot||Canonical.hash(dest)!=base.archiveHash)throw StaleSavedCopy()
+            }else if(base?.slot==slot)throw StaleSavedCopy()
             tmp.outputStream().use{Container.write(s,it)}
             // Sync the completed ZIP before atomic replacement; never truncate the existing copy.
             java.io.RandomAccessFile(tmp,"rw").use{it.fd.sync()}
+            val newHash=Canonical.hash(tmp)
             Files.move(tmp.toPath(),dest.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING)
+            s.savedCopyVersion=SavedCopyVersion(slot,newHash)
         }finally{tmp.delete()}
     }
     fun create(after:InspectionDetails,before:InspectionDetails?,photos:PhotoStore):String=createDocument(after,before,photos,null)
@@ -120,21 +150,25 @@ class ExchangeStore(context:Context){
     }
     fun import(input:InputStream,password:String?=null):ImportResult{
         val temp=File.createTempFile("decoded-",".zip", cache)
-        val incoming=try{Envelope.decode(input,password,temp).use{attach(Container.extract(it,stage()))}}finally{temp.delete()}
-        try{
+        val incoming=try{Envelope.decode(input,password,temp).use{attach(Container.extract(it,stage()),recover=false)}}finally{temp.delete()}
+        try{return synchronized(commitLock){
             val same=list().filter{it.documentId==incoming.id}
-            if(same.isEmpty())return ImportResult.Accepted(keep(incoming))
+            if(same.isEmpty())return@synchronized ImportResult.Accepted(keep(incoming))
             // A reimport must add to the exact matching copy, never silently replace a sibling.
             val matching=same.filter{it.revision==incoming.revision&&it.hash==incoming.hash}
-            if(matching.size==1){
-                val local=open(matching.single().slot)
+            // If explicitly kept siblings exist, a directed invitation may
+            // match exactly one addressed sibling; an unaddressed return is ambiguous.
+            val addressed=incoming.pendingRecipient?.let{target->matching.filter{it.recipientId==target}}.orEmpty()
+            val candidate=matching.singleOrNull()?:addressed.singleOrNull()
+            if(candidate!=null){
+                val local=open(candidate.slot)
                 try{
-                    try{local.merge(incoming)}catch(_:ExchangeConflict){return ImportResult.Conflict(incoming,same)}
-                    save(matching.single().slot,local);incoming.close();return ImportResult.Accepted(matching.single().slot)
+                    try{local.merge(incoming)}catch(_:ExchangeConflict){return@synchronized ImportResult.Conflict(incoming,same)}
+                    save(candidate.slot,local);incoming.close();return@synchronized ImportResult.Accepted(candidate.slot)
                 }finally{local.close()}
             }
-            return ImportResult.Conflict(incoming,same)
-        }catch(e:Throwable){incoming.close();throw e}
+            ImportResult.Conflict(incoming,same)
+        }}catch(e:Throwable){incoming.close();throw e}
     }
     fun keep(s:PortableSession):String{
         val slot=newId()

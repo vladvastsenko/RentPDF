@@ -68,7 +68,16 @@ foundation for later implementations.
    and wire version. Equal decisions are idempotent; different decisions by
    the same party, duplicate device tags, different revisions or lifecycle
    conflicts are never auto-overwritten. A tag that contradicts a local
-   reserved participant is an invalid local-role import.
+   reserved participant is an invalid local-role import. Serialize local
+   import/commit transactions and reject stale edits against the exact saved
+   copy version (the local archive digest is not a wire field). A staged,
+   cancelled conflict must not reserve a role merely because it was previewed.
+   Preserve an unsigned invitation's pending recipient in generic exports.
+   In an unbound installation, adopt an incoming pending target only when
+   the local copy is unaddressed; different targets are explicit conflicts.
+   A bound installation retains its local role. Where multiple matching
+   siblings exist, a directed reimport may select exactly one addressed
+   sibling, but an ambiguous unaddressed return must not replace any of them.
 5. The final document is complete only after all parties sign. Corrections
    produce a new revision without deleting old signatures. A standard PDF
    can be exported independently of interface language.
