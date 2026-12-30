@@ -45,14 +45,19 @@ fun Labels.inventoryKind(kind:String):String=s(when(kind){
     InventoryKind.OTHER.name->R.string.room_other;else->R.string.none
 })
 fun recordDateLabel(r:HandoverRecord)=when(r.category){RecordKind.KEY.name->R.string.handover_date;RecordKind.METER.name->R.string.reading_date;else->R.string.record_date}
-fun Labels.recordLines(r:HandoverRecord):List<Pair<String,String>> = when(r.category){
-    RecordKind.KEY.name->listOf(s(R.string.identifier) to r.identifier,s(R.string.issued) to r.issued,s(R.string.returned) to r.returned)
-    RecordKind.METER.name->listOf(s(R.string.identifier) to r.identifier,s(R.string.reading) to r.reading,s(R.string.unit) to r.unit)
-    else->listOf(s(R.string.inventory_category) to r.inventoryKind.takeIf{it.isNotBlank()}?.let(::inventoryKind).orEmpty(),
-        s(R.string.identifier) to r.identifier,s(R.string.inventory_manufacturer) to r.manufacturer,s(R.string.inventory_model) to r.model,
-        s(R.string.inventory_serial) to r.serialNumber,s(R.string.inventory_barcode) to r.barcode,s(R.string.quantity) to r.quantity,
-        s(R.string.condition) to condition(r.condition),s(R.string.inventory_value) to r.estimatedValue.takeIf{it.isNotBlank()}?.let{it+" "+r.valueCurrency}.orEmpty())
-}.filter{it.second.isNotBlank()}+listOf(s(recordDateLabel(r)) to dateOnly(r.recordDate),s(R.string.comment) to r.note).filter{it.second.isNotBlank()}
+fun Labels.recordLines(r:HandoverRecord):List<Pair<String,String>> = listOf(
+    s(R.string.inventory_category) to r.inventoryKind.takeIf{it.isNotBlank()}?.let(::inventoryKind).orEmpty(),
+    s(R.string.identifier) to r.identifier,
+    s(R.string.issued) to r.issued,s(R.string.returned) to r.returned,
+    s(R.string.reading) to r.reading,s(R.string.unit) to r.unit,
+    s(R.string.inventory_manufacturer) to r.manufacturer,s(R.string.inventory_model) to r.model,
+    s(R.string.inventory_serial) to r.serialNumber,s(R.string.inventory_barcode) to r.barcode,
+    s(R.string.quantity) to r.quantity,
+    s(R.string.condition) to (if(r.category==RecordKind.INVENTORY.name||r.condition!=Condition.UNCHECKED.name)condition(r.condition)else ""),
+    s(R.string.inventory_value) to r.estimatedValue.takeIf{it.isNotBlank()}?.let{it+" "+r.valueCurrency}.orEmpty(),
+    s(R.string.currency) to r.valueCurrency.takeIf{r.estimatedValue.isBlank()}.orEmpty(),
+    s(recordDateLabel(r)) to dateOnly(r.recordDate),s(R.string.comment) to r.note
+).filter{it.second.isNotBlank()}
 
 @Composable
 fun HandoverScreen(l:Labels,d:InspectionDetails,busy:Boolean,store:PhotoStore,defaultCurrency:String,save:(HandoverRecord)->Unit,delete:(HandoverRecord)->Unit,openSigning:()->Unit,deleteSignature:(Signature)->Unit,

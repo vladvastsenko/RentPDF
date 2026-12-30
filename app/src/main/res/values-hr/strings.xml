@@ -363,4 +363,7 @@
     <string name="lease_terms">Ostali dogovoreni uvjeti</string>
     <string name="lease_invalid">Provjerite datume, iznose i oznaku valute.</string>
     <string name="lease_required">Unesite početni datum i najamninu te dodajte najmodavca i najmoprimca.</string>
+    <string name="exchange_review_title">Pregled prije potpisivanja</string>
+    <string name="exchange_review_attachments">Otvorio/la sam i pregledao/la sve privitke.</string>
+    <string name="exchange_review_failed">Dokument ili dio dokaznog materijala nije moguće prikazati. Potpisivanje nije dostupno.</string>
 </resources>

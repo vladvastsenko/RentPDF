@@ -363,4 +363,7 @@
     <string name="lease_terms">Andre aftalte vilkår</string>
     <string name="lease_invalid">Kontrollér datoer, beløb og valutakode.</string>
     <string name="lease_required">Tilføj startdato, husleje, udlejer og lejer.</string>
+    <string name="exchange_review_title">Gennemgå før underskrift</string>
+    <string name="exchange_review_attachments">Jeg har åbnet og gennemgået alle bilag.</string>
+    <string name="exchange_review_failed">Dokumentet eller dele af dokumentationen kunne ikke vises. Underskrift er ikke mulig.</string>
 </resources>

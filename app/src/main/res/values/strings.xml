@@ -363,4 +363,7 @@
     <string name="lease_terms">Other agreed terms</string>
     <string name="lease_invalid">Check dates, amounts and currency code.</string>
     <string name="lease_required">Enter a start date and rent, and add a landlord and a tenant.</string>
+    <string name="exchange_review_title">Review before signing</string>
+    <string name="exchange_review_attachments">I have opened and reviewed all attachments.</string>
+    <string name="exchange_review_failed">The document or some evidence could not be displayed. Signing is unavailable.</string>
 </resources>

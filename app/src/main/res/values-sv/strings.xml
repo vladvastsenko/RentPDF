@@ -363,4 +363,7 @@
     <string name="lease_terms">Övriga överenskomna villkor</string>
     <string name="lease_invalid">Kontrollera datum, belopp och valutakod.</string>
     <string name="lease_required">Ange startdatum och hyra samt lägg till hyresvärd och hyresgäst.</string>
+    <string name="exchange_review_title">Granska före underskrift</string>
+    <string name="exchange_review_attachments">Jag har öppnat och granskat alla bilagor.</string>
+    <string name="exchange_review_failed">Dokumentet eller vissa underlag kunde inte visas. Underskrift är inte möjlig.</string>
 </resources>

@@ -52,7 +52,13 @@ foundation for later implementations.
    selects readiness and exports an invitation addressed to a pending party.
 2. Recipient imports a copy, validates its format/checksums and sees every
    material term, record, photo, attachment and existing decision before
-   confirming. Import, viewing, signing/refusing and return are free.
+   confirming. The review must fail closed if image evidence cannot be
+   decoded; provide access to attachments and separate acknowledgement.
+   Check the reviewed document ID, wire version, revision, content digest,
+   addressed participant and existing decision digest again before saving a
+   decision. A change requires another review. Opening an external viewer
+   does not verify that a person has read an attachment. Import, viewing,
+   signing/refusing and return are free.
 3. The first decision binds the installation to that participant for this
    document across restarts/revisions. Each installation uses its own
    durable, non-synchronized local binding; derive a document-scoped opaque

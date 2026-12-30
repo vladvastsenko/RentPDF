@@ -4,6 +4,14 @@ on:
     branches: [main]
     paths:
       - 'app/**'
+      - 'docs/fixtures/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/android-tests.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'docs/fixtures/**'
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/android-tests.yml'

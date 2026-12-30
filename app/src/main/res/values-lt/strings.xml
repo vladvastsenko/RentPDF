@@ -363,4 +363,7 @@
     <string name="lease_terms">Kitos sutartos sąlygos</string>
     <string name="lease_invalid">Patikrinkite datas, sumas ir valiutos kodą.</string>
     <string name="lease_required">Nurodykite pradžios datą, nuomos mokestį, nuomotoją ir nuomininką.</string>
+    <string name="exchange_review_title">Peržiūrėkite prieš pasirašydami</string>
+    <string name="exchange_review_attachments">Atidariau ir peržiūrėjau visus priedus.</string>
+    <string name="exchange_review_failed">Nepavyko parodyti dokumento arba dalies įrodymų. Pasirašyti negalima.</string>
 </resources>

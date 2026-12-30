@@ -363,4 +363,7 @@
     <string name="lease_terms">Autres conditions convenues</string>
     <string name="lease_invalid">Vérifiez les dates, les montants et le code de devise.</string>
     <string name="lease_required">Indiquez la date de début et le loyer, puis ajoutez un bailleur et un locataire.</string>
+    <string name="exchange_review_title">Vérifier avant de signer</string>
+    <string name="exchange_review_attachments">Je confirme avoir ouvert et examiné toutes les pièces jointes.</string>
+    <string name="exchange_review_failed">Le document ou certains éléments de preuve ne peuvent pas être affichés. La signature est indisponible.</string>
 </resources>

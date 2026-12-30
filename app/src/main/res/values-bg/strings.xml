@@ -363,4 +363,7 @@
     <string name="lease_terms">Други договорени условия</string>
     <string name="lease_invalid">Проверете датите, сумите и валутния код.</string>
     <string name="lease_required">Посочете начална дата и наем, добавете наемодател и наемател.</string>
+    <string name="exchange_review_title">Преглед преди подписване</string>
+    <string name="exchange_review_attachments">Отворих и прегледах всички приложения.</string>
+    <string name="exchange_review_failed">Документът или част от материалите не могат да бъдат показани. Подписването е недостъпно.</string>
 </resources>

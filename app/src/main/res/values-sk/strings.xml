@@ -363,4 +363,7 @@
     <string name="lease_terms">Ďalšie dohodnuté podmienky</string>
     <string name="lease_invalid">Skontrolujte dátumy, sumy a kód meny.</string>
     <string name="lease_required">Zadajte dátum začiatku a nájomné a pridajte prenajímateľa a nájomcu.</string>
+    <string name="exchange_review_title">Skontrolujte pred podpisom</string>
+    <string name="exchange_review_attachments">Otvoril(a) som a skontroloval(a) všetky prílohy.</string>
+    <string name="exchange_review_failed">Dokument alebo časť podkladov sa nepodarilo zobraziť. Podpis nie je možný.</string>
 </resources>

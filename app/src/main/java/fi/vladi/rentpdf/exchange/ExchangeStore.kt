@@ -48,7 +48,11 @@ class ExchangeStore(context:Context){
     }
     fun attachmentCopy(session:PortableSession,a:JSONObject):File{
         val suffix=if(a.optString("mimeType")=="application/pdf")".pdf" else ".bin"
-        return session.file(a.text("path")).copyTo(File(outgoing,"Attachment-"+newId()+suffix))
+        val name=fi.vladi.rentpdf.documents.DocumentNames.safe(a.optString("name","").ifBlank{"Attachment"+suffix})
+        val folder=File(outgoing,newId()).apply{check(mkdir())}
+        return try{
+            session.file(a.text("path")).copyTo(File(folder,name))
+        }catch(t:Throwable){folder.deleteRecursively();throw t}
     }
     private fun stage()=File(cache,newId()).apply{check(mkdir())}
     fun saved(slot:String):File{require(isUuid(slot));return File(dir,"$slot.rentpdf")}

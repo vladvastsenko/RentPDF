@@ -66,6 +66,35 @@ class DeviceSigningTest{
             }
         }finally{listOf(first,second,invitation,conflict).forEach{it.close()}}
     }
+    @Test fun reviewReceiptRequiresSameContentDecisionsAndRecipient(){
+        val s=fixture("v3-owner-signed.rentpdf")
+        val incoming=fixture("v3-tenant-signed.rentpdf")
+        try{
+            s.useDevice(testDevice("review-device"))
+            val witness=s.parties[2].id("id")
+            val reviewed=s.reviewStamp(witness)
+            s.requireReview(reviewed)
+            s.merge(incoming)
+            assertThrows(IllegalStateException::class.java){s.requireReview(reviewed)}
+            val fresh=s.reviewStamp(witness)
+            s.requireReview(fresh)
+            s.directTo(witness)
+            assertThrows(IllegalStateException::class.java){s.requireReview(fresh)}
+            val addressed=s.reviewStamp(witness)
+            s.requireReview(addressed)
+            s.revise();s.prepare()
+            assertThrows(IllegalStateException::class.java){s.requireReview(addressed)}
+        }finally{s.close();incoming.close()}
+    }
+    @Test fun reviewRejectsUndecodableEvidence()=runBlocking{
+        val s=fixture("v3-tenant-invitation.rentpdf")
+        try{
+            s.verifyReviewEvidence()
+            val photo=s.current.allPhotos().first()
+            s.file(photo.original).writeBytes(byteArrayOf(1,2,3))
+            assertTrue(runCatching{s.verifyReviewEvidence()}.isFailure)
+        }finally{s.close()}
+    }
     @Test fun actualAndroidBindingSurvivesReopeningImportsAndRevision(){
         val store=ExchangeStore(ctx)
         val property=Property(name="Device test",address="Example street 5",owner="Owner",tenant="Tenant")

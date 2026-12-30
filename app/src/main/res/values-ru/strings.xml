@@ -363,4 +363,7 @@
     <string name="lease_terms">Другие согласованные условия</string>
     <string name="lease_invalid">Проверьте даты, суммы и код валюты.</string>
     <string name="lease_required">Укажите дату начала и арендную плату, добавьте арендодателя и арендатора.</string>
+    <string name="exchange_review_title">Проверка перед подписанием</string>
+    <string name="exchange_review_attachments">Я открыл и просмотрел все вложения.</string>
+    <string name="exchange_review_failed">Не удалось отобразить документ или часть материалов. Подписание недоступно.</string>
 </resources>

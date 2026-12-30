@@ -363,4 +363,7 @@
     <string name="lease_terms">Άλλοι συμφωνημένοι όροι</string>
     <string name="lease_invalid">Ελέγξτε ημερομηνίες, ποσά και κωδικό νομίσματος.</string>
     <string name="lease_required">Εισαγάγετε ημερομηνία έναρξης και μίσθωμα και προσθέστε εκμισθωτή και μισθωτή.</string>
+    <string name="exchange_review_title">Έλεγχος πριν από την υπογραφή</string>
+    <string name="exchange_review_attachments">Έχω ανοίξει και εξετάσει όλα τα συνημμένα.</string>
+    <string name="exchange_review_failed">Δεν ήταν δυνατή η εμφάνιση του εγγράφου ή μέρους των αποδεικτικών στοιχείων. Η υπογραφή δεν είναι διαθέσιμη.</string>
 </resources>

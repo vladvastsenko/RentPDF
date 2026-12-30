@@ -363,4 +363,7 @@
     <string name="lease_terms">Інші погоджені умови</string>
     <string name="lease_invalid">Перевірте дати, суми та код валюти.</string>
     <string name="lease_required">Вкажіть дату початку та орендну плату, додайте орендодавця й орендаря.</string>
+    <string name="exchange_review_title">Перевірка перед підписанням</string>
+    <string name="exchange_review_attachments">Я відкрив і переглянув усі вкладення.</string>
+    <string name="exchange_review_failed">Не вдалося відобразити документ або частину матеріалів. Підписання недоступне.</string>
 </resources>

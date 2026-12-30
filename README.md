@@ -147,3 +147,20 @@ desktop and optional web implementation are deferred. See the
 [cross-platform contract and acceptance plan](docs/CROSS-PLATFORM.md).
 Physical cross-OS app signing has not yet been tested. No server, production
 release, billing, ads, or database migration are introduced.
+
+## 0.7.2 — signing review and device-test coverage
+
+Before drawing a signature, the recipient opens a read-only review of the
+document, full inspection snapshots (including both sides of a comparison),
+available original/annotated evidence, lease fields, other parties' decisions
+and attachments. Evidence images must decode successfully. Attachments are
+handed to an Android viewer and the user confirms review; this is not proof
+the external file was actually read. The final signature still requires its
+own acknowledgement. Immediately before saving a decision, the client
+checks the reviewed document ID, version, revision, content digest, decisions
+and addressed participant against the validated saved package. A changed
+copy must be reviewed again. Legacy missing inspection dates are presented
+using the UTC creation date without changing signed bytes.
+
+No wire format or database migration, no new platform client. Device tests
+now also run for pull requests on API 26 and 36.
