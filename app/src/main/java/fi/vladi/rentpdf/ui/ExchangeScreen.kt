@@ -252,9 +252,12 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
             refresh()
             if(slot!=null){open(requireNotNull(slot))}
             else if(sourceId!=null&&!createdSource){
-                val after=requireNotNull(repo.dao.load(sourceId))
-                val before=after.inspection.baselineId?.let{repo.dao.load(it)}
-                open(withContext(Dispatchers.IO){store.create(after,before,photos)});createdSource=true;refresh()
+                val created=MediaTransactions.snapshot{
+                    val after=requireNotNull(repo.dao.load(sourceId))
+                    val before=after.inspection.baselineId?.let{repo.dao.load(it)}
+                    withContext(Dispatchers.IO){store.create(after,before,photos)}
+                }
+                open(created);createdSource=true;refresh()
             }
         }
     }

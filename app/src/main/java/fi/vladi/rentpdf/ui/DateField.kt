@@ -13,6 +13,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -26,9 +28,11 @@ fun Labels.dateOnly(value:String)=DateOnly.display(value,context.resources.confi
 @Composable
 fun DateField(l:Labels,label:Int,value:String,modifier:Modifier=Modifier,enabled:Boolean=true,allowClear:Boolean=true,change:(String)->Unit){
     var open by rememberSaveable{mutableStateOf(false)}
+    val focus=LocalFocusManager.current
+    val keyboard=LocalSoftwareKeyboardController.current
     Column(Modifier.fillMaxWidth()){
         Text(l.s(label),style=MaterialTheme.typography.labelMedium)
-        OutlinedButton(enabled=enabled,onClick={open=true},modifier=modifier.fillMaxWidth()){
+        OutlinedButton(enabled=enabled,onClick={focus.clearFocus();keyboard?.hide();open=true},modifier=modifier.fillMaxWidth()){
             Text(l.dateOnly(value).ifBlank{"—"},Modifier.weight(1f))
             Icon(Icons.Default.DateRange,l.s(label))
         }

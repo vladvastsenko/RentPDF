@@ -161,7 +161,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             require(bounds.outMimeType=="image/png"&&bounds.outWidth in 1..1200&&bounds.outHeight in 1..1200)
         }
     }
-    suspend fun export(output:OutputStream,password:String,presentation:BackupPresentation?=null)=withContext(Dispatchers.IO){
+    suspend fun export(output:OutputStream,password:String,presentation:BackupPresentation?=null)=withContext(Dispatchers.IO){MediaTransactions.snapshot{
         val stage=workDir()
         try{
             val data=db.withTransaction{snapshot(db.openHelper.writableDatabase)}
@@ -198,7 +198,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             }
             zip.inputStream().buffered().use{BackupCipher.encrypt(it,output,password)}
         }finally{stage.deleteRecursively()}
-    }
+    }}
     /** A cache-only encrypted staging file can survive a picker/activity recreation
      * without retaining the password. Never publish a partial export. */
     internal suspend fun stageExport(directory:File,password:String,presentation:BackupPresentation?=null):File=withContext(Dispatchers.IO){
@@ -301,7 +301,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             col in BackupSchema.numbers->v.getAsLong(col)==c.getLong(i)
             else->v.getAsString(col)==c.getString(i)}
     }
-    suspend fun restore(input:InputStream,password:String):RestoreResult=withContext(Dispatchers.IO){
+    suspend fun restore(input:InputStream,password:String):RestoreResult=withContext(Dispatchers.IO){MediaTransactions.snapshot{
         val stage=workDir()
         val created=mutableListOf<File>()
         var committed=false
@@ -351,5 +351,5 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             if(!committed)created.asReversed().forEach{it.delete()}
             stage.deleteRecursively()
         }
-    }
+    }}
 }

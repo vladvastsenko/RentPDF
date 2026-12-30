@@ -51,8 +51,7 @@ import kotlinx.coroutines.*
         }
     }
     suspend fun add(uri:Uri){
-        val value=store.importPropertyPhoto(uri,property.id)
-        try{repo.dao.insertDocument(value)}catch(t:Throwable){withContext(NonCancellable+Dispatchers.IO){store.discard(value)};throw t}
+        MediaTransactions.stageAndCommit({store.importPropertyPhoto(uri,property.id)},repo.dao::insertDocument,store::discard)
     }
     val gallery=rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()){uris->
         val started=galleryPending;galleryPending=false
@@ -112,6 +111,6 @@ import kotlinx.coroutines.*
     }
     zoom?.let{PhotoZoom(l,store.file(it),null){zoom=null}}
     deletion?.let{value->AlertDialog(onDismissRequest={deletion=null},text={Text(l.s(R.string.property_photo_delete))},
-        confirmButton={TextButton(enabled=active&&!busy,onClick={deletion=null;work{repo.dao.deleteDocument(value);withContext(Dispatchers.IO){store.discard(value)}}}){Text(l.s(R.string.delete))}},
+        confirmButton={TextButton(enabled=active&&!busy,onClick={deletion=null;work{MediaTransactions.mutate{repo.dao.deleteDocument(value);store.discard(value)}}}){Text(l.s(R.string.delete))}},
         dismissButton={TextButton(onClick={deletion=null}){Text(l.s(R.string.cancel))}})}
 }

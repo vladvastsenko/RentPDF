@@ -183,10 +183,10 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                             repo.saveTemplate(value,entitlement);templateDirty=false;templateRoomId="";page=templateReturn
                         }}
                     }else Text(l.s(R.string.template_premium))
-                    "inspection"->details?.let{d->InspectionScreen(l,d,busy,{roomId=it;page="room"},{act{repo.finish(d.inspection.id)}},{openComparison(d.inspection,"inspection")},{page="handover"},{act{inspectionId=repo.revise(d.inspection.id);page="inspection"}},{page="pdf"},{exchangeSource=d.inspection.id;page="exchange"},{kind,name->act{roomId=repo.addInspectionRoom(d.inspection.id,kind,name);page="room"}},{date->act{repo.setInspectionDate(d.inspection.id,date)}},
+                    "inspection"->details?.let{d->InspectionScreen(l,d,busy,{roomId=it;page="room"},{act{MediaTransactions.mutate{repo.finish(d.inspection.id)}}},{openComparison(d.inspection,"inspection")},{page="handover"},{act{inspectionId=MediaTransactions.mutate{repo.revise(d.inspection.id)};page="inspection"}},{page="pdf"},{exchangeSource=d.inspection.id;page="exchange"},{kind,name->act{roomId=repo.addInspectionRoom(d.inspection.id,kind,name);page="room"}},{date->act{repo.setInspectionDate(d.inspection.id,date)}},
                         {id,name->act{repo.renameInspectionRoom(id,name)}},
                         {id,name->act{roomId=repo.copyInspectionRoom(id,name);page="room"}},
-                        {id->act{val (originals,annotations)=repo.removeInspectionRoom(id);originals.forEach(store::discard);annotations.forEach(store::discardAnnotation)}},
+                        {id->act{MediaTransactions.mutate{val (originals,annotations)=repo.removeInspectionRoom(id);originals.forEach(store::discard);annotations.forEach(store::discardAnnotation)}}},
                         if(entitlement.permits(Feature.TEMPLATES)){{act{
                             val layout=TemplateCodec.encode(TemplateCodec.fromInspection(d))
                             TemplateCodec.decode(layout)
@@ -197,15 +197,34 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                         if(r==null)Box(Modifier.fillMaxWidth().padding(24.dp),contentAlignment=Alignment.Center){CircularProgressIndicator()}
                         else RoomScreen(l,r,d.inspection.completedAt!=null,busy,{itemId=it;itemDirty=false;page="item"},{name->act{repo.addItem(r.room.id,name)}})
                     }
-                    "item"->details?.takeIf{it.inspection.id==inspectionId}?.let{d->d.rooms.find{it.room.id==roomId}?.items?.find{it.item.id==itemId}?.let{item->ItemScreen(l,item,d.inspection.completedAt!=null,store,busy,{v->act{repo.update(v)}},{uri->act{val photo=store.importPhoto(item.item.id,uri);try{repo.addPhoto(photo)}catch(e:Throwable){store.discard(photo);throw e}}},{act{val photos=repo.removeItem(item.item);photos.forEach(store::discard);item.photos.mapNotNull{it.annotation}.distinct().forEach{if(repo.dao.annotationReferences(it)==0)store.discardAnnotation(it)};itemDirty=false;page="room"}},{scope.launch{snackbar.showSnackbar(l.s(R.string.failed))}},{itemDirty=it},{p->act{if(repo.removePhoto(p))store.discard(p);p.annotation?.let{if(repo.dao.annotationReferences(it)==0)store.discardAnnotation(it)}}},{p,marks->act{
-                        val updated=store.withMarks(p,marks)
-                        val stale=try{repo.savePhotoMarks(p,updated)}
-                        catch(t:Throwable){updated.annotation?.takeIf{it!=p.annotation}?.let(store::discardAnnotation);throw t}
-                        stale?.let(store::discardAnnotation)
-                    }})}}
-                    "handover"->details?.takeIf{it.inspection.id==inspectionId}?.let{d->HandoverScreen(l,d,busy,store,properties.find{it.id==d.inspection.propertyId}?.currency.orEmpty(),{v->act{repo.saveRecord(v)}},{v->act{repo.removeRecord(v).forEach(store::discard)}},{exchangeSource=d.inspection.id;page="exchange"},{v->act{repo.removeSignature(v)}},
-                        {id,uri->act{val photo=store.importPhoto(id,uri);try{repo.addRecordPhoto(photo)}catch(t:Throwable){store.discard(photo);throw t}}},
-                        {p->act{if(repo.removeRecordPhoto(p))store.discard(p)}},{scope.launch{snackbar.showSnackbar(l.s(R.string.failed))}})}
+                    "item"->details?.takeIf{it.inspection.id==inspectionId}?.let{d->d.rooms.find{it.room.id==roomId}?.items?.find{it.item.id==itemId}?.let{item->
+                        ItemScreen(l,item,d.inspection.completedAt!=null,store,busy,{v->act{repo.update(v)}},
+                            {uri->act{MediaTransactions.stageAndCommit({store.importPhoto(item.item.id,uri)},repo::addPhoto,store::discard)}},
+                            {act{
+                                MediaTransactions.mutate{
+                                    repo.removeItem(item.item).forEach(store::discard)
+                                    item.photos.mapNotNull{it.annotation}.distinct().forEach{if(repo.dao.annotationReferences(it)==0)store.discardAnnotation(it)}
+                                }
+                                itemDirty=false;page="room"
+                            }},
+                            {scope.launch{snackbar.showSnackbar(l.s(R.string.failed))}},{itemDirty=it},
+                            {p->act{MediaTransactions.mutate{
+                                if(repo.removePhoto(p))store.discard(p)
+                                p.annotation?.let{if(repo.dao.annotationReferences(it)==0)store.discardAnnotation(it)}
+                            }}},
+                            {p,marks->act{MediaTransactions.stageAndCommit(
+                                stage={store.withMarks(p,marks)},
+                                commit={updated->repo.savePhotoMarks(p,updated)},
+                                rollback={updated->updated.annotation?.takeIf{it!=p.annotation}?.let(store::discardAnnotation)},
+                                afterCommit={stale->stale?.let(store::discardAnnotation)}
+                            )}}
+                        )
+                    }}
+                    "handover"->details?.takeIf{it.inspection.id==inspectionId}?.let{d->HandoverScreen(l,d,busy,store,properties.find{it.id==d.inspection.propertyId}?.currency.orEmpty(),
+                        {v->act{repo.saveRecord(v)}},{v->act{MediaTransactions.mutate{repo.removeRecord(v).forEach(store::discard)}}},
+                        {exchangeSource=d.inspection.id;page="exchange"},{v->act{repo.removeSignature(v)}},
+                        {id,uri->act{MediaTransactions.stageAndCommit({store.importPhoto(id,uri)},repo::addRecordPhoto,store::discard)}},
+                        {p->act{MediaTransactions.mutate{if(repo.removeRecordPhoto(p))store.discard(p)}}},{scope.launch{snackbar.showSnackbar(l.s(R.string.failed))}})}
                     "pdf"->details?.takeIf{it.inspection.id==inspectionId}?.let{d->PdfScreen(l,settings,d,repo,store,entitlement){busy=it}}
                     "compare"->ComparisonPicker(l,properties,inspections,compareProperty,compareBefore,compareAfter,
                         {pid,before,after->compareProperty=pid;compareBefore=before;compareAfter=after;page="compare_detail"},
@@ -524,7 +543,11 @@ private fun statusColor(value:String):Color=when(value){Condition.NEW.name,Condi
             item{Field(l.s(R.string.comment),value.comment,Modifier.testTag("item-comment")){value=value.copy(comment=it)}}
             item{Field(l.s(R.string.damage_size),value.damageSize){value=value.copy(damageSize=it)}}
             item{Row(verticalAlignment=Alignment.CenterVertically){Checkbox(value.needsRepair,{value=value.copy(needsRepair=it)});Text(l.s(R.string.repair_needed))}}
-            item{Field(l.s(R.string.repair_cost),value.repairCost){value=value.copy(repairCost=it)};DateField(l,R.string.repair_due,value.repairDue,Modifier.testTag("repair-due")){value=value.copy(repairDue=it)};Field(l.s(R.string.repair_status),value.repairStatus){value=value.copy(repairStatus=it)}}
+            // Keep each input in a separate lazy item so a short viewport with
+            // the keyboard open can bring the actual date button into view.
+            item(key="repair-cost"){Field(l.s(R.string.repair_cost),value.repairCost){value=value.copy(repairCost=it)}}
+            item(key="repair-due"){DateField(l,R.string.repair_due,value.repairDue,Modifier.testTag("repair-due")){value=value.copy(repairDue=it)}}
+            item(key="repair-status"){Field(l.s(R.string.repair_status),value.repairStatus){value=value.copy(repairStatus=it)}}
             item{Button(enabled=!busy&&value!=original,onClick={save(value)},modifier=Modifier.fillMaxWidth().testTag("save-item")){Text(l.s(R.string.save))}}
         }else item{Text(l.condition(original.condition));listOf(original.comment,original.damageSize,original.repairCost,l.dateOnly(original.repairDue),original.repairStatus).filter{it.isNotBlank()}.forEach{Text(it)}}
         item{

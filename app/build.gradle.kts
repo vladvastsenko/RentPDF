@@ -27,8 +27,8 @@ android {
         applicationId = "fi.vladi.rentpdf"
         minSdk = 26
         targetSdk = 36
-        versionCode = 33
-        versionName = "0.7.12"
+        versionCode = 34
+        versionName = "0.7.13"
         buildConfigField("boolean", "BILLING_QA", "false")
         buildConfigField("String", "BILLING_PUBLIC_KEY", "\"$playLicenseKey\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

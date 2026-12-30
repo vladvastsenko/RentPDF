@@ -18,8 +18,13 @@ import org.junit.runner.RunWith
 class InspectionNavigationTest {
     @get:Rule val ui=createAndroidComposeRule<MainActivity>()
     private fun waitFor(tag:String){
-        ui.waitUntil(timeoutMillis=20000){
-            runCatching{ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}.getOrDefault(false)
+        try{
+            ui.waitUntil(timeoutMillis=20000){
+                runCatching{ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}.getOrDefault(false)
+            }
+        }catch(e:ComposeTimeoutException){
+            runCatching{ui.onRoot(useUnmergedTree=true).printToLog("NavigationTimeout")}
+            throw AssertionError("Timed out waiting for $tag",e)
         }
     }
     private fun tap(tag:String){
@@ -29,6 +34,7 @@ class InspectionNavigationTest {
     }
     private fun chooseDate(tag:String,day:Int,scroll:Boolean=true){
         if(scroll)ui.onNodeWithTag(tag).performScrollTo()
+        ui.onNodeWithTag(tag).assertIsDisplayed()
         tap(tag)
         waitFor("calendar-picker")
         // Material3 exposes the complete spoken date as semantic Text on the day button.

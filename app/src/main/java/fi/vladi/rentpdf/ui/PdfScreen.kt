@@ -57,7 +57,8 @@ fun languageName(l:Labels,id:String)=when(id){"system"->l.s(R.string.system);""-
         mutableStateOf(PdfOptions(language=settings.pdfLanguage,second=settings.pdfSecondLanguage.takeIf{bilingual}.orEmpty(),paper=settings.pdfProfile.paper,
             photosPerPage=settings.pdfProfile.photosPerPage,comparison=manualComparison&&extended,profile=settings.pdfProfile))
     }
-    var file by remember(d.inspection.id,selectedBefore?.inspection?.id){mutableStateOf<File?>(null)}
+    var generatedPath by rememberSaveable(d.inspection.id,selectedBefore?.inspection?.id){mutableStateOf<String?>(null)}
+    val file=generatedPath?.let(::File)?.takeIf{it.isFile}
     var error by remember{mutableStateOf(false)}
     var busy by remember{mutableStateOf(false)}
     var editProfile by rememberSaveable{mutableStateOf(false)}
@@ -68,7 +69,7 @@ fun languageName(l:Labels,id:String)=when(id){"system"->l.s(R.string.system);""-
             Text(l.s(R.string.before)+": "+l.inspectionChoice(requireNotNull(selectedBefore).inspection))
             Text(l.s(R.string.after)+": "+l.inspectionChoice(d.inspection))
         }else PdfChoice(l.s(R.string.pdf_report_type),types,if(options.comparison)"COMPARISON"else options.kind.name,{id->l.s(if(id=="COMPARISON")R.string.comparison else reportTitle(ReportKind.valueOf(id)))},"pdf-report-kind"){
-            options=options.copy(comparison=it=="COMPARISON",kind=if(it=="COMPARISON")ReportKind.FULL else ReportKind.valueOf(it));file=null
+            options=options.copy(comparison=it=="COMPARISON",kind=if(it=="COMPARISON")ReportKind.FULL else ReportKind.valueOf(it));generatedPath=null
         }
         if(!options.comparison&&options.kind==ReportKind.CUSTOM){
             OutlinedTextField(options.customTitle,{options=options.copy(customTitle=it.take(150))},label={Text(l.s(R.string.pdf_custom_title))},modifier=Modifier.fillMaxWidth())
@@ -89,11 +90,13 @@ fun languageName(l:Labels,id:String)=when(id){"system"->l.s(R.string.system);""-
             TextButton(onClick={options=options.copy(profile=settings.pdfProfile,paper=settings.pdfProfile.paper,photosPerPage=settings.pdfProfile.photosPerPage)}){Text(l.s(R.string.pdf_reset_layout))}
         }
         Button(enabled=!busy&&(!manualComparison||extended)&& (options.comparison||options.kind!=ReportKind.CUSTOM||options.customTitle.isNotBlank()),onClick={
-            busy=true;onBusyChange(true);error=false;file=null
+            busy=true;onBusyChange(true);error=false;generatedPath=null
             val selected=options.forEntitlement(entitlement,d.inspection.propertyId)
             scope.launch{try{
-                val baseline=if(selected.comparison)selectedBefore?:d.inspection.baselineId?.let{repo.dao.load(it)}else null
-                file=ReportPdf.generate(context,d,baseline,selected,store)
+                generatedPath=MediaTransactions.snapshot{
+                    val baseline=if(selected.comparison)selectedBefore?:d.inspection.baselineId?.let{repo.dao.load(it)}else null
+                    ReportPdf.generate(context,d,baseline,selected,store).absolutePath
+                }
             }catch(e:CancellationException){throw e}catch(_:Exception){error=true}finally{busy=false;onBusyChange(false)}}
         },modifier=Modifier.fillMaxWidth().testTag("generate-pdf")){Text(l.s(R.string.generate_pdf))}
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -140,8 +143,28 @@ fun previewSize(width:Int,height:Int,maxSide:Int=2400,maxPixels:Long=5_000_000L)
             total=result.first;value=result.second
         }catch(e:CancellationException){throw e}catch(_:Exception){error=true}
     }
+    var pickerPending by rememberSaveable(file.path){mutableStateOf(false)}
+    var saving by remember(file){mutableStateOf(false)}
+    var saveError by remember(file){mutableStateOf(false)}
     val save=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")){uri->
-        if(uri!=null)scope.launch{try{withContext(Dispatchers.IO){context.contentResolver.openOutputStream(uri)?.use{out->file.inputStream().use{it.copyTo(out)}}?:kotlin.error("Output unavailable")}}catch(e:CancellationException){throw e}catch(_:Exception){error=true}}
+        val started=pickerPending;pickerPending=false
+        if(started&&uri!=null&&!saving){
+            saving=true;saveError=false
+            scope.launch{
+                try{
+                    // The local PDF stays in the archive. A provider returning incomplete,
+                    // changed or pre-existing contents is not a successful export.
+                    MediaTransactions.mutate{
+                        val resolver=context.applicationContext.contentResolver
+                        VerifiedFileDelivery.writeNew(file,
+                            {requireNotNull(resolver.openInputStream(uri))},
+                            {requireNotNull(resolver.openOutputStream(uri,"w"))})
+                    }
+                }catch(e:CancellationException){throw e}
+                catch(_:Exception){saveError=true}
+                finally{saving=false}
+            }
+        }
     }
     Text(file.name,style=MaterialTheme.typography.labelSmall)
     image?.let{bitmap->
@@ -151,14 +174,18 @@ fun previewSize(width:Int,height:Int,maxSide:Int=2400,maxPixels:Long=5_000_000L)
     if(image==null&&!error)LinearProgressIndicator(Modifier.fillMaxWidth())
     PdfPageControls(l,page,total,{page--},{page++})
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-        OutlinedButton(onClick={save.launch(file.name)},modifier=Modifier.weight(1f)){Text(l.s(R.string.save))}
+        OutlinedButton(enabled=!pickerPending&&!saving&&file.isFile,onClick={
+            pickerPending=true;saveError=false
+            try{save.launch(file.name)}catch(_:Exception){pickerPending=false;saveError=true}
+        },modifier=Modifier.weight(1f).testTag("save-pdf")){Text(l.s(R.string.save))}
         Button(onClick={
             try{val uri=FileProvider.getUriForFile(context,context.packageName+".files",file)
                 context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type="application/pdf";putExtra(Intent.EXTRA_STREAM,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);clipData=android.content.ClipData.newRawUri(file.name,uri)},l.s(R.string.share)))
             }catch(_:Exception){error=true}
         },modifier=Modifier.weight(1f)){Text(l.s(R.string.share))}
     }
-    if(error)Text(l.s(R.string.failed),color=MaterialTheme.colorScheme.error)
+    if(saving)LinearProgressIndicator(Modifier.fillMaxWidth())
+    if(error||saveError)Text(l.s(R.string.failed),color=MaterialTheme.colorScheme.error)
     if(full)PdfFullPreview(l,image,page,total,error,{page--},{page++}){full=false}
 }
 @Composable private fun PdfPageControls(l:Labels,page:Int,total:Int,previous:()->Unit,next:()->Unit){

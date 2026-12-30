@@ -36,8 +36,10 @@ import kotlinx.coroutines.*
     val scope=rememberCoroutineScope()
     var filter by rememberSaveable(initialProperty){mutableStateOf(initialProperty.orEmpty())}
     var importProperty by rememberSaveable(initialProperty){mutableStateOf(initialProperty.orEmpty())}
-    var selectedReport by remember{mutableStateOf<File?>(null)}
-    var selectedDocument by remember{mutableStateOf<ImportedDocument?>(null)}
+    var selectedReportPath by rememberSaveable{mutableStateOf<String?>(null)}
+    var selectedDocumentId by rememberSaveable{mutableStateOf<String?>(null)}
+    val selectedReport=selectedReportPath?.let(::File)?.takeIf{it.isFile}
+    val selectedDocument=docs.find{it.id==selectedDocumentId}
     var adding by remember{mutableStateOf(false)}
     var deleting by remember{mutableStateOf<ImportedDocument?>(null)}
     var busy by remember{mutableStateOf(false)}
@@ -46,8 +48,7 @@ import kotlinx.coroutines.*
     val import=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->
         if(uri!=null)runWork{
             val pid=importProperty.takeIf{it.isNotBlank()}
-            val value=store.import(uri,pid)
-            try{repo.dao.insertDocument(value)}catch(t:Throwable){withContext(Dispatchers.IO){store.discard(value)};throw t}
+            MediaTransactions.stageAndCommit({store.import(uri,pid)},repo.dao::insertDocument,store::discard)
             filter=pid.orEmpty()
         }
     }
@@ -63,13 +64,13 @@ import kotlinx.coroutines.*
             ctx.startActivity(Intent.createChooser(intent,l.s(if(share)R.string.share else R.string.document_open)))
         }catch(_:Exception){error=true}
     }
-    fun closeViewer(){selectedReport=null;selectedDocument=null}
+    fun closeViewer(){selectedReportPath=null;selectedDocumentId=null}
     BackHandler(enabled=!busy&&(selectedReport!=null||selectedDocument!=null)){closeViewer()}
     val selected=selectedDocument
     if(selectedReport!=null||selected!=null){
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical=12.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){
             TextButton(onClick=::closeViewer){Text(l.s(R.string.back))}
-            if(selectedReport!=null)PdfViewer(l,selectedReport!!)
+            if(selectedReport!=null)PdfViewer(l,selectedReport)
             else if(selected!=null){
                 Text(selected.name,style=MaterialTheme.typography.titleLarge)
                 if(selected.mime=="application/pdf"||selected.name.endsWith(".pdf",true))PdfViewer(l,store.file(selected))
@@ -90,7 +91,7 @@ import kotlinx.coroutines.*
             val visible=docs.filter{filter.isBlank()||it.propertyId==filter}
             if(visible.isEmpty())item{Text(l.s(R.string.document_empty))}
             items(visible,key={it.id}){doc->
-                Card(onClick={selectedDocument=doc},modifier=Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface)){
+                Card(onClick={selectedDocumentId=doc.id},modifier=Modifier.fillMaxWidth(),colors=CardDefaults.cardColors(containerColor=MaterialTheme.colorScheme.surface)){
                     Row(Modifier.padding(12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(10.dp)){
                         Icon(Icons.Default.Description,null,tint=MaterialTheme.colorScheme.primary)
                         Column(Modifier.weight(1f)){Text(doc.name,style=MaterialTheme.typography.titleMedium);Text(listOfNotNull(properties.find{it.id==doc.propertyId}?.name,l.date(doc.addedAt)).joinToString(" · "),style=MaterialTheme.typography.bodySmall)}
@@ -100,7 +101,7 @@ import kotlinx.coroutines.*
             // Legacy reports remain in the global archive; existing files never get guessed property links.
             val reportList=reports.filter{filter.isBlank()||ReportFiles.propertyId(it)==filter}
             if(reportList.isNotEmpty())item{Text(l.s(R.string.pdf_report),style=MaterialTheme.typography.titleLarge)}
-            items(reportList,key={it.absolutePath}){f->Card(onClick={selectedReport=f},modifier=Modifier.fillMaxWidth()){Column(Modifier.padding(14.dp)){Text(f.name);Text(l.date(f.lastModified()),style=MaterialTheme.typography.bodySmall)}}}
+            items(reportList,key={it.absolutePath}){f->Card(onClick={selectedReportPath=f.absolutePath},modifier=Modifier.fillMaxWidth()){Column(Modifier.padding(14.dp)){Text(f.name);Text(l.date(f.lastModified()),style=MaterialTheme.typography.bodySmall)}}}
             if(busy)item{LinearProgressIndicator(Modifier.fillMaxWidth())}
             if(error)item{Text(l.s(R.string.failed),color=MaterialTheme.colorScheme.error)}
         }
@@ -108,5 +109,5 @@ import kotlinx.coroutines.*
     if(adding)AlertDialog(onDismissRequest={adding=false},title={Text(l.s(R.string.document_import))},text={
         Column{Text(l.s(R.string.document_limit));SimpleChoice(l.s(R.string.properties),listOf("")+properties.map{it.id},importProperty,{id->properties.find{it.id==id}?.name?:l.s(R.string.none)}){importProperty=it}}
     },confirmButton={TextButton(onClick={adding=false;import.launch(arrayOf("*/*"))}){Text(l.s(R.string.document_import))}},dismissButton={TextButton(onClick={adding=false}){Text(l.s(R.string.cancel))}})
-    deleting?.let{doc->AlertDialog(onDismissRequest={deleting=null},text={Text(l.s(R.string.document_delete))},confirmButton={TextButton(onClick={deleting=null;runWork{repo.dao.deleteDocument(doc);withContext(Dispatchers.IO){store.discard(doc)};closeViewer()}}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={deleting=null}){Text(l.s(R.string.cancel))}})}
+    deleting?.let{doc->AlertDialog(onDismissRequest={deleting=null},text={Text(l.s(R.string.document_delete))},confirmButton={TextButton(onClick={deleting=null;runWork{MediaTransactions.mutate{repo.dao.deleteDocument(doc);store.discard(doc)};closeViewer()}}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={deleting=null}){Text(l.s(R.string.cancel))}})}
 }
