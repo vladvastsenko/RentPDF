@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF dient der Dokumentation von Mietobjekten und ersetzt weder Rechtsberatung noch eine fachkundige Gebäudeprüfung oder einen qualifizierten Vertrauensdienst. Berichte, Vergleiche und etwaige Mietvertragsvorlagen bestimmen weder die Verantwortlichkeit noch Kautionsabzüge oder die rechtliche Wirksamkeit eines Vertrags. Prüfen Sie vor der Unterzeichnung alle Angaben, Anlagen, Beteiligten und örtlichen Rechtsvorschriften; holen Sie bei Bedarf fachkundigen Rat ein. Handschriftliche elektronische Signaturen in RentPDF sind keine qualifizierten elektronischen Signaturen; Integritätsprüfungen bestätigen weder Identität noch Vertretungsbefugnis der unterzeichnenden Person. Bewahren Sie sichere Kopien wichtiger Dokumente auf und übermitteln Sie diese nur an berechtigte Empfänger. Dieser Hinweis schließt keine Rechte oder Haftung aus und beschränkt sie nicht, soweit ein Ausschluss oder eine Beschränkung gesetzlich unzulässig ist.</string>
     <string name="help_open_site">Auf der Website lesen</string>
     <string name="help_link_failed">Die Website konnte nicht geöffnet werden.</string>
+    <string name="test_ads_title">Testanzeigen</string>
+    <string name="test_ads_notice">Nur zur Entwicklung: Google-Testbanner auf der Startseite. Internet erforderlich. Echte Anzeigen und Zahlungen sind deaktiviert.</string>
+    <string name="test_ads_unavailable">Testanzeige nicht verfügbar. Verbindung und Werbeeinwilligung prüfen.</string>
+    <string name="test_ads_privacy">Datenschutzoptionen für Anzeigen</string>
 </resources>

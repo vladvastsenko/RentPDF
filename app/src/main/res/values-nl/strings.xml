@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF is een hulpmiddel voor het documenteren van huurwoningen, geen juridisch advies, professionele gebouwinspectie of gekwalificeerde vertrouwensdienst. Rapporten, vergelijkingen en eventuele huurcontractmodellen bepalen geen aansprakelijkheid, inhoudingen op de waarborgsom of de rechtsgeldigheid van een overeenkomst. Controleer gegevens, bijlagen, partijen en lokale wettelijke vereisten vóór ondertekening; vraag zo nodig deskundig advies. Handgeschreven elektronische handtekeningen in RentPDF zijn geen gekwalificeerde elektronische handtekeningen; integriteitscontroles verifiëren niet de identiteit of bevoegdheid van de ondertekenaar. Bewaar veilige kopieën van belangrijke documenten en deel deze alleen met bevoegde ontvangers. Deze waarschuwing sluit geen rechten of aansprakelijkheid uit en beperkt deze niet voor zover dat wettelijk niet is toegestaan.</string>
     <string name="help_open_site">Lees op de website</string>
     <string name="help_link_failed">De website kon niet worden geopend.</string>
+    <string name="test_ads_title">Testadvertenties</string>
+    <string name="test_ads_notice">Alleen voor ontwikkeling: Google-demobanners op het startscherm. Internet vereist. Echte advertenties en betalingen uitgeschakeld.</string>
+    <string name="test_ads_unavailable">Testadvertentie niet beschikbaar. Controleer verbinding en advertentietoestemming.</string>
+    <string name="test_ads_privacy">Privacyopties voor advertenties</string>
 </resources>

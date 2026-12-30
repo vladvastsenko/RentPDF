@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF on vuokra-asunnon dokumentointiväline, ei oikeudellista neuvontaa, ammattimaista kuntotarkastusta eikä hyväksytty luottamuspalvelu. Raportit, vertailut ja mahdolliset vuokrasopimusmallit eivät ratkaise vastuuta, vakuudesta tehtäviä vähennyksiä tai sopimuksen oikeudellista pätevyyttä. Tarkista tiedot, liitteet, osapuolet ja paikallisen lainsäädännön vaatimukset ennen allekirjoittamista; käänny tarvittaessa asiantuntijan puoleen. RentPDF:n käsin piirretyt sähköiset allekirjoitukset eivät ole hyväksyttyjä sähköisiä allekirjoituksia; eheystarkistus ei varmista allekirjoittajan henkilöllisyyttä tai toimivaltaa. Säilytä tärkeistä asiakirjoista turvalliset kopiot ja jaa niitä vain oikeutetuille vastaanottajille. Tämä ilmoitus ei poista tai rajoita oikeuksia tai vastuuta, joita lain mukaan ei voida poistaa tai rajoittaa.</string>
     <string name="help_open_site">Lue verkkosivustolla</string>
     <string name="help_link_failed">Verkkosivustoa ei voitu avata.</string>
+    <string name="test_ads_title">Testimainokset</string>
+    <string name="test_ads_notice">Vain kehitykseen: Googlen testibannerit aloitusnäytössä. Vaatii internetin. Oikeat mainokset ja maksut eivät ole käytössä.</string>
+    <string name="test_ads_unavailable">Testimainos ei ole käytettävissä. Tarkista yhteys ja mainossuostumus.</string>
+    <string name="test_ads_privacy">Mainosten tietosuoja-asetukset</string>
 </resources>

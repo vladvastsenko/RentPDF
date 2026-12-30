@@ -158,7 +158,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                 }
             }else if(entitlement.premium)Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.padding(end=16.dp)){PremiumCrown();Text(l.s(R.string.premium),color=premiumGold())}
         })
-    },snackbarHost={SnackbarHost(snackbar)}){padding->
+    },bottomBar={if(page=="home")TestAdBanner(l)},snackbarHost={SnackbarHost(snackbar)}){padding->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),contentAlignment=Alignment.TopCenter){
             Column(Modifier.widthIn(max=760.dp).fillMaxWidth().padding(horizontal=16.dp)){
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -595,6 +595,7 @@ private val ItemSaver=androidx.compose.runtime.saveable.listSaver<Item,String>(s
         appLock?.let{ProtectionSettings(l,it)}
         val browser=LocalUriHandler.current
         SettingsHelp(l,browser::openUri)
+        TestAdsSettings(l)
         if(BuildConfig.DEVELOPER_PREMIUM)Text(l.s(R.string.dev_mode),color=MaterialTheme.colorScheme.primary)
         Text("RentPDF ${BuildConfig.VERSION_NAME}");Text("VLADI Mobile Tools & Vision · vladi.fi")
     }

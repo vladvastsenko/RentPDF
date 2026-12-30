@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF je nástroj pro dokumentaci nájemních nemovitostí, nikoli právní poradenství, odborná prohlídka budovy ani kvalifikovaná služba vytvářející důvěru. Zprávy, porovnání a případné vzory nájemních smluv neurčují odpovědnost, srážky z kauce ani právní platnost smlouvy. Před podpisem zkontrolujte údaje, přílohy, strany a místní právní požadavky; v případě potřeby se poraďte s odborníkem. Ručně vytvořené elektronické podpisy v RentPDF nejsou kvalifikované elektronické podpisy; kontrola integrity neověřuje totožnost ani oprávnění podepisujícího. Bezpečně uchovávejte kopie důležitých dokumentů a sdílejte je pouze s oprávněnými příjemci. Toto upozornění nevylučuje ani neomezuje práva nebo odpovědnost, které podle zákona nelze vyloučit ani omezit.</string>
     <string name="help_open_site">Přečíst na webu</string>
     <string name="help_link_failed">Web se nepodařilo otevřít.</string>
+    <string name="test_ads_title">Testovací reklamy</string>
+    <string name="test_ads_notice">Pouze pro vývoj: ukázkové bannery Google na úvodní obrazovce. Vyžaduje internet. Skutečné reklamy a platby jsou vypnuté.</string>
+    <string name="test_ads_unavailable">Testovací reklama není dostupná. Zkontrolujte připojení a souhlas s reklamami.</string>
+    <string name="test_ads_privacy">Soukromí reklam</string>
 </resources>

@@ -25,7 +25,9 @@ jobs:
           test -x "$manager"
           "$manager" "platforms;android-36" "build-tools;36.0.0"
       - name: Check localization completeness
-        run: python3 scripts/check-locales.py
+        run: |
+          python3 scripts/check-locales.py
+          python3 scripts/check-manual.py
       - name: Compile, test and assemble
         run: ./gradlew --no-daemon --stacktrace :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:compileDebugAndroidTestKotlin
       - name: Compile isolated billing QA with synthetic public key
@@ -38,10 +40,17 @@ jobs:
           aapt="$ANDROID_HOME/build-tools/36.0.0/aapt"
           badging="$("$aapt" dump badging "$qa_apk")"
           grep -Fq "package: name='fi.vladi.rentpdf'" <<< "$badging"
-          grep -Fq "versionName='0.7.14-billing-qa'" <<< "$badging"
+          grep -Fq "versionName='0.7.15-billing-qa'" <<< "$badging"
           grep -Fq "application-label:'RentPDF Billing QA'" <<< "$badging"
           dev_badging="$("$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)"
           grep -Fq "package: name='fi.vladi.rentpdf.dev'" <<< "$dev_badging"
+          qa_manifest="$("$aapt" dump xmltree "$qa_apk" AndroidManifest.xml)"
+          dev_manifest="$("$aapt" dump xmltree app/build/outputs/apk/debug/app-debug.apk AndroidManifest.xml)"
+          grep -Fq "ca-app-pub-3940256099942544~3347511713" <<< "$dev_manifest"
+          if grep -Fq "com.google.android.gms.ads.APPLICATION_ID" <<< "$qa_manifest"; then
+            echo "Ad SDK configuration must not leak into billing QA"
+            exit 1
+          fi
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$qa_apk"
           # This key is fictional; do not retain or publish this test APK.
           rm "$qa_apk"
@@ -88,7 +97,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          name: RentPDF-0.7.14-dev
+          name: RentPDF-0.7.15-dev
           path: app/build/outputs/apk/debug/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4

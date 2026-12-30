@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF är ett verktyg för att dokumentera hyresbostäder, inte juridisk rådgivning, en professionell byggnadsbesiktning eller en kvalificerad betrodd tjänst. Rapporter, jämförelser och eventuella hyresavtalsmallar avgör inte ansvar, avdrag från depositionen eller avtalets rättsliga giltighet. Kontrollera uppgifter, bilagor, parter och lokala rättsliga krav före underskrift; anlita vid behov en sakkunnig. Handskrivna elektroniska underskrifter i RentPDF är inte kvalificerade elektroniska underskrifter; integritetskontroller verifierar inte undertecknarens identitet eller behörighet. Förvara säkra kopior av viktiga dokument och dela dem bara med behöriga mottagare. Meddelandet utesluter eller begränsar inte rättigheter eller ansvar som enligt lag inte får uteslutas eller begränsas.</string>
     <string name="help_open_site">Läs på webbplatsen</string>
     <string name="help_link_failed">Det gick inte att öppna webbplatsen.</string>
+    <string name="test_ads_title">Testannonser</string>
+    <string name="test_ads_notice">Endast för utveckling: Googles testbanner på startsidan. Kräver internet. Riktiga annonser och betalningar är avstängda.</string>
+    <string name="test_ads_unavailable">Testannonsen är inte tillgänglig. Kontrollera anslutning och annonssamtycke.</string>
+    <string name="test_ads_privacy">Integritetsinställningar för annonser</string>
 </resources>

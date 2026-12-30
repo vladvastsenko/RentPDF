@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF is a tool for documenting rental property, not legal advice, a professional building inspection or a qualified trust service. Reports, comparisons and any lease templates do not determine liability, deposit deductions or the legal validity of an agreement. Check all entries, attachments, parties and local legal requirements before signing; seek qualified advice when necessary. Handwritten electronic signatures in RentPDF are not qualified electronic signatures; integrity checks do not verify a signer\'s identity or authority. Keep secure copies of important documents and share them only with authorized recipients. Nothing in this notice excludes or restricts rights or liability that cannot lawfully be excluded or restricted.</string>
     <string name="help_open_site">Read on website</string>
     <string name="help_link_failed">Unable to open the website.</string>
+    <string name="test_ads_title">Test ads</string>
+    <string name="test_ads_notice">Development only: Google demo banners on the home screen. Uses the internet. Real ads and payments are not enabled.</string>
+    <string name="test_ads_unavailable">Test ad unavailable. Check your connection and ad consent.</string>
+    <string name="test_ads_privacy">Ad privacy options</string>
 </resources>

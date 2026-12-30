@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF yra nuomojamo būsto dokumentavimo priemonė, o ne teisinė konsultacija, profesionali statinio apžiūra ar kvalifikuota patikimumo užtikrinimo paslauga. Ataskaitos, palyginimai ir galimi nuomos sutarčių šablonai nenustato atsakomybės, išskaitų iš užstato ar sutarties teisinio galiojimo. Prieš pasirašydami patikrinkite duomenis, priedus, šalis ir vietos teisės reikalavimus; prireikus kreipkitės į specialistą. Ranka įvesti elektroniniai parašai RentPDF nėra kvalifikuoti elektroniniai parašai; vientisumo patikros nepatvirtina pasirašančiojo tapatybės ar įgaliojimų. Saugokite svarbių dokumentų saugias kopijas ir perduokite jas tik įgaliotiems gavėjams. Šis pranešimas nepanaikina ir neapriboja teisių ar atsakomybės, kurių pagal įstatymą negalima panaikinti ar apriboti.</string>
     <string name="help_open_site">Skaityti svetainėje</string>
     <string name="help_link_failed">Nepavyko atidaryti svetainės.</string>
+    <string name="test_ads_title">Bandomieji skelbimai</string>
+    <string name="test_ads_notice">Tik kūrimui: Google demonstracinės reklamjuostės pradiniame ekrane. Reikia interneto. Tikri skelbimai ir mokėjimai išjungti.</string>
+    <string name="test_ads_unavailable">Bandomasis skelbimas nepasiekiamas. Patikrinkite ryšį ir sutikimą dėl skelbimų.</string>
+    <string name="test_ads_privacy">Skelbimų privatumo parinktys</string>
 </resources>

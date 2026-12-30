@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF ir īrētu mājokļu dokumentēšanas rīks, nevis juridiska konsultācija, profesionāla ēkas pārbaude vai kvalificēts uzticamības pakalpojums. Ziņojumi, salīdzinājumi un iespējamās īres līgumu veidnes nenosaka atbildību, ieturējumus no drošības naudas vai līguma juridisko spēkā esamību. Pirms parakstīšanas pārbaudiet datus, pielikumus, puses un vietējo tiesību aktu prasības; vajadzības gadījumā konsultējieties ar speciālistu. RentPDF ar roku veidoti elektroniskie paraksti nav kvalificēti elektroniskie paraksti; integritātes pārbaude neapstiprina parakstītāja identitāti vai pilnvaras. Droši glabājiet svarīgu dokumentu kopijas un kopīgojiet tās tikai ar pilnvarotiem saņēmējiem. Šis paziņojums neizslēdz un neierobežo tiesības vai atbildību, ko likums neļauj izslēgt vai ierobežot.</string>
     <string name="help_open_site">Lasīt vietnē</string>
     <string name="help_link_failed">Vietni neizdevās atvērt.</string>
+    <string name="test_ads_title">Testa reklāmas</string>
+    <string name="test_ads_notice">Tikai izstrādei: Google demonstrācijas reklāmkarogi sākuma ekrānā. Nepieciešams internets. Īstas reklāmas un maksājumi ir atspējoti.</string>
+    <string name="test_ads_unavailable">Testa reklāma nav pieejama. Pārbaudi savienojumu un piekrišanu reklāmām.</string>
+    <string name="test_ads_privacy">Reklāmu privātuma iestatījumi</string>
 </resources>

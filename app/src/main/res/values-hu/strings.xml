@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">A RentPDF bérelt ingatlanok dokumentálására szolgáló eszköz, nem jogi tanácsadás, szakszerű épületvizsgálat vagy minősített bizalmi szolgáltatás. A jelentések, összehasonlítások és esetleges bérleti szerződésminták nem állapítják meg a felelősséget, a kaucióból levonható összeget vagy a megállapodás jogi érvényességét. Aláírás előtt ellenőrizze az adatokat, mellékleteket, feleket és a helyi jogi követelményeket; szükség esetén kérjen szakértői tanácsot. A RentPDF kézzel rajzolt elektronikus aláírásai nem minősített elektronikus aláírások; az integritás-ellenőrzés nem igazolja az aláíró személyazonosságát vagy jogosultságát. Tárolja biztonságosan a fontos dokumentumok másolatait, és csak jogosult címzettekkel ossza meg őket. Ez a tájékoztatás nem zárja ki és nem korlátozza azokat a jogokat vagy felelősséget, amelyek jogszerűen nem zárhatók ki vagy nem korlátozhatók.</string>
     <string name="help_open_site">Olvasás a weboldalon</string>
     <string name="help_link_failed">A weboldalt nem sikerült megnyitni.</string>
+    <string name="test_ads_title">Teszt-hirdetések</string>
+    <string name="test_ads_notice">Csak fejlesztéshez: Google bemutató bannerek a kezdőképernyőn. Internet szükséges. A valódi hirdetések és fizetés ki vannak kapcsolva.</string>
+    <string name="test_ads_unavailable">A teszt-hirdetés nem érhető el. Ellenőrizze a kapcsolatot és a hirdetési hozzájárulást.</string>
+    <string name="test_ads_privacy">Hirdetési adatvédelmi beállítások</string>
 </resources>

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Viktig informasjon og ansvarsbegrensning",
+    "body": "RentPDF er et verktøy for dokumentasjon av utleieboliger, ikke juridisk rådgivning, profesjonell bygningsinspeksjon eller en kvalifisert tillitstjeneste. Rapporter, sammenligninger og eventuelle leiekontraktmaler avgjør ikke ansvar, trekk fra depositum eller avtalens rettslige gyldighet. Kontroller opplysninger, vedlegg, parter og lokale lovkrav før signering; søk faglig råd ved behov. Håndskrevne elektroniske signaturer i RentPDF er ikke kvalifiserte elektroniske signaturer; integritetskontroller bekrefter ikke signatarens identitet eller fullmakt. Oppbevar sikre kopier av viktige dokumenter og del dem bare med autoriserte mottakere. Denne informasjonen utelukker eller begrenser ikke rettigheter eller ansvar som ikke lovlig kan utelukkes eller begrenses."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Klargjør boligen",
+    "body": "Velg språk, tema og PDF-oppsett i Innstillinger. Åpne Eiendommer → Legg til eiendom; fyll inn navn, adresse, boligtype, parter, leieperiode og depositum. Lagre. Rom kan tilføyes under inspeksjon."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Start inspeksjon",
+    "body": "Velg Ny inspeksjon, bolig, type og dato, deretter Start inspeksjon. Ved utflytting velges eventuelt avsluttet innflyttingsinspeksjon. Premium-maler gjenbruker strukturen, ikke observasjonene."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Inspiser rom og bilder",
+    "body": "Legg til rom og kontrollpunkter, vurder tilstand og reparasjoner. Legg til foto med Kamera eller Galleri. Bruk Merk foto til frihånd, piler, sirkler/ovaler, rektangler og tekst. Originalen beholdes. Lagre; la ukontrollerte punkter være ukontrollerte."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Overtakelse",
+    "body": "I Overleveringsopplysninger registreres nøkler, antall, måleravlesninger, datoer og inventar. Legg til foto, modell og serienummer. Kontrollér strekkode/OCR før lagring. Boliggalleri og dokumenter er separate."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Fullfør og sammenlign",
+    "body": "Kontrollér og velg Fullfør inspeksjon for å låse. Rettelser krever Opprett korrigert revisjon og nye signaturer. Ved utflytting vurderes tilstanden på nytt. I Sammenlign tilstand velg to inspeksjoner av samme bolig. Appen bestemmer ikke ansvar eller trekk fra depositum."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Lag PDF",
+    "body": "Åpne PDF-rapport, velg type, språk, A4/A3, bilder og oppsett. Avansert/tospråklig PDF avhenger av plan. Opprett PDF, forhåndsvisning, Del. PDF kan leses uten app; .rentpdf brukes til signering."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Send til signering",
+    "body": "Åpne Signering og filutveksling fra inspeksjonen, legg til navn, roller og vedlegg. Klar til signering låser versjonen. Endringer krever ny versjon og signaturer. Send Del .rentpdf til hver part. Ved sensitivt innhold velg Del kryptert kopi, passord minst 8 tegn gitt separat. Filen kan ha originale bilder, metadata og vedlegg."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Signer på egne enheter",
+    "body": "Mottaker på egen Android åpner Signering og filutveksling → Importer .rentpdf. Kontroller fil, versjon, rolle og innhold, godkjenn og tegn kun egen signatur eller avslå. Send signert .rentpdf tilbake. Avsender importerer returene i opprinnelig utveksling. Når alle har signert samme versjon, Opprett PDF og del endelig PDF. Gjennomgå konflikter separat. Native signering kun Android; tegnet signatur er ikke kvalifisert elektronisk signatur, integritetskontroll beviser ikke identitet."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumenter, kalender og backup",
+    "body": "Dokumenter: importer opptil 100 MiB. Kalender: datoer og lokale påminnelser. Innstillinger → Sikkerhetskopier: Premium eksporterer kryptert kopi til valgt mappe/Android-filprovider, ingen automatisk skysynk. Ta vare på passordet. Gjenoppretting i alle planer uten konfliktoverskriving. Sikkerhetskopier før reinstallasjon; valgfri Android-lås."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free og Premium",
+    "body": "Mottak og signering av dokumenter er alltid gratis.\n\nGratis\n• Én aktiv eiendom\n• Ubegrensede kontroller, bilder og signaturer\n• Grunnleggende PDF og tilstandssammenligning\n• Fungerer frakoblet\n\nPremium\n• Ubegrenset antall eiendommer\n• Utvidede sammenlignings-PDF-er og tospråklige rapporter\n• Inspeksjonsmaler\n• Opprett kryptert sikkerhetskopi\n• Leieavtale\n\nÅpne Leieavtale fra startsiden. Velg eiendommen, legg til utleier og leietaker, fyll inn leie, datoer og vilkår. Kontroller og lagre utkastet før det sendes til signering. Skriv inn egne vilkår. Kontroller lokale krav før signering."
+  }
+]

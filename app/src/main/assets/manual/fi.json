@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Tärkeää tietoa ja vastuun rajoitukset",
+    "body": "RentPDF on vuokra-asunnon dokumentointiväline, ei oikeudellista neuvontaa, ammattimaista kuntotarkastusta eikä hyväksytty luottamuspalvelu. Raportit, vertailut ja mahdolliset vuokrasopimusmallit eivät ratkaise vastuuta, vakuudesta tehtäviä vähennyksiä tai sopimuksen oikeudellista pätevyyttä. Tarkista tiedot, liitteet, osapuolet ja paikallisen lainsäädännön vaatimukset ennen allekirjoittamista; käänny tarvittaessa asiantuntijan puoleen. RentPDF:n käsin piirretyt sähköiset allekirjoitukset eivät ole hyväksyttyjä sähköisiä allekirjoituksia; eheystarkistus ei varmista allekirjoittajan henkilöllisyyttä tai toimivaltaa. Säilytä tärkeistä asiakirjoista turvalliset kopiot ja jaa niitä vain oikeutetuille vastaanottajille. Tämä ilmoitus ei poista tai rajoita oikeuksia tai vastuuta, joita lain mukaan ei voida poistaa tai rajoittaa."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Valmistele kohde",
+    "body": "Valitse Asetukset-valikossa käyttöliittymän kieli, teema ja PDF:n oletusasettelu. Avaa Kohteet, paina Lisää kohde, täytä nimi, osoite, asunnon tyyppi, osapuolet sekä vuokra-ajan ja vakuuden tiedot. Tallenna. Huoneita voi lisätä nyt tai tarkastuksessa."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Aloita tarkastus",
+    "body": "Valitse Uusi tarkastus, kohde, tarkastuksen tyyppi ja päivämäärä. Ensimmäiseksi valitse sisäänmuutto ja Aloita tarkastus. Poismuutossa voit valita valmiin sisäänmuuttotarkastuksen vertailupohjaksi. Premium-mallipohjat kopioivat huone- ja tarkastuskohtien rakenteen, eivät havaintoja."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Tarkasta huoneet ja kuvaa",
+    "body": "Lisää huoneita ja tarkastuskohteita. Avaa kohde, valitse kunto ja kirjaa havainnot, vaurion koko ja korjaustarve tarpeen mukaan. Lisää kuva valitsemalla Kamera tai Galleria. Lähennä kuvaa tai valitse Merkitse kuva: vapaa viiva, nuoli, ympyrä/soikio, suorakulmio tai teksti. Alkuperäinen säilyy. Tallenna; jätä tarkastamattomat kohteet tarkastamattomiksi."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Luovutustiedot",
+    "body": "Avaa Luovutuksen tiedot. Kirjaa avaimet, kulkutunnisteet, luovutettu ja palautettu määrä, mittarilukemat, päivät ja irtaimisto. Lisää tarvittaessa malli, sarjanumero ja kuvat. Tarkista viivakoodi- ja OCR-tunnistuksen tulokset ennen tallennusta. Asunnon valokuvat ja asiakirjat voi lisätä myös erikseen."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Viimeistele ja vertaa",
+    "body": "Tarkista tiedot ja valitse Viimeistele tarkastus; tarkastus lukitaan. Korjaa vain luomalla Luo korjattu versio, jolloin alkuperäinen säilyy ja uudet allekirjoitukset tarvitaan. Poismuutossa yhdistä aiempaan tarkastukseen ja arvioi kaikki kohteet uudelleen. Valitse Kunnon vertailu ja kaksi saman asunnon tarkastusta. Sovellus ei määritä vastuuta tai vakuuden pidätystä."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Luo PDF",
+    "body": "Avaa PDF-raportti tarkastuksesta tai vertailusta. Valitse raporttityyppi, kieli, A4/A3, kuvamäärä ja asettelu. Laajennettu vertailu ja kaksikielinen PDF riippuvat käyttöoikeudesta. Valitse Luo PDF, esikatsele ja tallenna tai lähetä Jaa-toiminnolla. PDF voidaan lukea ilman RentPDF:ää; allekirjoituksia varten tarvitaan .rentpdf-tiedosto."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Lähetä allekirjoitettavaksi",
+    "body": "Avaa tarkastuksesta Allekirjoitus ja tiedostojen vaihto. Lisää kaikkien osapuolten nimet ja roolit sekä tarvittavat liitteet. Valitse Valmis allekirjoitettavaksi, jolloin versio lukitaan. Muutoksiin tarvitaan uusi versio ja uudet allekirjoitukset. Jaa Jaa .rentpdf jokaiselle osapuolelle. Luottamukselliseen aineistoon käytä Jaa salattu kopio; valitse vähintään 8 merkin salasana ja toimita se erikseen. Tiedosto voi sisältää alkuperäisiä kuvia, metatietoja ja liitteitä. Jaa vain tarvittavat tiedot."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Allekirjoita eri laitteilla",
+    "body": "Vastaanottaja avaa omalla Android-laitteellaan Allekirjoitus ja tiedostojen vaihto → Tuo .rentpdf ja valitsee saamansa .rentpdf-tiedoston. Tarkista versio, rooli, sisältö ja liitteet; hyväksy ja piirrä vain oma allekirjoituksesi tai hylkää asiakirja. Palauta allekirjoitettu .rentpdf, ei pelkkää PDF:ää. Lähettäjä tuo palautetut tiedostot alkuperäiseen vaihtoasiakirjaan. Kun kaikki ovat allekirjoittaneet saman version, valitse Luo PDF ja jaa lopullinen PDF. Tarkista ristiriitaiset versiot erikseen. Natiivi vaihto ja allekirjoitus ovat tässä versiossa Androidille. Piirretty allekirjoitus ei ole hyväksytty sähköinen allekirjoitus; eheystarkistus ei todista henkilöllisyyttä tai oikeusvaikutuksia."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Asiakirjat, kalenteri ja varmuuskopiot",
+    "body": "Asiakirjat: tuo tiedostoja (enintään 100 MiB) ja lue PDF:t. Kalenteri: vuokra-, tarkastus- ja korjauspäivät sekä paikalliset muistutukset. Asetuksissa Varmuuskopiot: Premium-vienti luo salatun kopion valittuun laitekansioon tai Androidin tiedostopalveluun. Ei automaattista pilvisynkronointia. Säilytä salasana; sitä ei voi palauttaa. Palautus toimii kaikilla käyttöoikeuksilla eikä korvaa ristiriitaisia tietoja. Varmuuskopioi ennen uudelleenasennusta tai puhelimen vaihtoa. Android-tunnistuksen voi valinnaisesti ottaa käyttöön."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free ja Premium",
+    "body": "Asiakirjojen vastaanottaminen ja allekirjoittaminen ovat aina ilmaisia.\n\nIlmainen\n• Yksi aktiivinen kohde\n• Rajattomasti tarkastuksia, kuvia ja allekirjoituksia\n• Perus-PDF:t ja kunnon vertailu\n• Toimii offline-tilassa\n\nPremium\n• Rajattomasti kohteita\n• Laajat vertailu-PDF:t ja kaksikieliset raportit\n• Tarkastuspohjat\n• Luo salattu varmuuskopio\n• Vuokrasopimus\n\nAvaa aloitusnäytöstä Vuokrasopimus. Valitse kohde, lisää vuokranantaja ja vuokralainen, syötä vuokra, päivät ja ehdot. Tarkista ja tallenna luonnos ennen allekirjoitettavaksi lähettämistä. Kirjoita omat ehdot. Tarkista paikalliset vaatimukset ennen allekirjoittamista."
+  }
+]

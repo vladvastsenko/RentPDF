@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Informazioni importanti e limitazione di responsabilità",
+    "body": "RentPDF è uno strumento per documentare immobili in locazione, non una consulenza legale, un'ispezione edilizia professionale o un servizio fiduciario qualificato. Rapporti, confronti ed eventuali modelli di contratto non determinano responsabilità, trattenute sul deposito cauzionale o validità giuridica di un accordo. Prima di firmare, verificate dati, allegati, parti e requisiti normativi locali; consultate un professionista se necessario. Le firme elettroniche manoscritte in RentPDF non sono firme elettroniche qualificate; i controlli di integrità non verificano l'identità o i poteri del firmatario. Conservate copie sicure dei documenti importanti e condividetele solo con destinatari autorizzati. Il presente avviso non esclude né limita diritti o responsabilità che per legge non possono essere esclusi o limitati."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Prepara l’immobile",
+    "body": "Scegli lingua, tema e layout PDF in Impostazioni. Apri Immobili → Aggiungi immobile; inserisci nome, indirizzo, tipo, parti, date e deposito. Salva. Le stanze possono essere aggiunte durante l’ispezione."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Inizia l’ispezione",
+    "body": "Seleziona Nuova ispezione, immobile, tipo e data, poi Avvia ispezione. All’uscita puoi collegare l’ispezione d’ingresso completata. I modelli Premium riutilizzano la struttura, non le osservazioni."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Verifica stanze e foto",
+    "body": "Aggiungi stanze ed elementi, condizioni, note e riparazioni. Usa Fotocamera o Galleria. Con Annota foto aggiungi linee libere, frecce, cerchi/ovali, rettangoli e testo. L’originale si conserva. Salva; lascia non controllati gli elementi non verificati."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Consegna",
+    "body": "In Dati di consegna registra chiavi, quantità, contatori, date e inventario. Aggiungi foto, modello e numero di serie. Verifica codice a barre/OCR prima di salvare. Galleria e documenti dell’immobile sono separati."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Completa e confronta",
+    "body": "Controlla e scegli Completa ispezione per bloccare. Correzioni con Crea revisione corretta richiedono nuove firme. All’uscita valuta nuovamente. In Confronta condizioni scegli due ispezioni dello stesso immobile. L’app non stabilisce responsabilità o trattenute sul deposito."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Crea PDF",
+    "body": "Apri Rapporto PDF, scegli tipo, lingua, A4/A3, foto e layout. PDF avanzato/bilingue secondo piano. Crea PDF, anteprima, Condividi. Il PDF si legge senza app; .rentpdf serve per la firma."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Invia per la firma",
+    "body": "Dall’ispezione apri Firma e scambio file, aggiungi nomi, ruoli e allegati. Pronto per la firma fissa la versione; modifiche richiedono nuova versione e firme. Invia Condividi .rentpdf a ciascuna parte. Per contenuti riservati, Condividi copia cifrata e password di almeno 8 caratteri a parte. Il file può contenere foto originali, metadati e allegati."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Firma sui propri dispositivi",
+    "body": "Il destinatario apre Firma e scambio file → Importa .rentpdf sul proprio Android. Verifica file, versione, ruolo e contenuto; accetta e disegna solo la tua firma o rifiuta. Restituisci .rentpdf firmato. Il mittente importa le risposte nello scambio originale. Quando tutti firmano la stessa versione, Crea PDF e condividi il PDF finale. Esamina i conflitti separatamente. Firma nativa solo Android; firma disegnata non qualificata, integrità non prova identità o validità giuridica."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Documenti, calendario e backup",
+    "body": "Documenti: import fino a 100 MiB. Calendario: date e promemoria locali. Impostazioni → Backup: Premium esporta copia cifrata in cartella/provider Android scelto; nessuna sincronizzazione automatica. Conserva la password. Ripristino in tutti i piani senza sovrascrivere conflitti. Backup prima di reinstallare; blocco Android facoltativo."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free e Premium",
+    "body": "Ricevere e firmare documenti è sempre gratuito.\n\nGratuito\n• Un immobile attivo\n• Ispezioni, foto e firme illimitate\n• PDF di base e confronto dello stato\n• Funziona offline\n\nPremium\n• Immobili illimitati\n• PDF comparativi avanzati e rapporti bilingui\n• Modelli di ispezione\n• Crea backup crittografato\n• Contratto di locazione\n\nApri Contratto di locazione dalla schermata iniziale. Seleziona l’immobile, aggiungi locatore e conduttore, inserisci canone, date e condizioni. Verifica e salva la bozza prima di inviarla per la firma. Inserisci le tue condizioni. Verifica i requisiti locali prima di firmare."
+  }
+]

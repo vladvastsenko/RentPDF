@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Wichtige Hinweise und Haftungsbeschränkung",
+    "body": "RentPDF dient der Dokumentation von Mietobjekten und ersetzt weder Rechtsberatung noch eine fachkundige Gebäudeprüfung oder einen qualifizierten Vertrauensdienst. Berichte, Vergleiche und etwaige Mietvertragsvorlagen bestimmen weder die Verantwortlichkeit noch Kautionsabzüge oder die rechtliche Wirksamkeit eines Vertrags. Prüfen Sie vor der Unterzeichnung alle Angaben, Anlagen, Beteiligten und örtlichen Rechtsvorschriften; holen Sie bei Bedarf fachkundigen Rat ein. Handschriftliche elektronische Signaturen in RentPDF sind keine qualifizierten elektronischen Signaturen; Integritätsprüfungen bestätigen weder Identität noch Vertretungsbefugnis der unterzeichnenden Person. Bewahren Sie sichere Kopien wichtiger Dokumente auf und übermitteln Sie diese nur an berechtigte Empfänger. Dieser Hinweis schließt keine Rechte oder Haftung aus und beschränkt sie nicht, soweit ein Ausschluss oder eine Beschränkung gesetzlich unzulässig ist."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Objekt vorbereiten",
+    "body": "Wählen Sie unter Einstellungen Sprache, Design und PDF-Standardlayout. Öffnen Sie Immobilien → Objekt hinzufügen, erfassen Sie Name, Adresse, Typ, Parteien, Mietzeit und Kaution. Speichern Sie. Räume können auch bei der Prüfung hinzugefügt werden."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Prüfung beginnen",
+    "body": "Wählen Sie Neue Prüfung, Objekt, Prüfart und Datum, dann Prüfung starten. Beim Auszug kann eine abgeschlossene Einzugsprüfung als Grundlage dienen. Premium-Vorlagen übernehmen nur die Struktur."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Räume und Fotos",
+    "body": "Räume und Prüfpunkte hinzufügen, Zustand, Notizen und Reparaturen erfassen. Mit Kamera oder Galerie Fotos hinzufügen. Mit Foto markieren freie Linien, Pfeile, Kreise/Ovale, Rechtecke und Text markieren. Das Original bleibt erhalten. Speichern; ungeprüfte Punkte ungeprüft lassen."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Übergabe",
+    "body": "Unter Übergabedaten Schlüssel, ausgegebene/zurückgegebene Mengen, Zählerstände, Daten und Inventar erfassen. Fotos, Modell und Seriennummer ergänzen. Barcode/OCR vor dem Speichern kontrollieren. Objektgalerie und Dokumente sind separat."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Abschließen und vergleichen",
+    "body": "Prüfen und mit Prüfung abschließen sperren. Korrekturen über Korrigierte Revision erstellen, neue Unterschriften erforderlich. Beim Auszug Zustand neu erfassen. Unter Zustand vergleichen zwei Prüfungen desselben Objekts vergleichen. Keine Entscheidung über Haftung oder Kaution."
+  },
+  {
+    "id": "step-6",
+    "title": "6. PDF erstellen",
+    "body": "PDF-Bericht öffnen, Typ, Sprache, A4/A3, Fotos und Layout wählen. Erweiterte/zweisprachige PDF sind tarifabhängig. PDF erstellen, Vorschau, Teilen. PDF ohne App lesbar; zum Signieren dient .rentpdf."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Zur Unterschrift senden",
+    "body": "Aus der Prüfung Unterzeichnen und Dateiaustausch öffnen. Namen und Rollen aller Parteien sowie Anhänge ergänzen. Mit Bereit zur Unterschrift Version fixieren. Änderungen erfordern neue Version und Unterschriften. .rentpdf teilen an jede Partei. Bei vertraulichen Inhalten Verschlüsselte Kopie teilen und Passwort ab 8 Zeichen separat senden. Datei kann Originalfotos, Metadaten und Anhänge enthalten; nur erforderliche Daten teilen."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Auf getrennten Geräten unterschreiben",
+    "body": "Empfänger auf eigenem Android: Unterzeichnen und Dateiaustausch → .rentpdf importieren. Datei, Version, Rolle und Inhalt prüfen; nur eigene Unterschrift zeichnen oder ablehnen. Signierte .rentpdf zurücksenden. Absender importiert alle Rückläufe in den ursprünglichen Austausch. Sind alle derselben Version unterschrieben, PDF erstellen und PDF teilen. Konflikte getrennt prüfen. Native Signatur nur Android; gezeichnete Signatur ist nicht qualifiziert, Prüfsummen belegen keine Identität oder Rechtsgültigkeit."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumente, Kalender und Sicherung",
+    "body": "Unter Dokumente Dateien bis 100 MiB importieren, Kalender für Termine und lokale Erinnerungen. Einstellungen → Sicherungen: Premium exportiert verschlüsselt in einen gewählten Ordner/Android-Dateianbieter; keine automatische Cloud-Synchronisierung. Passwort aufbewahren. Wiederherstellung in allen Tarifen, ohne Konflikte zu überschreiben. Vor Neuinstallation sichern; optional Android-Gerätesperre aktivieren."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free und Premium",
+    "body": "Empfang und Unterzeichnung von Dokumenten sind immer kostenlos.\n\nKostenlos\n• Ein aktives Objekt\n• Unbegrenzte Prüfungen, Fotos und Unterschriften\n• Basis-PDFs und Zustandsvergleich\n• Offline nutzbar\n\nPremium\n• Unbegrenzte Objekte\n• Erweiterte Vergleichs-PDFs und zweisprachige Berichte\n• Prüfvorlagen\n• Verschlüsselte Sicherung erstellen\n• Mietvertrag\n\nÖffnen Sie Mietvertrag auf der Startseite. Wählen Sie das Objekt, fügen Sie Vermieter und Mieter hinzu und geben Sie Miete, Daten und Bedingungen ein. Prüfen und speichern Sie den Entwurf vor dem Versand zur Unterschrift. Geben Sie eigene Bedingungen ein. Prüfen Sie vor der Unterschrift die örtlichen Anforderungen."
+  }
+]

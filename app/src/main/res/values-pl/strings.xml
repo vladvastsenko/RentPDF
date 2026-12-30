@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF to narzędzie do dokumentowania wynajmowanych nieruchomości, a nie porada prawna, profesjonalna inspekcja budynku ani kwalifikowana usługa zaufania. Raporty, porównania i ewentualne wzory umów najmu nie rozstrzygają odpowiedzialności, potrąceń z kaucji ani ważności prawnej umowy. Przed podpisaniem sprawdź dane, załączniki, strony i lokalne wymogi prawne; w razie potrzeby skorzystaj z porady specjalisty. Odręczne podpisy elektroniczne w RentPDF nie są kwalifikowanymi podpisami elektronicznymi; kontrola integralności nie potwierdza tożsamości ani uprawnień podpisującego. Przechowuj bezpieczne kopie ważnych dokumentów i udostępniaj je tylko uprawnionym odbiorcom. Niniejsza informacja nie wyłącza ani nie ogranicza praw lub odpowiedzialności, których zgodnie z prawem nie można wyłączyć ani ograniczyć.</string>
     <string name="help_open_site">Przeczytaj na stronie</string>
     <string name="help_link_failed">Nie można otworzyć strony.</string>
+    <string name="test_ads_title">Reklamy testowe</string>
+    <string name="test_ads_notice">Tylko do testów: banery demonstracyjne Google na ekranie głównym. Wymaga internetu. Prawdziwe reklamy i płatności wyłączone.</string>
+    <string name="test_ads_unavailable">Reklama testowa niedostępna. Sprawdź połączenie i zgodę na reklamy.</string>
+    <string name="test_ads_privacy">Opcje prywatności reklam</string>
 </resources>

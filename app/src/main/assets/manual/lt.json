@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Svarbi informacija ir atsakomybės ribojimas",
+    "body": "RentPDF yra nuomojamo būsto dokumentavimo priemonė, o ne teisinė konsultacija, profesionali statinio apžiūra ar kvalifikuota patikimumo užtikrinimo paslauga. Ataskaitos, palyginimai ir galimi nuomos sutarčių šablonai nenustato atsakomybės, išskaitų iš užstato ar sutarties teisinio galiojimo. Prieš pasirašydami patikrinkite duomenis, priedus, šalis ir vietos teisės reikalavimus; prireikus kreipkitės į specialistą. Ranka įvesti elektroniniai parašai RentPDF nėra kvalifikuoti elektroniniai parašai; vientisumo patikros nepatvirtina pasirašančiojo tapatybės ar įgaliojimų. Saugokite svarbių dokumentų saugias kopijas ir perduokite jas tik įgaliotiems gavėjams. Šis pranešimas nepanaikina ir neapriboja teisių ar atsakomybės, kurių pagal įstatymą negalima panaikinti ar apriboti."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Paruoškite būstą",
+    "body": "Nustatymai pasirinkite kalbą, temą ir PDF maketą. Atidarykite Nekilnojamasis turtas → Pridėti objektą; įveskite pavadinimą, adresą, tipą, šalis, nuomos laiką ir užstatą. Išsaugokite. Kambarius galima pridėti apžiūros metu."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Pradėkite apžiūrą",
+    "body": "Pasirinkite Nauja apžiūra, būstą, tipą ir datą, tada Pradėti apžiūrą. Išsikeliant galima susieti užbaigtą įsikėlimo apžiūrą. Premium šablonai perima struktūrą, ne pastabas."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Apžiūrėkite kambarius ir nuotraukas",
+    "body": "Pridėkite kambarius ir elementus, būklę, pastabas bei remonto poreikius. Naudokite Kamera arba Galerija. Žymėti nuotrauką: laisvos linijos, rodyklės, apskritimai/ovalai, stačiakampiai ir tekstas. Originalas išsaugomas. Išsaugokite; nepatikrintus elementus palikite nepatikrintus."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Perdavimo duomenys",
+    "body": "Perdavimo duomenys įrašykite raktus, kiekius, skaitiklių rodmenis, datas ir inventorių. Pridėkite nuotrauką, modelį ir serijos numerį. Patikrinkite brūkšninį kodą/OCR prieš išsaugodami. Būsto galerija ir dokumentai atskirai."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Užbaikite ir palyginkite",
+    "body": "Patikrinkite ir pasirinkite Užbaigti apžiūrą, kad užrakintumėte. Taisymas per Sukurti pataisytą redakciją reikalauja naujų parašų. Išsikeliant įvertinkite iš naujo. Palyginti būklę pasirinkite dvi to paties būsto apžiūras. Programėlė nenustato atsakomybės ar išskaitų iš užstato."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Sukurkite PDF",
+    "body": "Atverkite PDF ataskaita, pasirinkite tipą, kalbą, A4/A3, nuotraukas ir maketą. Išplėstas/dvikalbis PDF priklauso nuo plano. Kurti PDF, peržiūra, Bendrinti. PDF skaitomas be programėlės; .rentpdf skirtas pasirašymui."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Siųskite pasirašyti",
+    "body": "Iš apžiūros atidarykite Pasirašymas ir failų mainai, pridėkite šalių vardus, vaidmenis ir priedus. Paruošta pasirašyti užfiksuoja versiją; pakeitimams reikia naujos versijos ir parašų. Siųskite Bendrinti .rentpdf kiekvienai šaliai. Konfidencialiam turiniui Bendrinti užšifruotą kopiją; bent 8 simbolių slaptažodį perduokite atskirai. Faile gali būti originalių nuotraukų, metaduomenų ir priedų."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Pasirašykite savo įrenginiuose",
+    "body": "Gavėjas savo Android atveria Pasirašymas ir failų mainai → Importuoti .rentpdf. Patikrinkite failą, versiją, vaidmenį ir turinį; patvirtinkite ir pieškite tik savo parašą arba atsisakykite. Grąžinkite pasirašytą .rentpdf. Siuntėjas importuoja grąžintus failus į pradinį mainų dokumentą. Kai visi pasirašė tą pačią versiją, Kurti PDF ir bendrinkite galutinį PDF. Konfliktus peržiūrėkite atskirai. Pasirašymas tik Android; pieštas parašas nėra kvalifikuotas, vientisumas neįrodo tapatybės ar teisinės galios."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumentai, kalendorius ir kopijos",
+    "body": "Dokumentai: importas iki 100 MiB. Kalendorius: datos ir vietiniai priminimai. Nustatymai → Atsarginės kopijos: Premium eksportuoja šifruotą kopiją į aplanką/Android failų teikėją; automatinio sinchronizavimo nėra. Saugokite slaptažodį. Atkūrimas visuose planuose neperrašo konfliktų. Kopijuokite prieš diegdami iš naujo; pasirenkamas Android užraktas."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free ir Premium",
+    "body": "Dokumentų gavimas ir pasirašymas visada nemokamas.\n\nNemokamas\n• Vienas aktyvus objektas\n• Neribotos apžiūros, nuotraukos ir parašai\n• Pagrindiniai PDF ir būklės palyginimas\n• Veikia be interneto\n\nPremium\n• Neribotas objektų skaičius\n• Išplėstiniai palyginimo PDF ir dvikalbės ataskaitos\n• Patikrų šablonai\n• Sukurti šifruotą kopiją\n• Nuomos sutartis\n\nPradiniame ekrane atidarykite Nuomos sutartis. Pasirinkite objektą, pridėkite nuomotoją ir nuomininką, įveskite nuomos mokestį, datas ir sąlygas. Patikrinkite ir išsaugokite projektą prieš siųsdami pasirašyti. Įrašykite savo sąlygas. Prieš pasirašydami patikrinkite vietos reikalavimus."
+  }
+]

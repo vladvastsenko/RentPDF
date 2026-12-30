@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF je alat za dokumentiranje iznajmljenih nekretnina, a ne pravno savjetovanje, stručni pregled zgrade ili kvalificirana usluga povjerenja. Izvješća, usporedbe i mogući predlošci ugovora o najmu ne određuju odgovornost, odbitke od pologa ni pravnu valjanost ugovora. Prije potpisivanja provjerite podatke, priloge, stranke i lokalne zakonske zahtjeve; po potrebi se obratite stručnjaku. Rukom uneseni elektronički potpisi u RentPDF-u nisu kvalificirani elektronički potpisi; provjera cjelovitosti ne potvrđuje identitet ni ovlaštenje potpisnika. Čuvajte sigurne kopije važnih dokumenata i dijelite ih samo s ovlaštenim primateljima. Ova obavijest ne isključuje niti ograničava prava ili odgovornost koji se zakonski ne mogu isključiti niti ograničiti.</string>
     <string name="help_open_site">Pročitajte na web-stranici</string>
     <string name="help_link_failed">Web-stranicu nije moguće otvoriti.</string>
+    <string name="test_ads_title">Testni oglasi</string>
+    <string name="test_ads_notice">Samo za razvoj: Googleovi demonstracijski banneri na početnom zaslonu. Potreban je internet. Pravi oglasi i plaćanja su isključeni.</string>
+    <string name="test_ads_unavailable">Testni oglas nije dostupan. Provjerite vezu i pristanak na oglase.</string>
+    <string name="test_ads_privacy">Privatnost oglasa</string>
 </resources>

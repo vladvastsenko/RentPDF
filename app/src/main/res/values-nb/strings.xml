@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF er et verktøy for dokumentasjon av utleieboliger, ikke juridisk rådgivning, profesjonell bygningsinspeksjon eller en kvalifisert tillitstjeneste. Rapporter, sammenligninger og eventuelle leiekontraktmaler avgjør ikke ansvar, trekk fra depositum eller avtalens rettslige gyldighet. Kontroller opplysninger, vedlegg, parter og lokale lovkrav før signering; søk faglig råd ved behov. Håndskrevne elektroniske signaturer i RentPDF er ikke kvalifiserte elektroniske signaturer; integritetskontroller bekrefter ikke signatarens identitet eller fullmakt. Oppbevar sikre kopier av viktige dokumenter og del dem bare med autoriserte mottakere. Denne informasjonen utelukker eller begrenser ikke rettigheter eller ansvar som ikke lovlig kan utelukkes eller begrenses.</string>
     <string name="help_open_site">Les på nettstedet</string>
     <string name="help_link_failed">Kunne ikke åpne nettstedet.</string>
+    <string name="test_ads_title">Testannonser</string>
+    <string name="test_ads_notice">Kun for utvikling: Googles testbanner på startsiden. Krever internett. Ekte annonser og betalinger er deaktivert.</string>
+    <string name="test_ads_unavailable">Testannonse utilgjengelig. Kontroller tilkobling og annonsesamtykke.</string>
+    <string name="test_ads_privacy">Personvernvalg for annonser</string>
 </resources>

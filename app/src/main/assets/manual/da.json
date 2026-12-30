@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Vigtig information og ansvarsbegrænsning",
+    "body": "RentPDF er et værktøj til dokumentation af lejeboliger, ikke juridisk rådgivning, en professionel bygningsinspektion eller en kvalificeret tillidstjeneste. Rapporter, sammenligninger og eventuelle lejekontraktskabeloner afgør ikke ansvar, fradrag i depositum eller en aftales juridiske gyldighed. Kontrollér oplysninger, bilag, parter og lokale lovkrav før underskrift; søg faglig rådgivning ved behov. Håndskrevne elektroniske underskrifter i RentPDF er ikke kvalificerede elektroniske underskrifter; integritetskontrol bekræfter ikke underskriverens identitet eller bemyndigelse. Opbevar sikre kopier af vigtige dokumenter og del dem kun med berettigede modtagere. Denne meddelelse udelukker eller begrænser ikke rettigheder eller ansvar, som ikke lovligt kan udelukkes eller begrænses."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Klargør boligen",
+    "body": "Vælg sprog, tema og PDF-layout i Indstillinger. Åbn Ejendomme → Tilføj ejendom; indtast navn, adresse, type, parter, lejeperiode og depositum. Gem. Rum kan tilføjes under inspektionen."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Start inspektion",
+    "body": "Vælg Ny inspektion, bolig, type og dato, derefter Start inspektion. Ved fraflytning kan en afsluttet indflytningsinspektion vælges. Premium-skabeloner genbruger struktur, ikke observationer."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Gennemgå rum og fotos",
+    "body": "Tilføj rum og kontrolpunkter, angiv stand, noter og reparationer. Tilføj foto med Kamera eller Galleri. Brug Markér foto til frihånd, pile, cirkler/ovaler, rektangler og tekst. Originalen bevares. Gem; lad ukontrollerede punkter stå."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Overdragelse",
+    "body": "I Overdragelsesoplysninger registreres nøgler, antal, måleraflæsninger, datoer og inventar. Tilføj foto, model og serienummer. Kontrollér stregkode/OCR før lagring. Boliggalleri og dokumenter findes separat."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Afslut og sammenlign",
+    "body": "Kontrollér og vælg Afslut inspektion for at låse. Rettelser via Opret korrigeret revision kræver nye underskrifter. Ved fraflytning vurderes standen igen. I Sammenlign stand vælg to inspektioner af boligen. Appen afgør ikke ansvar eller fradrag i depositum."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Opret PDF",
+    "body": "Åbn PDF-rapport, vælg type, sprog, A4/A3, fotos og layout. Avanceret og tosproget PDF afhænger af plan. Opret PDF, forhåndsvis og Del. PDF kan læses uden app; .rentpdf anvendes til underskrift."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Send til underskrift",
+    "body": "Åbn Underskrift og filudveksling fra inspektionen, tilføj parternes navne, roller og bilag. Klar til underskrift låser versionen. Ændringer kræver ny version og underskrifter. Send Del .rentpdf til hver part. Ved fortroligt indhold vælg Del krypteret kopi, adgangskode på mindst 8 tegn sendes separat. Filen kan indeholde originalfotos, metadata og bilag."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Underskriv på egne enheder",
+    "body": "Modtageren åbner Underskrift og filudveksling → Importér .rentpdf på sin Android. Gennemgå fil, version, rolle og indhold; godkend og tegn kun egen underskrift eller afvis. Returnér underskrevet .rentpdf. Afsender importerer returfilen i samme udveksling. Når alle har underskrevet samme version, vælg Opret PDF og del PDF. Konflikter gennemgås separat. Kun Android-understøttelse nu; tegnet underskrift er ikke kvalificeret elektronisk, integritetskontrol beviser ikke identitet."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumenter, kalender og backup",
+    "body": "Dokumenter: import op til 100 MiB. Kalender: datoer og lokale påmindelser. Indstillinger → Sikkerhedskopier: Premium eksporterer krypteret kopi til valgt mappe/Android-filudbyder; ingen automatisk synkronisering. Gem adgangskoden. Gendannelse i alle planer uden overskrivning af konflikter. Tag backup før geninstallation; valgfri Android-lås."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free og Premium",
+    "body": "Modtagelse og underskrift af dokumenter er altid gratis.\n\nGratis\n• Én aktiv ejendom\n• Ubegrænsede inspektioner, fotos og underskrifter\n• Grundlæggende PDF og sammenligning af tilstand\n• Virker offline\n\nPremium\n• Ubegrænset antal ejendomme\n• Udvidede sammenlignings-PDF'er og tosprogede rapporter\n• Inspektionsskabeloner\n• Opret krypteret sikkerhedskopi\n• Lejeaftale\n\nÅbn Lejeaftale fra startsiden. Vælg ejendom, tilføj udlejer og lejer, angiv leje, datoer og vilkår. Gennemgå og gem kladden før afsendelse til underskrift. Indtast egne vilkår. Kontrollér lokale krav før underskrift."
+  }
+]

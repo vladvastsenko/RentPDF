@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF este un instrument de documentare a locuințelor închiriate, nu consultanță juridică, inspecție profesională a clădirii sau serviciu de încredere calificat. Rapoartele, comparațiile și eventualele modele de contracte de închiriere nu stabilesc răspunderea, reținerile din garanție sau valabilitatea juridică a unui acord. Verificați datele, anexele, părțile și cerințele legale locale înainte de semnare; consultați un specialist dacă este necesar. Semnăturile electronice olografe din RentPDF nu sunt semnături electronice calificate; verificările de integritate nu confirmă identitatea sau împuternicirea semnatarului. Păstrați copii securizate ale documentelor importante și transmiteți-le numai destinatarilor autorizați. Acest avertisment nu exclude și nu limitează drepturile sau răspunderea care nu pot fi excluse ori limitate legal.</string>
     <string name="help_open_site">Citește pe site</string>
     <string name="help_link_failed">Site-ul nu a putut fi deschis.</string>
+    <string name="test_ads_title">Anunțuri de test</string>
+    <string name="test_ads_notice">Doar dezvoltare: bannere demonstrative Google pe ecranul principal. Necesită internet. Reclamele reale și plățile sunt dezactivate.</string>
+    <string name="test_ads_unavailable">Anunț de test indisponibil. Verifică legătura și consimțământul pentru reclame.</string>
+    <string name="test_ads_privacy">Confidențialitatea reclamelor</string>
 </resources>

@@ -383,4 +383,8 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF es una herramienta para documentar viviendas de alquiler, no asesoramiento jurídico, una inspección profesional de edificios ni un servicio de confianza cualificado. Los informes, comparaciones y posibles plantillas de contratos no determinan la responsabilidad, las deducciones de la fianza ni la validez jurídica de un acuerdo. Compruebe los datos, anexos, partes y requisitos legales locales antes de firmar; consulte a un profesional si es necesario. Las firmas electrónicas manuscritas en RentPDF no son firmas electrónicas cualificadas; las comprobaciones de integridad no verifican la identidad ni las facultades del firmante. Guarde copias seguras de documentos importantes y compártalas solo con destinatarios autorizados. Este aviso no excluye ni limita derechos o responsabilidades que legalmente no puedan excluirse ni limitarse.</string>
     <string name="help_open_site">Leer en el sitio web</string>
     <string name="help_link_failed">No se pudo abrir el sitio web.</string>
+    <string name="test_ads_title">Anuncios de prueba</string>
+    <string name="test_ads_notice">Solo desarrollo: banners de demostración de Google en inicio. Requiere internet. Anuncios reales y pagos desactivados.</string>
+    <string name="test_ads_unavailable">Anuncio de prueba no disponible. Comprueba la conexión y el consentimiento.</string>
+    <string name="test_ads_privacy">Privacidad de anuncios</string>
 </resources>

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Svarīga informācija un atbildības ierobežojumi",
+    "body": "RentPDF ir īrētu mājokļu dokumentēšanas rīks, nevis juridiska konsultācija, profesionāla ēkas pārbaude vai kvalificēts uzticamības pakalpojums. Ziņojumi, salīdzinājumi un iespējamās īres līgumu veidnes nenosaka atbildību, ieturējumus no drošības naudas vai līguma juridisko spēkā esamību. Pirms parakstīšanas pārbaudiet datus, pielikumus, puses un vietējo tiesību aktu prasības; vajadzības gadījumā konsultējieties ar speciālistu. RentPDF ar roku veidoti elektroniskie paraksti nav kvalificēti elektroniskie paraksti; integritātes pārbaude neapstiprina parakstītāja identitāti vai pilnvaras. Droši glabājiet svarīgu dokumentu kopijas un kopīgojiet tās tikai ar pilnvarotiem saņēmējiem. Šis paziņojums neizslēdz un neierobežo tiesības vai atbildību, ko likums neļauj izslēgt vai ierobežot."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Sagatavo mājokli",
+    "body": "Sadaļā Iestatījumi izvēlies valodu, tēmu un PDF izkārtojumu. Atver Nekustamie īpašumi → Pievienot objektu, ieraksti nosaukumu, adresi, tipu, puses, īres laiku un depozītu. Saglabā. Telpas var pievienot apskates laikā."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Sāc apskati",
+    "body": "Izvēlies Jauna apskate, mājokli, tipu un datumu, tad Sākt apskati. Izvācoties vari sasaistīt pabeigto ievākšanās apskati. Premium veidnes izmanto struktūru, nevis novērojumus."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Pārbaudi telpas un foto",
+    "body": "Pievieno telpas, elementus, stāvokli, piezīmes un remontu. Izmanto Kamera vai Galerija. Atzīmēt foto: brīvas līnijas, bultas, apļi/ovāli, taisnstūri un teksts. Oriģināls saglabājas. Saglabā; nepārbaudītos atstāj nepārbaudītus."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Nodošana",
+    "body": "Sadaļā Nodošanas dati ieraksti atslēgas, daudzumus, skaitītāju rādījumus, datumus un inventāru. Pievieno foto, modeli un sērijas numuru. Pārbaudi svītrkodu/OCR pirms saglabāšanas. Galerija un dokumenti ir atsevišķi."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Pabeidz un salīdzini",
+    "body": "Pārbaudi un izvēlies Pabeigt apskati, lai bloķētu. Labojumiem ar Izveidot labotu redakciju nepieciešami jauni paraksti. Izvācoties novērtē no jauna. Salīdzināt stāvokli izvēlies divas viena mājokļa apskates. Lietotne nenosaka atbildību vai depozīta ieturējumus."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Izveido PDF",
+    "body": "Atver PDF pārskats, izvēlies tipu, valodu, A4/A3, foto un izkārtojumu. Paplašināts/divvalodu PDF atkarīgs no plāna. Izveidot PDF, priekšskatījums, Kopīgot. PDF lasāms bez lietotnes; .rentpdf paredzēts parakstīšanai."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Nosūti parakstīšanai",
+    "body": "No apskates atver Parakstīšana un failu apmaiņa, pievieno pušu vārdus, lomas un pielikumus. Gatavs parakstīšanai fiksē versiju; izmaiņām vajadzīga jauna versija un paraksti. Katram nosūti Kopīgot .rentpdf. Konfidenciālam saturam Kopīgot šifrētu kopiju; vismaz 8 rakstzīmju paroli nosūti atsevišķi. Failā var būt oriģinālie foto, metadati un pielikumi."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Paraksti savā ierīcē",
+    "body": "Saņēmējs savā Android atver Parakstīšana un failu apmaiņa → Importēt .rentpdf. Pārbaudi failu, versiju, lomu un saturu; apstiprini un zīmē tikai savu parakstu vai atsakies. Atgriez parakstīto .rentpdf. Sūtītājs importē atgrieztos failus sākotnējā apmaiņā. Kad visi parakstījuši vienu versiju, Izveidot PDF un kopīgo gala PDF. Konfliktus apskati atsevišķi. Parakstīšana tikai Android; zīmēts paraksts nav kvalificēts, integritātes pārbaude nepierāda identitāti vai juridisko spēku."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumenti, kalendārs un kopijas",
+    "body": "Dokumenti: imports līdz 100 MiB. Kalendārs: datumi un vietējie atgādinājumi. Iestatījumi → Dublējumi: Premium eksportē šifrētu kopiju izvēlētā mapē/Android failu pakalpojumā; nav automātiskas mākoņa sinhronizācijas. Glabā paroli. Atjaunošana visos plānos bez konfliktu pārrakstīšanas. Izveido kopiju pirms pārinstalēšanas; izvēles Android bloķēšana."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free un Premium",
+    "body": "Dokumentu saņemšana un parakstīšana vienmēr ir bez maksas.\n\nBezmaksas\n• Viens aktīvs objekts\n• Neierobežotas pārbaudes, fotoattēli un paraksti\n• Pamata PDF un stāvokļa salīdzinājums\n• Darbojas bezsaistē\n\nPremium\n• Neierobežots objektu skaits\n• Paplašināti salīdzinājuma PDF un divvalodu pārskati\n• Pārbaužu veidnes\n• Izveidot šifrētu dublējumu\n• Nomas līgums\n\nSākuma ekrānā atver Nomas līgums. Izvēlies īpašumu, pievieno iznomātāju un nomnieku, norādi nomas maksu, datumus un noteikumus. Pārbaudi un saglabā melnrakstu pirms nosūtīšanas parakstīšanai. Ievadiet savus noteikumus. Pirms parakstīšanas pārbaudiet vietējās prasības."
+  }
+]

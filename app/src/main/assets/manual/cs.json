@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Důležité informace a omezení odpovědnosti",
+    "body": "RentPDF je nástroj pro dokumentaci nájemních nemovitostí, nikoli právní poradenství, odborná prohlídka budovy ani kvalifikovaná služba vytvářející důvěru. Zprávy, porovnání a případné vzory nájemních smluv neurčují odpovědnost, srážky z kauce ani právní platnost smlouvy. Před podpisem zkontrolujte údaje, přílohy, strany a místní právní požadavky; v případě potřeby se poraďte s odborníkem. Ručně vytvořené elektronické podpisy v RentPDF nejsou kvalifikované elektronické podpisy; kontrola integrity neověřuje totožnost ani oprávnění podepisujícího. Bezpečně uchovávejte kopie důležitých dokumentů a sdílejte je pouze s oprávněnými příjemci. Toto upozornění nevylučuje ani neomezuje práva nebo odpovědnost, které podle zákona nelze vyloučit ani omezit."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Připravte byt",
+    "body": "V Nastavení zvolte jazyk, motiv a rozvržení PDF. Otevřete Nemovitosti → Přidat nemovitost; zadejte název, adresu, typ, strany, dobu nájmu a kauci. Uložte. Místnosti lze přidat během prohlídky."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Zahajte prohlídku",
+    "body": "Zvolte Nová kontrola, byt, typ a datum, potom Zahájit kontrolu. Při vystěhování lze připojit dokončenou prohlídku při nastěhování. Šablony Premium přebírají strukturu, ne pozorování."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Prohlédněte místnosti a fotografie",
+    "body": "Přidejte místnosti a prvky, stav, poznámky a opravy. Použijte Fotoaparát nebo Galerie. Označit fotografii: volné čáry, šipky, kruhy/ovály, obdélníky a text. Originál zůstane zachován. Uložte; nezkontrolované prvky nehodnoťte."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Předání",
+    "body": "V Údaje o předání zapište klíče, množství, odečty měřidel, data a inventář. Přidejte foto, model a sériové číslo. Zkontrolujte čárový kód/OCR před uložením. Galerie a dokumenty jsou zvlášť."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Dokončete a porovnejte",
+    "body": "Zkontrolujte a zvolte Dokončit kontrolu pro uzamčení. Opravy přes Vytvořit opravenou revizi vyžadují nové podpisy. Při vystěhování znovu posuďte stav. V Porovnat stav zvolte dvě prohlídky stejného bytu. Aplikace neurčuje odpovědnost ani srážky z kauce."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Vytvořte PDF",
+    "body": "Otevřete Zpráva PDF, zvolte typ, jazyk, A4/A3, fotografie a rozvržení. Rozšířený/dvojjazyčný PDF závisí na tarifu. Vytvořit PDF, náhled, Sdílet. PDF čitelný bez aplikace; .rentpdf slouží k podpisu."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Odešlete k podpisu",
+    "body": "Z prohlídky otevřete Podepisování a výměna souborů, přidejte jména, role a přílohy. Připraven k podpisu uzamkne verzi. Změny vyžadují novou verzi a podpisy. Každé straně odešlete Sdílet .rentpdf. Pro důvěrné údaje Sdílet šifrovanou kopii; heslo nejméně 8 znaků předejte zvlášť. Soubor může obsahovat originální fotky, metadata a přílohy."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Podepište na vlastních zařízeních",
+    "body": "Příjemce na svém Androidu otevře Podepisování a výměna souborů → Importovat .rentpdf. Zkontrolujte soubor, verzi, roli a obsah; potvrďte a nakreslete pouze svůj podpis nebo odmítněte. Vraťte podepsaný .rentpdf. Odesílatel importuje vrácené soubory do původní výměny. Když všichni podepíší stejnou verzi, Vytvořit PDF a sdílejte konečný PDF. Konflikty posuzujte zvlášť. Nativní podpis jen Android; kreslený podpis není kvalifikovaný, integrita neprokazuje totožnost ani právní platnost."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumenty, kalendář a zálohy",
+    "body": "Dokumenty: import do 100 MiB. Kalendář: termíny a místní připomínky. Nastavení → Zálohy: Premium exportuje šifrovanou zálohu do vybrané složky/poskytovatele Android; bez automatické synchronizace. Uschovejte heslo. Obnova ve všech tarifech bez přepsání konfliktů. Zálohujte před reinstalací; volitelný zámek Androidu."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free a Premium",
+    "body": "Přijímání a podepisování dokumentů je vždy zdarma.\n\nZdarma\n• Jedna aktivní nemovitost\n• Neomezené kontroly, fotografie a podpisy\n• Základní PDF a porovnání stavu\n• Funguje offline\n\nPremium\n• Neomezený počet nemovitostí\n• Rozšířené srovnávací PDF a dvojjazyčné zprávy\n• Šablony kontrol\n• Vytvořit šifrovanou zálohu\n• Nájemní smlouva\n\nNa úvodní obrazovce otevřete Nájemní smlouva. Vyberte nemovitost, přidejte pronajímatele a nájemce, zadejte nájemné, data a podmínky. Před odesláním k podpisu návrh zkontrolujte a uložte. Zadejte vlastní podmínky. Před podpisem ověřte místní požadavky."
+  }
+]

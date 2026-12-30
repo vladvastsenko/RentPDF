@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Informações importantes e limitação de responsabilidade",
+    "body": "RentPDF é uma ferramenta para documentar imóveis arrendados, não aconselhamento jurídico, uma inspeção profissional de edifícios ou um serviço de confiança qualificado. Relatórios, comparações e eventuais modelos de contratos não determinam a responsabilidade, deduções da caução ou a validade jurídica de um acordo. Verifique os dados, anexos, partes e requisitos legais locais antes de assinar; consulte um profissional se necessário. As assinaturas eletrónicas manuscritas no RentPDF não são assinaturas eletrónicas qualificadas; a verificação de integridade não confirma a identidade nem os poderes do signatário. Guarde cópias seguras dos documentos importantes e partilhe-as apenas com destinatários autorizados. Este aviso não exclui nem limita direitos ou responsabilidades que não possam legalmente ser excluídos ou limitados."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Prepare o imóvel",
+    "body": "Escolha idioma, tema e layout PDF em Definições. Abra Imóveis → Adicionar imóvel; indique nome, morada, tipo, partes, datas e caução. Guarde. Pode adicionar divisões durante a inspeção."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Inicie a inspeção",
+    "body": "Escolha Nova inspeção, imóvel, tipo e data, depois Iniciar inspeção. Na saída pode associar a inspeção de entrada concluída. Modelos Premium reutilizam a estrutura, não as observações."
+  },
+  {
+    "id": "step-3",
+    "title": "3. Inspecione divisões e fotos",
+    "body": "Adicione divisões e elementos, estado, notas e reparações. Use Câmara ou Galeria. Em Anotar foto, marque com traços livres, setas, círculos/ovais, retângulos ou texto. O original é preservado. Guarde; deixe itens não verificados como tal."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Entrega",
+    "body": "Em Dados de entrega, registe chaves, quantidades, contadores, datas e inventário. Adicione fotos, modelo e série. Verifique código de barras/OCR antes de guardar. Galeria e documentos são separados."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Conclua e compare",
+    "body": "Reveja e escolha Concluir inspeção para bloquear. Correções por Criar revisão corrigida exigem novas assinaturas. Na saída avalie novamente. Em Comparar estado, escolha duas inspeções do mesmo imóvel. A aplicação não determina responsabilidade nem deduções da caução."
+  },
+  {
+    "id": "step-6",
+    "title": "6. Crie PDF",
+    "body": "Abra Relatório PDF; escolha tipo, idioma, A4/A3, fotos e layout. PDF avançado/bilingue depende do plano. Criar PDF, pré-visualize e Partilhar. PDF legível sem aplicação; .rentpdf permite assinar."
+  },
+  {
+    "id": "step-7",
+    "title": "7. Envie para assinatura",
+    "body": "Na inspeção abra Assinatura e troca de ficheiros, adicione nomes, funções e anexos. Pronto para assinar fixa a versão; alterações exigem nova versão e assinaturas. Envie Partilhar .rentpdf a cada parte. Para conteúdo confidencial, Partilhar cópia cifrada, palavra-passe de pelo menos 8 caracteres enviada separadamente. O ficheiro pode conter fotos originais, metadados e anexos."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Assine em dispositivos próprios",
+    "body": "O destinatário abre Assinatura e troca de ficheiros → Importar .rentpdf no seu Android. Reveja ficheiro, versão, função e conteúdo; aceite e desenhe apenas a sua assinatura ou recuse. Devolva .rentpdf assinado. O remetente importa as devoluções na troca original. Após todas as assinaturas na mesma versão, Criar PDF e partilhe o PDF final. Reveja conflitos separadamente. Assinatura nativa apenas Android; assinatura desenhada não qualificada, integridade não comprova identidade ou validade jurídica."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Documentos, calendário e cópias",
+    "body": "Documentos: importe até 100 MiB. Calendário: datas e lembretes locais. Definições → Cópias de segurança: Premium exporta cópia cifrada para pasta/fornecedor Android escolhido; sem sincronização automática. Guarde a palavra-passe. Restauro em todos os planos sem sobrescrever conflitos. Faça cópia antes de reinstalar; bloqueio Android opcional."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free e Premium",
+    "body": "Receber e assinar documentos é sempre gratuito.\n\nGratuito\n• Um imóvel ativo\n• Inspeções, fotografias e assinaturas ilimitadas\n• PDF básicos e comparação do estado\n• Funciona sem ligação\n\nPremium\n• Imóveis ilimitados\n• PDF comparativos avançados e relatórios bilingues\n• Modelos de inspeção\n• Criar cópia cifrada\n• Contrato de arrendamento\n\nAbra Contrato de arrendamento no ecrã inicial. Selecione o imóvel, adicione senhorio e arrendatário, indique renda, datas e condições. Reveja e guarde o rascunho antes de o enviar para assinatura. Introduza as suas condições. Verifique os requisitos locais antes de assinar."
+  }
+]
