@@ -33,6 +33,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -146,7 +147,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
         TopAppBar(title={
             Row(verticalAlignment=Alignment.CenterVertically){
                 if(page=="home"){Image(painterResource(R.drawable.rentpdf_icon),contentDescription=null,modifier=Modifier.size(36.dp).clip(RoundedCornerShape(9.dp)));Spacer(Modifier.width(10.dp))}
-                Text(title)
+                Text(title,maxLines=2,overflow=TextOverflow.Ellipsis)
             }
         },colors=TopAppBarDefaults.topAppBarColors(containerColor=MaterialTheme.colorScheme.surface),navigationIcon={if(page!="home")IconButton(onClick={if(!busy)back()},modifier=Modifier.testTag("navigate-back")){Icon(Icons.AutoMirrored.Filled.ArrowBack,l.s(R.string.back))}},actions={
             // The profile/plan control never replaces the working screen, particularly signing.
@@ -158,7 +159,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
             }else if(entitlement.premium)Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.padding(end=16.dp)){PremiumCrown();Text(l.s(R.string.premium),color=premiumGold())}
         })
     },snackbarHost={SnackbarHost(snackbar)}){padding->
-        Box(Modifier.fillMaxSize().padding(padding),contentAlignment=Alignment.TopCenter){
+        Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),contentAlignment=Alignment.TopCenter){
             Column(Modifier.widthIn(max=760.dp).fillMaxWidth().padding(horizontal=16.dp)){
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
                 if(page in setOf("inspection","room","item","handover","pdf")&&details==null){
@@ -283,7 +284,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
     }
 }
 @Composable private fun Properties(l:Labels,properties:List<Property>,entitlement:Entitlement,activeIds:Set<String>,canCreate:Boolean,busy:Boolean,save:(Property)->Unit,open:(String)->Unit,selectActive:(String)->Unit,plans:()->Unit){
-    var editing by remember{mutableStateOf(false)}
+    var editing by rememberSaveable{mutableStateOf(false)}
     var archive by remember{mutableStateOf<String?>(null)}
     LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(vertical=12.dp)){
         item{
@@ -314,14 +315,13 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
     if(editing)PropertyDialog(l,null,{editing=false},canCreate&&!busy){save(it);editing=false}
     archive?.let{Confirm(l,l.s(R.string.plan_archive_confirm),entitlement.plan==Plan.FREE&&it in activeIds){yes->archive=null;if(yes)selectActive("")}}
 }
-@Composable private fun PropertyDialog(l:Labels,existing:Property?,dismiss:()->Unit,saveAllowed:Boolean=true,save:(Property)->Unit){
-    val init=remember{existing?:Property(name="")}
-    var p by remember{mutableStateOf(init)}
+@Composable internal fun PropertyDialog(l:Labels,existing:Property?,dismiss:()->Unit,saveAllowed:Boolean=true,save:(Property)->Unit){
+    var p by rememberSaveable(existing?.id,stateSaver=PropertySaver){mutableStateOf(existing?:Property(name=""))}
     AlertDialog(onDismissRequest=dismiss,title={Text(l.s(if(existing==null)R.string.add_property else R.string.edit))},text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
             if(!saveAllowed)Text(l.s(if(existing==null)R.string.plan_limit else R.string.plan_archived_note))
             Field(l.s(R.string.name),p.name,Modifier.testTag("property-name")){p=p.copy(name=it)}
-            Field(l.s(R.string.address),p.address){p=p.copy(address=it)}
+            Field(l.s(R.string.address),p.address,Modifier.testTag("property-address")){p=p.copy(address=it)}
             Field(l.s(R.string.property_type),p.type){p=p.copy(type=it)}
             Field(l.s(R.string.area),p.area){p=p.copy(area=it)}
             Field(l.s(R.string.owner),p.owner){p=p.copy(owner=it)}
@@ -338,8 +338,8 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
 @Composable private fun PropertyScreen(l:Labels,repo:Repository,p:Property,history:List<Inspection>,active:Boolean,act:(suspend ()->Unit)->Unit,newCheck:()->Unit,open:(String)->Unit,documents:()->Unit,photos:()->Unit){
     val rooms by remember(p.id){repo.dao.rooms(p.id)}.collectAsStateWithLifecycle(initialValue=emptyList())
     val images by remember(p.id){repo.dao.propertyPhotos(p.id)}.collectAsStateWithLifecycle(initialValue=emptyList())
-    var edit by remember{mutableStateOf(false)}
-    var roomEdit by remember{mutableStateOf<RoomSpec?>(null)}
+    var edit by rememberSaveable(p.id){mutableStateOf(false)}
+    var roomEdit by rememberSaveable(p.id,stateSaver=NullableRoomSpecSaver){mutableStateOf<RoomSpec?>(null)}
     var delete by remember{mutableStateOf<RoomSpec?>(null)}
     LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(vertical=12.dp)){
         item{Card(Modifier.fillMaxWidth()){Column(Modifier.padding(16.dp)){Text(p.name,style=MaterialTheme.typography.headlineSmall);listOf(p.address,p.type,p.area,p.owner,p.tenant,p.contact,l.dateOnly(p.leaseStart),l.dateOnly(p.leaseEnd),p.deposit.takeIf{it.isNotBlank()}?.let{"$it ${p.currency}"}.orEmpty()).filter{it.isNotBlank()}.forEach{Text(it)};if(active)TextButton(onClick={edit=true}){Text(l.s(R.string.edit))}}}}
@@ -352,10 +352,10 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
         item{Text(l.s(R.string.history),style=MaterialTheme.typography.titleLarge)}
         items(history,key={it.id}){CheckCard(l,it){open(it.id)}}
     }
-    if(edit)PropertyDialog(l,p,{edit=false},active){act{repo.dao.saveProperty(it)};edit=false}
+    if(edit)key(p.id){PropertyDialog(l,p,{edit=false},active){act{repo.dao.saveProperty(it)};edit=false}}
     roomEdit?.let{initial->
-        var r by remember(initial.id){mutableStateOf(initial)}
-        AlertDialog(onDismissRequest={roomEdit=null},title={Text(l.s(R.string.rooms))},text={Column(Modifier.verticalScroll(rememberScrollState())){Choice(l.s(R.string.room_type),RoomKind.entries.map{it.name},r.kind,{l.room(it,"")}){r=r.copy(kind=it)};Field(l.s(R.string.custom_name),r.name){r=r.copy(name=it)}}},confirmButton={TextButton(enabled=active,onClick={act{repo.dao.saveRoom(r)};roomEdit=null}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick={roomEdit=null}){Text(l.s(R.string.cancel))}})
+        // The parent owns the draft as well as whether the dialog is open.
+        AlertDialog(onDismissRequest={roomEdit=null},title={Text(l.s(R.string.rooms))},text={Column(Modifier.verticalScroll(rememberScrollState())){Choice(l.s(R.string.room_type),RoomKind.entries.map{it.name},initial.kind,{l.room(it,"")}){roomEdit=initial.copy(kind=it)};Field(l.s(R.string.custom_name),initial.name){roomEdit=initial.copy(name=it)}}},confirmButton={TextButton(enabled=active,onClick={act{repo.dao.saveRoom(initial)};roomEdit=null}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick={roomEdit=null}){Text(l.s(R.string.cancel))}})
     }
     delete?.let{r->Confirm(l,l.s(R.string.delete_room),active){yes->if(yes)act{repo.dao.deleteRoom(r)};delete=null}}
 }
@@ -552,15 +552,21 @@ private val ItemSaver=androidx.compose.runtime.saveable.listSaver<Item,String>(s
     if(photo.annotation!=null)Text(l.s(R.string.mark_annotated),style=MaterialTheme.typography.labelSmall)
     if(zoom)PhotoZoom(l,store.file(photo.original),photo.annotation?.let(store::file)){zoom=false}
 }
-@Composable private fun SettingsScreen(l:Labels,settings:Settings,entitlement:Entitlement,appLock:fi.vladi.rentpdf.security.AppLock?,backup:()->Unit,pdfProfile:()->Unit,save:(Settings)->Unit){
-    var value by remember(settings){mutableStateOf(settings)}
+@Composable internal fun SettingsScreen(l:Labels,settings:Settings,entitlement:Entitlement,appLock:fi.vladi.rentpdf.security.AppLock?,backup:()->Unit,pdfProfile:()->Unit,save:(Settings)->Unit){
+    // Nullable overrides distinguish untouched values from intentionally cleared values.
+    // They survive recreation and do not replace unrelated settings loaded asynchronously.
+    var name by rememberSaveable{mutableStateOf<String?>(null)}
+    var theme by rememberSaveable{mutableStateOf<String?>(null)}
+    var language by rememberSaveable{mutableStateOf<String?>(null)}
+    var pdfLanguage by rememberSaveable{mutableStateOf<String?>(null)}
+    var secondLanguage by rememberSaveable{mutableStateOf<String?>(null)}
     Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical=16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
-        Field(l.s(R.string.name),value.name){value=value.copy(name=it)}
-        Choice(l.s(R.string.theme),listOf("system","light","dark"),value.theme,{when(it){"light"->l.s(R.string.light);"dark"->l.s(R.string.dark);else->l.s(R.string.system)}}){value=value.copy(theme=it)}
-        Choice(l.s(R.string.language),listOf("system")+supportedLanguages,value.language,{languageName(l,it)}){value=value.copy(language=it)}
-        Choice(l.s(R.string.pdf_language),listOf("system")+supportedLanguages,value.pdfLanguage,{languageName(l,it)}){value=value.copy(pdfLanguage=it)}
-        if(entitlement.plan!=Plan.FREE)Choice(l.s(R.string.second_language),listOf("")+supportedLanguages,value.pdfSecondLanguage,{languageName(l,it)}){value=value.copy(pdfSecondLanguage=it)}
-        Button(onClick={save(value)},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.save))}
+        Field(l.s(R.string.name),name?:settings.name,Modifier.testTag("settings-name")){name=it}
+        Choice(l.s(R.string.theme),listOf("system","light","dark"),theme?:settings.theme,{when(it){"light"->l.s(R.string.light);"dark"->l.s(R.string.dark);else->l.s(R.string.system)}}){theme=it}
+        Choice(l.s(R.string.language),listOf("system")+supportedLanguages,language?:settings.language,{languageName(l,it)}){language=it}
+        Choice(l.s(R.string.pdf_language),listOf("system")+supportedLanguages,pdfLanguage?:settings.pdfLanguage,{languageName(l,it)}){pdfLanguage=it}
+        if(entitlement.plan!=Plan.FREE)Choice(l.s(R.string.second_language),listOf("")+supportedLanguages,secondLanguage?:settings.pdfSecondLanguage,{languageName(l,it)}){secondLanguage=it}
+        Button(onClick={save(settings.copy(name=name?:settings.name,theme=theme?:settings.theme,language=language?:settings.language,pdfLanguage=pdfLanguage?:settings.pdfLanguage,pdfSecondLanguage=if(entitlement.plan!=Plan.FREE)secondLanguage?:settings.pdfSecondLanguage else settings.pdfSecondLanguage))},modifier=Modifier.fillMaxWidth().testTag("settings-save")){Text(l.s(R.string.save))}
         OutlinedButton(onClick=pdfProfile,modifier=Modifier.fillMaxWidth().testTag("open-pdf-profile")){Text(l.s(R.string.pdf_profile))}
         OutlinedButton(onClick=backup,modifier=Modifier.fillMaxWidth().testTag("open-backup")){Text(l.s(R.string.backup_title))}
         appLock?.let{ProtectionSettings(l,it)}

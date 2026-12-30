@@ -40,11 +40,20 @@ internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,saveAllowed:
     @Composable fun field(label:String,value:String,limit:Int=1000,tag:String="",change:(String)->Unit){
         OutlinedTextField(value,{change(it.take(limit).let{v->if(v.lastOrNull()?.isHighSurrogate()==true)v.dropLast(1)else v})},label={Text(label)},modifier=Modifier.fillMaxWidth().then(if(tag.isNotEmpty())Modifier.testTag(tag) else Modifier),minLines=if(limit>1000)3 else 1)
     }
+    @Composable fun actions(){
+        AdaptiveFormActions(
+            secondary={modifier->OutlinedButton(enabled=!busy,onClick=close,modifier=modifier){Text(l.s(R.string.cancel))}},
+            primary={modifier->Button(enabled=t.valid()&&saveAllowed&&!busy,onClick={save(t)},modifier=modifier.testTag("lease-save")){Text(l.s(R.string.save))}}
+        )
+    }
     Dialog(onDismissRequest={if(!busy)close()},properties=DialogProperties(usePlatformDefaultWidth=false,dismissOnClickOutside=false)){
         Surface(Modifier.fillMaxSize()){
-            Column(Modifier.fillMaxSize().safeDrawingPadding().padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp)){
-                Text(l.s(R.string.lease_agreement),style=MaterialTheme.typography.headlineSmall)
+            BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().imePadding().padding(16.dp),contentAlignment=androidx.compose.ui.Alignment.TopCenter){
+              val compactHeight=maxHeight<360.dp
+              Column(Modifier.widthIn(max=760.dp).fillMaxWidth().fillMaxHeight(),verticalArrangement=Arrangement.spacedBy(10.dp)){
+                if(!compactHeight)Text(l.s(R.string.lease_agreement),style=MaterialTheme.typography.headlineSmall)
                 Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).testTag("lease-editor-content"),verticalArrangement=Arrangement.spacedBy(8.dp)){
+                    if(compactHeight)Text(l.s(R.string.lease_agreement),style=MaterialTheme.typography.headlineSmall)
                     if(!saveAllowed)Text(l.s(R.string.premium))
                     if(failed)Text(l.s(R.string.exchange_error),color=MaterialTheme.colorScheme.error)
                     summary.filter{it.second.isNotBlank()}.forEach{(field,value)->Text("$field: $value",style=MaterialTheme.typography.bodyMedium)}
@@ -63,11 +72,10 @@ internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,saveAllowed:
                     field(l.s(R.string.lease_termination),t.termination,20000){t=t.copy(termination=it)}
                     field(l.s(R.string.lease_terms),t.terms,20000,"lease-terms"){t=t.copy(terms=it)}
                     if(!t.valid())Text(l.s(R.string.lease_invalid),color=MaterialTheme.colorScheme.error)
+                    if(compactHeight)actions()
                 }
-                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                    OutlinedButton(enabled=!busy,onClick=close,modifier=Modifier.weight(1f)){Text(l.s(R.string.cancel))}
-                    Button(enabled=t.valid()&&saveAllowed&&!busy,onClick={save(t)},modifier=Modifier.weight(1f).testTag("lease-save")){Text(l.s(R.string.save))}
-                }
+                if(!compactHeight)actions()
+              }
             }
         }
     }

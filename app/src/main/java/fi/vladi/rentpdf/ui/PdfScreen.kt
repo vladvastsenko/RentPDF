@@ -182,7 +182,7 @@ fun previewSize(width:Int,height:Int,maxSide:Int=2400,maxPixels:Long=5_000_000L)
     fun setZoom(zoom:Float){scale=zoom.coerceIn(1f,5f);offset=clamp(offset,scale)}
     Dialog(onDismissRequest=close,properties=DialogProperties(usePlatformDefaultWidth=false)){
         Surface(Modifier.fillMaxSize(),color=MaterialTheme.colorScheme.surface){
-            Column(Modifier.fillMaxSize().padding(10.dp).testTag("pdf-full-preview"),verticalArrangement=Arrangement.spacedBy(8.dp)){
+            Column(Modifier.fillMaxSize().safeDrawingPadding().padding(10.dp).testTag("pdf-full-preview"),verticalArrangement=Arrangement.spacedBy(8.dp)){
                 Row(verticalAlignment=Alignment.CenterVertically){Text(l.s(R.string.pdf_preview),Modifier.weight(1f),style=MaterialTheme.typography.titleLarge);IconButton(onClick=close,modifier=Modifier.testTag("pdf-preview-close")){Icon(Icons.Default.Close,l.s(R.string.back))}}
                 Box(Modifier.weight(1f).fillMaxWidth().background(Color(0xFFE4E8E8)).clipToBounds().onSizeChanged{viewport=it;offset=clamp(offset,scale)},contentAlignment=Alignment.Center){
                     if(image!=null)Image(image.asImageBitmap(),l.s(R.string.pdf_report),Modifier.fillMaxSize()

@@ -341,3 +341,10 @@ Premium-only revision creation. The synthetic multi-page lease PDF is
 also extracted in CI and checked for all 120 clause markers, named parties,
 amounts, contacts and attachment reference. No legal jurisdiction-specific
 terms are generated, no schema or billing changes, no actual iOS device test.
+
+## 0.7.12 — adaptive Android editing
+
+- Object and room forms retain their IDs and unsaved metadata through saved-instance-state recreation. The current entitlement still controls saving.
+- Settings store only pending field overrides in UI state, including deliberately empty text. Untouched fields continue to follow the current settings repository rather than a stale copy.
+- The main screen respects the keyboard inset; the lease editor centers its content on larger displays, stacks form actions on narrower displays or with larger fonts, and includes the actions in the scrollable form when vertical space is restricted. Full-screen PDF previews respect safe system insets.
+- Instrumentation adds saved-state recreation and adaptive action layout coverage. No changes to the portable format, cryptography, billing, localization resources or database schema.

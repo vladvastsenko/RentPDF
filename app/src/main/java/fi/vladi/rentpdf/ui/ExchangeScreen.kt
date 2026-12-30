@@ -19,7 +19,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
@@ -85,10 +84,6 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         documentCode,partyCode,"r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
     ).filter{it.isNotBlank()}.joinToString("_")+".rentpdf"
 }
-private val NewLeasePropertySaver=listSaver<Property?,String>(
-    save={p->p?.let{listOf(it.id,it.name,it.address,it.type,it.area,it.owner,it.tenant,it.contact,it.leaseStart,it.leaseEnd,it.deposit,it.currency)}.orEmpty()},
-    restore={if(it.isEmpty())null else Property(it[0],it[1],it[2],it[3],it[4],it[5],it[6],it[7],it[8],it[9],it[10],it[11])}
-)
 private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:String)=listOf(
     s(R.string.properties) to name,s(R.string.address) to address,s(R.string.owner) to owner,s(R.string.tenant) to tenant)
 
@@ -118,7 +113,7 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
     var pendingExportSlot by rememberSaveable{mutableStateOf<String?>(null)}
     var pendingSaveUri by rememberSaveable{mutableStateOf<Uri?>(null)}
     var chooseProperty by rememberSaveable{mutableStateOf(false)}
-    var newLeaseProperty by rememberSaveable(stateSaver=NewLeasePropertySaver){mutableStateOf<Property?>(null)}
+    var newLeaseProperty by rememberSaveable(stateSaver=NullablePropertySaver){mutableStateOf<Property?>(null)}
     var editingLeaseKey by rememberSaveable{mutableStateOf<String?>(null)}
     val leaseEditors=rememberSaveableStateHolder()
     var photoFor by rememberSaveable{mutableStateOf<String?>(null)}

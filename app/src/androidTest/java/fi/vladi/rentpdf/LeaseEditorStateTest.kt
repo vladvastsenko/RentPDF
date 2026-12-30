@@ -38,7 +38,10 @@ class LeaseEditorStateTest{
         ui.onNodeWithTag("lease-save").assertIsNotEnabled()
         assertNull(saved.get())
         ui.runOnIdle{allowed.value=true}
-        ui.onNodeWithTag("lease-save").assertIsEnabled().performClick()
+        ui.onNodeWithTag("lease-save").assertIsEnabled().let{node->
+            if(!node.isDisplayed())node.performScrollTo()
+            node.performClick()
+        }
         assertEquals("890",saved.get()?.rent)
         assertEquals("Unsaved terms",saved.get()?.terms)
     }
