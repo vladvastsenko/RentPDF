@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Ważne informacje i ograniczenie odpowiedzialności",
+    "body": "RentPDF to narzędzie do dokumentowania wynajmowanych nieruchomości, a nie porada prawna, profesjonalna inspekcja budynku ani kwalifikowana usługa zaufania. Raporty, porównania i ewentualne wzory umów najmu nie rozstrzygają odpowiedzialności, potrąceń z kaucji ani ważności prawnej umowy. Przed podpisaniem sprawdź dane, załączniki, strony i lokalne wymogi prawne; w razie potrzeby skorzystaj z porady specjalisty. Odręczne podpisy elektroniczne w RentPDF nie są kwalifikowanymi podpisami elektronicznymi; kontrola integralności nie potwierdza tożsamości ani uprawnień podpisującego. Przechowuj bezpieczne kopie ważnych dokumentów i udostępniaj je tylko uprawnionym odbiorcom. Niniejsza informacja nie wyłącza ani nie ogranicza praw lub odpowiedzialności, których zgodnie z prawem nie można wyłączyć ani ograniczyć."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Przygotuj lokal",
+    "body": "W Ustawienia wybierz język, motyw i układ PDF. Otwórz Nieruchomości → Dodaj nieruchomość, wpisz nazwę, adres, rodzaj lokalu, strony, terminy i kaucję. Zapisz. Pomieszczenia można dodać podczas oględzin."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Rozpocznij oględziny",
+    "body": "Wybierz Nowa kontrola, lokal, typ i datę, potem Rozpocznij kontrolę. Przy wyprowadzce możesz powiązać zakończone oględziny przy wprowadzaniu. Szablony Premium kopiują strukturę bez obserwacji.\n\nPremium · Porównaj stan"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Sprawdź pomieszczenia i zdjęcia",
+    "body": "Dodaj pomieszczenia i elementy, oceń stan, wpisz uwagi i naprawy. Użyj Aparat lub Galeria. Oznacz zdjęcie: odręczne linie, strzałki, okręgi/owale, prostokąty i tekst. Oryginał zachowany. Zapisz; nieocenione elementy zostaw bez oceny."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Przekazanie · Premium",
+    "body": "W Dane przekazania wpisz klucze, ilości, odczyty liczników, daty i wyposażenie. Dodaj zdjęcia, model i numer seryjny. Sprawdź wyniki kodu kreskowego/OCR przed zapisem. Galeria i dokumenty są osobne."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Zakończ i porównaj",
+    "body": "Sprawdź i wybierz Zakończ kontrolę, aby zablokować. Poprawki przez Utwórz poprawioną wersję wymagają nowych podpisów. Przy wyprowadzce oceń ponownie. W Porównaj stan wybierz dwie inspekcje tego samego lokalu. Aplikacja nie określa odpowiedzialności ani potrąceń z kaucji.\n\nPremium · Porównaj stan"
+  },
+  {
+    "id": "step-6",
+    "title": "6. Utwórz PDF",
+    "body": "Otwórz Raport PDF, wybierz typ, język, A4/A3, zdjęcia i układ. Rozszerzony/dwujęzyczny PDF zależy od planu. Utwórz PDF, podgląd, Udostępnij. PDF czytelny bez aplikacji; .rentpdf służy do podpisu.\n\nPremium · Protokół zdawczo-odbiorczy nieruchomości · Inwentaryzacja · Porównaj stan"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Wyślij do podpisu · Premium",
+    "body": "Z oględzin otwórz Podpisywanie i wymiana plików, dodaj nazwy, role i załączniki. Gotowy do podpisania blokuje wersję; zmiany wymagają nowej wersji i podpisów. Wyślij Udostępnij .rentpdf każdej stronie. Dla poufnych danych Udostępnij zaszyfrowaną kopię, hasło min. 8 znaków przekaż osobno. Plik może zawierać oryginalne zdjęcia, metadane i załączniki."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Podpisz na własnym urządzeniu",
+    "body": "Odbiorca otwiera Podpisywanie i wymiana plików → Importuj .rentpdf na swoim Androidzie. Sprawdź plik, wersję, rolę i treść; zaakceptuj i narysuj wyłącznie swój podpis lub odrzuć. Odeślij podpisany .rentpdf. Nadawca importuje zwroty do pierwotnej wymiany. Gdy wszyscy podpiszą tę samą wersję, Utwórz PDF i udostępnij końcowy PDF. Konflikty sprawdzaj osobno. Podpisywanie natywne tylko Android; rysowany podpis niekwalifikowany, kontrola integralności nie potwierdza tożsamości ani ważności prawnej."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumenty, kalendarz i kopie",
+    "body": "Dokumenty: import do 100 MiB. Kalendarz: daty i lokalne przypomnienia. Ustawienia → Kopie zapasowe: Premium eksportuje szyfrowaną kopię do wybranego folderu/dostawcy Android; brak autosynchronizacji. Zachowaj hasło. Przywracanie we wszystkich planach bez nadpisywania konfliktów. Zrób kopię przed reinstalacją; opcjonalna blokada Android."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free i Premium",
+    "body": "Odbieranie i podpisywanie dokumentów jest zawsze bezpłatne.\n\nBezpłatny\n• Jeden aktywny obiekt\n• Nieograniczone kontrole, zdjęcia i podpisy\n• Podstawowe PDF z kontroli\n• Wymagane połączenie z internetem\n• Reklamy online (planowane)\n\nPremium\n• Nieograniczona liczba obiektów\n• Działa offline\n• Bez reklam\n• Dane przekazania\n• Inwentaryzacja\n• Porównaj stan\n• Rozszerzone PDF porównawcze i raporty dwujęzyczne\n• Szablony kontroli\n• Utwórz zaszyfrowaną kopię\n• Umowa najmu\n\nOtwórz Umowa najmu na ekranie głównym. Wybierz nieruchomość, dodaj wynajmującego i najemcę, podaj czynsz, daty i warunki. Sprawdź i zapisz wersję roboczą przed wysłaniem do podpisu. Wprowadź własne warunki. Przed podpisaniem sprawdź lokalne wymagania.\n\nPremium działa offline do 7 dni od weryfikacji. Połącz się z internetem, aby zweryfikować dostęp."
+  }
+]

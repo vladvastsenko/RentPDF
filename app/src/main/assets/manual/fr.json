@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Informations importantes et limitation de responsabilité",
+    "body": "RentPDF est un outil de documentation des logements loués, et non un service de conseil juridique, d'inspection professionnelle du bâtiment ou de confiance qualifié. Les rapports, comparaisons et éventuels modèles de bail ne déterminent ni la responsabilité, ni les retenues sur le dépôt de garantie, ni la validité juridique d'un accord. Vérifiez les données, pièces jointes, parties et exigences légales locales avant de signer ; demandez conseil à un professionnel si nécessaire. Les signatures électroniques manuscrites dans RentPDF ne sont pas des signatures électroniques qualifiées ; les contrôles d'intégrité ne vérifient ni l'identité ni les pouvoirs du signataire. Conservez des copies sécurisées des documents importants et ne les partagez qu'avec les destinataires autorisés. Cet avertissement n'exclut ni ne limite les droits ou responsabilités dont l'exclusion ou la limitation est interdite par la loi."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Préparer le logement",
+    "body": "Choisissez langue, thème et mise en page PDF dans Paramètres. Ouvrez Biens immobiliers → Ajouter un bien, saisissez nom, adresse, type, parties, dates de location et dépôt. Enregistrez. Les pièces peuvent être ajoutées pendant l’inspection."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Commencer l’inspection",
+    "body": "Choisissez Nouvelle inspection, logement, type et date, puis Démarrer l'inspection. À la sortie, sélectionnez si possible l’état des lieux d’entrée terminé. Les modèles Premium réutilisent la structure, pas les observations.\n\nPremium · Comparer les états"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Examiner les pièces et photos",
+    "body": "Ajoutez pièces et éléments, état, notes et réparations. Ajoutez des photos avec Appareil photo ou Galerie. Annoter la photo permet traits libres, flèches, cercles/ovales, rectangles et texte. L’original est conservé. Enregistrez ; laissez les éléments non vérifiés comme tels."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Remise du logement · Premium",
+    "body": "Dans Informations de remise, notez clés, quantités, relevés, dates et inventaire. Ajoutez photos, modèle et numéro de série. Vérifiez code-barres/OCR avant enregistrement. Galerie et documents du logement sont séparés."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Terminer et comparer",
+    "body": "Vérifiez puis Terminer l'inspection pour verrouiller. Toute correction via Créer une révision corrigée exige de nouvelles signatures. À la sortie, réévaluez les éléments. Dans Comparer les états, choisissez deux inspections du même logement. L’application ne détermine pas la responsabilité ni la retenue du dépôt.\n\nPremium · Comparer les états"
+  },
+  {
+    "id": "step-6",
+    "title": "6. Créer le PDF",
+    "body": "Ouvrez Rapport PDF, choisissez type, langue, A4/A3, photos et mise en page. Comparaison avancée et PDF bilingue selon formule. Créer PDF, aperçu, Partager. PDF lisible sans app ; .rentpdf sert à collecter les signatures.\n\nPremium · Procès-verbal de remise du bien · Inventaire · Comparer les états"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Envoyer pour signature · Premium",
+    "body": "Depuis l’inspection, ouvrez Signature et échange de fichiers, ajoutez noms, rôles et pièces jointes. Prêt à signer fige la version. Toute modification exige nouvelle version et signatures. Envoyez Partager .rentpdf à chaque partie. Pour contenu confidentiel, Partager une copie chiffrée et mot de passe de 8 caractères minimum transmis séparément. Le fichier peut contenir photos originales, métadonnées et pièces jointes."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Signer sur des appareils distincts",
+    "body": "Le destinataire ouvre Signature et échange de fichiers → Importer .rentpdf sur son Android. Vérifiez fichier, version, rôle et contenu ; acceptez et dessinez uniquement votre signature ou refusez. Renvoyez le .rentpdf signé. L’expéditeur importe les retours dans l’échange d’origine. Lorsque tous ont signé la même version, Créer PDF et partagez le PDF final. Examinez les conflits séparément. Signature native Android uniquement ; signature dessinée non qualifiée, contrôle d’intégrité ne prouve ni identité ni validité juridique."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Documents, calendrier et sauvegardes",
+    "body": "Documents : import jusqu’à 100 Mio. Calendrier : dates et rappels locaux. Paramètres → Sauvegardes : export Premium chiffré vers dossier/fournisseur Android ; pas de synchronisation automatique. Conservez le mot de passe. Restauration pour toutes les formules sans écraser les conflits. Sauvegardez avant réinstallation ; verrouillage Android facultatif."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free et Premium",
+    "body": "Recevoir et signer des documents est toujours gratuit.\n\nGratuit\n• Un bien actif\n• Inspections, photos et signatures illimitées\n• PDF d’inspection de base\n• Connexion internet requise\n• Publicité en ligne (prévue)\n\nPremium\n• Biens illimités\n• Fonctionne hors ligne\n• Sans publicité\n• Informations de remise\n• Inventaire\n• Comparer les états\n• PDF comparatifs avancés et rapports bilingues\n• Modèles d’inspection\n• Créer une sauvegarde chiffrée\n• Contrat de location\n\nOuvrez Contrat de location depuis l’accueil. Sélectionnez le bien, ajoutez bailleur et locataire, indiquez le loyer, les dates et les conditions. Vérifiez et enregistrez le brouillon avant de l’envoyer pour signature. Saisissez vos conditions. Vérifiez les exigences locales avant de signer.\n\nPremium fonctionne hors ligne jusqu’à 7 jours après vérification. Reconnectez-vous pour vérifier l’accès."
+  }
+]

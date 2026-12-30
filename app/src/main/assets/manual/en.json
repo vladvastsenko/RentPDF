@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Important information and liability",
+    "body": "RentPDF is a tool for documenting rental property, not legal advice, a professional building inspection or a qualified trust service. Reports, comparisons and any lease templates do not determine liability, deposit deductions or the legal validity of an agreement. Check all entries, attachments, parties and local legal requirements before signing; seek qualified advice when necessary. Handwritten electronic signatures in RentPDF are not qualified electronic signatures; integrity checks do not verify a signer's identity or authority. Keep secure copies of important documents and share them only with authorized recipients. Nothing in this notice excludes or restricts rights or liability that cannot lawfully be excluded or restricted."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Prepare the property",
+    "body": "Open Settings to choose the interface language, theme and default PDF layout. In Properties, tap Add property; enter the name, address, property type and available details about the parties, lease and deposit. Save. Rooms can be configured now or during an inspection."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Start an inspection",
+    "body": "Tap New inspection, select the property, inspection type and date. Choose move-in for the first check. Tap Start inspection; for a move-out, select the completed move-in baseline if available. Premium reusable templates can supply the room/item checklist without copying previous observations.\n\nPremium · Compare condition"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Inspect rooms and take photos",
+    "body": "Add rooms and inspection items. Open an item, choose its actual condition, enter notes and any repair details. Use Camera or Gallery to add photos. Open a photo to zoom or use Mark photo: freehand line, arrow, circle/oval, rectangle or text. The original is retained; save the changes. Leave unexamined items unchecked."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Record handover details · Premium",
+    "body": "In Handover details, add keys and access devices, issued/returned quantities, meter readings, dates and inventory. Record model/serial numbers and photos as appropriate. Barcode or text recognition can help with inventory; check results before saving. Property photos and documents can also be added separately."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Complete and compare",
+    "body": "Review all rooms and records, then use Complete inspection to lock the inspection. To correct completed information use Create corrected revision; the original remains unchanged and signatures must be collected again. For move-out, link the earlier inspection and assess each item afresh. From Compare condition, choose two inspections of the same property and review differences. RentPDF does not determine liability or deposit deductions.\n\nPremium · Compare condition"
+  },
+  {
+    "id": "step-6",
+    "title": "6. Create and share PDF",
+    "body": "Open PDF report in the inspection or comparison. Choose report type, primary language, A4/A3, photo count and available layout settings. Advanced comparison PDF, bilingual output and some layouts depend on the plan. Tap Generate PDF, preview the document and use Share to save/send it via Android. A normal PDF is readable without RentPDF; it is not the editable signing file.\n\nPremium · Property handover report · Inventory · Compare condition"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Send an inspection for signatures · Premium",
+    "body": "From the inspection open Signing and file exchange. Add each participant by name and role (landlord/owner, tenant, representative, inspector, etc.). Add relevant attachments before freezing. Use Ready to sign to freeze exactly this revision; later changes require a new revision and fresh signatures. Send Share .rentpdf to each party. If appropriate choose Share encrypted copy; use a strong password of at least 8 characters and send it separately. The portable file can contain original photographs, attachments and metadata; share only with the intended parties."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Receive and sign on separate devices",
+    "body": "On the recipient's Android device, open Signing and file exchange → Import .rentpdf and choose the received .rentpdf file. Verify the document, revision and your listed role, review the content and attachments, then acknowledge and draw only your own signature; decline if you disagree. Share the signed .rentpdf back, not just a PDF. The sender imports returned files into the original exchange. When all parties have signed the same revision, choose Generate PDF to produce the final PDF and share it with everyone. If copies conflict, review them separately; do not overwrite or sign a changed revision blindly. Native exchange and signing are Android-only in this version. Handwritten signatures are not qualified electronic signatures; checksums verify integrity, not identity or legal validity."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Documents, calendar and backups",
+    "body": "Use Documents to import files (up to 100 MiB) and review PDFs; Calendar shows lease, inspection and repair dates and supports local reminders. Settings → Backups: Premium export creates an encrypted backup; save it in a chosen device folder or supported Android file provider. No automatic cloud sync. Remember the password; it cannot be recovered. Restore is available on all plans and does not overwrite conflicting data. Keep backups before reinstalling or changing phones. Optional Android device authentication can protect access to the app."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free and Premium",
+    "body": "Signing and receiving documents are always free.\n\nFree\n• One active property\n• Unlimited inspections, photos and signatures\n• Basic inspection PDFs\n• Internet connection required\n• Ads when online (planned)\n\nPremium\n• Unlimited properties\n• Works offline\n• No ads\n• Handover details\n• Inventory\n• Compare condition\n• Advanced comparison PDFs and bilingual reports\n• Inspection templates\n• Create encrypted backup\n• Lease agreement\n\nOpen Lease agreement from the home screen. Select the property, add the landlord and tenant, enter rent, dates and terms. Review and save the draft before sending it for signing. Enter your own terms. Check the applicable local requirements before signing.\n\nPremium works offline for up to 7 days after verification. Reconnect to verify access."
+  }
+]

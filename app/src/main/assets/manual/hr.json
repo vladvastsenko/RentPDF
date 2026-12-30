@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Važne informacije i ograničenje odgovornosti",
+    "body": "RentPDF je alat za dokumentiranje iznajmljenih nekretnina, a ne pravno savjetovanje, stručni pregled zgrade ili kvalificirana usluga povjerenja. Izvješća, usporedbe i mogući predlošci ugovora o najmu ne određuju odgovornost, odbitke od pologa ni pravnu valjanost ugovora. Prije potpisivanja provjerite podatke, priloge, stranke i lokalne zakonske zahtjeve; po potrebi se obratite stručnjaku. Rukom uneseni elektronički potpisi u RentPDF-u nisu kvalificirani elektronički potpisi; provjera cjelovitosti ne potvrđuje identitet ni ovlaštenje potpisnika. Čuvajte sigurne kopije važnih dokumenata i dijelite ih samo s ovlaštenim primateljima. Ova obavijest ne isključuje niti ograničava prava ili odgovornost koji se zakonski ne mogu isključiti niti ograničiti."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Pripremite nekretninu",
+    "body": "U Postavke odaberite jezik, temu i izgled PDF-a. Otvorite Nekretnine → Dodaj nekretninu; unesite naziv, adresu, vrstu, stranke, razdoblje i polog. Spremite. Prostorije možete dodati tijekom pregleda."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Započnite pregled",
+    "body": "Odaberite Novi pregled, nekretninu, vrstu i datum, zatim Započni pregled. Pri iseljenju povežite završeni pregled pri useljenju ako postoji. Premium predlošci preuzimaju strukturu, ne zapažanja.\n\nPremium · Usporedba stanja"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Pregledajte prostorije i fotografije",
+    "body": "Dodajte prostorije i elemente, stanje, bilješke i popravke. Koristite Kamera ili Galerija. Označi fotografiju: slobodne linije, strelice, krugovi/ovali, pravokutnici i tekst. Izvornik se čuva. Spremite; neprovjerene stavke ostavite neprovjerene."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Primopredaja · Premium",
+    "body": "U Podaci primopredaje unesite ključeve, količine, očitanja brojila, datume i inventar. Dodajte fotografiju, model i serijski broj. Provjerite barkod/OCR prije spremanja. Galerija i dokumenti su odvojeni."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Završite i usporedite",
+    "body": "Provjerite i odaberite Završi pregled za zaključavanje. Ispravci putem Izradi ispravljenu reviziju traže nove potpise. Pri iseljenju ponovno ocijenite stanje. U Usporedba stanja odaberite dva pregleda iste nekretnine. Aplikacija ne utvrđuje odgovornost ni odbitke od pologa.\n\nPremium · Usporedba stanja"
+  },
+  {
+    "id": "step-6",
+    "title": "6. Izradite PDF",
+    "body": "Otvorite PDF izvješće, odaberite vrstu, jezik, A4/A3, fotografije i izgled. Napredni/dvojezični PDF ovisi o planu. Izradi PDF, pregled, Podijeli. PDF se čita bez aplikacije; .rentpdf služi za potpis.\n\nPremium · Zapisnik o primopredaji nekretnine · Inventar · Usporedba stanja"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Pošaljite na potpis · Premium",
+    "body": "Iz pregleda otvorite Potpisivanje i razmjena datoteka, dodajte imena, uloge i priloge. Spremno za potpis fiksira verziju; promjene traže novu verziju i potpise. Pošaljite Podijeli .rentpdf svakoj strani. Za povjerljive podatke Podijeli šifriranu kopiju; lozinku od najmanje 8 znakova pošaljite zasebno. Datoteka može sadržavati izvorne fotografije, metapodatke i priloge."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Potpišite na vlastitim uređajima",
+    "body": "Primatelj na svom Androidu otvara Potpisivanje i razmjena datoteka → Uvezi .rentpdf. Provjerite datoteku, verziju, ulogu i sadržaj; prihvatite i nacrtajte samo svoj potpis ili odbijte. Vratite potpisani .rentpdf. Pošiljatelj uvozi povratne datoteke u izvornu razmjenu. Kad svi potpišu istu verziju, Izradi PDF i podijelite konačni PDF. Sukobe provjerite zasebno. Potpisivanje samo Android; nacrtani potpis nije kvalificiran, provjera integriteta ne dokazuje identitet ni pravnu valjanost."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumenti, kalendar i kopije",
+    "body": "Dokumenti: uvoz do 100 MiB. Kalendar: datumi i lokalni podsjetnici. Postavke → Sigurnosne kopije: Premium izvozi šifriranu kopiju u odabranu mapu/Android pružatelja; nema automatske sinkronizacije. Čuvajte lozinku. Vraćanje u svim planovima bez prepisivanja sukoba. Napravite kopiju prije ponovne instalacije; opcionalno Android zaključavanje."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free i Premium",
+    "body": "Primanje i potpisivanje dokumenata uvijek je besplatno.\n\nBesplatni\n• Jedna aktivna nekretnina\n• Neograničeni pregledi, fotografije i potpisi\n• Osnovni PDF pregleda\n• Potrebna je internetska veza\n• Oglasi na mreži (planirano)\n\nPremium\n• Neograničen broj nekretnina\n• Radi izvan mreže\n• Bez oglasa\n• Podaci primopredaje\n• Inventar\n• Usporedba stanja\n• Napredni usporedni PDF-ovi i dvojezična izvješća\n• Predlošci pregleda\n• Izradi šifriranu kopiju\n• Ugovor o najmu\n\nNa početnom zaslonu otvorite Ugovor o najmu. Odaberite nekretninu, dodajte najmodavca i najmoprimca, unesite najamninu, datume i uvjete. Pregledajte i spremite nacrt prije slanja na potpis. Unesite vlastite uvjete. Prije potpisa provjerite lokalne zahtjeve.\n\nPremium radi izvanmrežno do 7 dana nakon provjere. Poveži se radi provjere pristupa."
+  }
+]

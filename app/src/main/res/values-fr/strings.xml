@@ -224,7 +224,7 @@
     <string name="plan_one_property">Un bien actif</string>
     <string name="plan_unlimited_properties">Biens illimités</string>
     <string name="plan_core">Inspections, photos et signatures illimitées</string>
-    <string name="plan_basic_reports">PDF de base et comparaison de l\'état</string>
+    <string name="plan_basic_reports">PDF d’inspection de base</string>
     <string name="plan_advanced_reports">PDF comparatifs avancés et rapports bilingues</string>
     <string name="plan_offline">Fonctionne hors ligne</string>
     <string name="plan_no_ads">Sans publicité</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF est un outil de documentation des logements loués, et non un service de conseil juridique, d\'inspection professionnelle du bâtiment ou de confiance qualifié. Les rapports, comparaisons et éventuels modèles de bail ne déterminent ni la responsabilité, ni les retenues sur le dépôt de garantie, ni la validité juridique d\'un accord. Vérifiez les données, pièces jointes, parties et exigences légales locales avant de signer ; demandez conseil à un professionnel si nécessaire. Les signatures électroniques manuscrites dans RentPDF ne sont pas des signatures électroniques qualifiées ; les contrôles d\'intégrité ne vérifient ni l\'identité ni les pouvoirs du signataire. Conservez des copies sécurisées des documents importants et ne les partagez qu\'avec les destinataires autorisés. Cet avertissement n\'exclut ni ne limite les droits ou responsabilités dont l\'exclusion ou la limitation est interdite par la loi.</string>
     <string name="help_open_site">Lire sur le site</string>
     <string name="help_link_failed">Impossible d’ouvrir le site.</string>
+    <string name="test_ads_title">Annonces de test</string>
+    <string name="test_ads_notice">Développement uniquement : bannières de démonstration Google sur l’accueil. Internet requis. Publicités réelles et paiements désactivés.</string>
+    <string name="test_ads_unavailable">Annonce de test indisponible. Vérifiez la connexion et le consentement publicitaire.</string>
+    <string name="test_ads_privacy">Confidentialité des annonces</string>
+    <string name="plan_online">Connexion internet requise</string>
+    <string name="free_offline_message">Free nécessite internet. Reconnectez-vous pour continuer ; vos données sont conservées. Le guide et la limitation de responsabilité restent accessibles hors ligne.</string>
+    <string name="lease_add_clause">Ajouter une condition convenue</string>
+    <string name="lease_clause_instruction">Choisissez un sujet et saisissez uniquement ce que les parties ont convenu.</string>
+    <string name="lease_clause_topics">Révision du loyer|Restitution du dépôt|Occupants et invités|Animaux domestiques|Tabac|Réparations et entretien|Visites et accès|Sous-location|Assurance|Remise et restitution|Notifications|Annexes</string>
+    <string name="dev_preview_free">Aperçu Free (test uniquement)</string>
+    <string name="lease_appendix">Annexe au bail</string>
+    <string name="lease_add_appendix">Associer un état des lieux terminé</string>
+    <string name="lease_no_completed">Aucun état des lieux d’entrée ou de sortie terminé ne correspond à ce bail.</string>
+    <string name="lease_parent_missing">Avant de signer cette annexe, importe ce bail exact, intégralement signé et non annulé.</string>
 </resources>

@@ -224,7 +224,7 @@
     <string name="plan_one_property">Egy aktív ingatlan</string>
     <string name="plan_unlimited_properties">Korlátlan számú ingatlan</string>
     <string name="plan_core">Korlátlan ellenőrzés, fotó és aláírás</string>
-    <string name="plan_basic_reports">Alap PDF és állapot-összehasonlítás</string>
+    <string name="plan_basic_reports">Alap ellenőrzési PDF-ek</string>
     <string name="plan_advanced_reports">Bővített összehasonlító PDF és kétnyelvű jelentések</string>
     <string name="plan_offline">Offline működés</string>
     <string name="plan_no_ads">Reklámmentes</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">A RentPDF bérelt ingatlanok dokumentálására szolgáló eszköz, nem jogi tanácsadás, szakszerű épületvizsgálat vagy minősített bizalmi szolgáltatás. A jelentések, összehasonlítások és esetleges bérleti szerződésminták nem állapítják meg a felelősséget, a kaucióból levonható összeget vagy a megállapodás jogi érvényességét. Aláírás előtt ellenőrizze az adatokat, mellékleteket, feleket és a helyi jogi követelményeket; szükség esetén kérjen szakértői tanácsot. A RentPDF kézzel rajzolt elektronikus aláírásai nem minősített elektronikus aláírások; az integritás-ellenőrzés nem igazolja az aláíró személyazonosságát vagy jogosultságát. Tárolja biztonságosan a fontos dokumentumok másolatait, és csak jogosult címzettekkel ossza meg őket. Ez a tájékoztatás nem zárja ki és nem korlátozza azokat a jogokat vagy felelősséget, amelyek jogszerűen nem zárhatók ki vagy nem korlátozhatók.</string>
     <string name="help_open_site">Olvasás a weboldalon</string>
     <string name="help_link_failed">A weboldalt nem sikerült megnyitni.</string>
+    <string name="test_ads_title">Teszt-hirdetések</string>
+    <string name="test_ads_notice">Csak fejlesztéshez: Google bemutató bannerek a kezdőképernyőn. Internet szükséges. A valódi hirdetések és fizetés ki vannak kapcsolva.</string>
+    <string name="test_ads_unavailable">A teszt-hirdetés nem érhető el. Ellenőrizze a kapcsolatot és a hirdetési hozzájárulást.</string>
+    <string name="test_ads_privacy">Hirdetési adatvédelmi beállítások</string>
+    <string name="plan_online">Internetkapcsolat szükséges</string>
+    <string name="free_offline_message">A Free internetkapcsolatot igényel. A folytatáshoz csatlakozzon újra; az adatai megmaradnak. Az útmutató és a felelősségi nyilatkozat offline is elérhető.</string>
+    <string name="lease_add_clause">Megállapodott feltétel hozzáadása</string>
+    <string name="lease_clause_instruction">Válasszon témát, és csak a felek megállapodását írja be.</string>
+    <string name="lease_clause_topics">Bérleti díj módosítása|Kaució visszaadása|Lakók és vendégek|Háziállatok|Dohányzás|Javítás és karbantartás|Látogatás és belépés|Albérletbe adás|Biztosítás|Átadás és visszaadás|Értesítések|Mellékletek</string>
+    <string name="dev_preview_free">Free előnézet (csak teszt)</string>
+    <string name="lease_appendix">Bérleti szerződés melléklete</string>
+    <string name="lease_add_appendix">Befejezett szemle csatolása</string>
+    <string name="lease_no_completed">Nincs a szerződéshez illő lezárt beköltözési vagy kiköltözési szemle.</string>
+    <string name="lease_parent_missing">A melléklet aláírása előtt importálja pontosan ezt a teljesen aláírt, nem érvénytelenített bérleti szerződést.</string>
 </resources>

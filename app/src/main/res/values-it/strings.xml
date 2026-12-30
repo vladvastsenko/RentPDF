@@ -224,7 +224,7 @@
     <string name="plan_one_property">Un immobile attivo</string>
     <string name="plan_unlimited_properties">Immobili illimitati</string>
     <string name="plan_core">Ispezioni, foto e firme illimitate</string>
-    <string name="plan_basic_reports">PDF di base e confronto dello stato</string>
+    <string name="plan_basic_reports">PDF di ispezione di base</string>
     <string name="plan_advanced_reports">PDF comparativi avanzati e rapporti bilingui</string>
     <string name="plan_offline">Funziona offline</string>
     <string name="plan_no_ads">Senza pubblicità</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF è uno strumento per documentare immobili in locazione, non una consulenza legale, un\'ispezione edilizia professionale o un servizio fiduciario qualificato. Rapporti, confronti ed eventuali modelli di contratto non determinano responsabilità, trattenute sul deposito cauzionale o validità giuridica di un accordo. Prima di firmare, verificate dati, allegati, parti e requisiti normativi locali; consultate un professionista se necessario. Le firme elettroniche manoscritte in RentPDF non sono firme elettroniche qualificate; i controlli di integrità non verificano l\'identità o i poteri del firmatario. Conservate copie sicure dei documenti importanti e condividetele solo con destinatari autorizzati. Il presente avviso non esclude né limita diritti o responsabilità che per legge non possono essere esclusi o limitati.</string>
     <string name="help_open_site">Leggi sul sito</string>
     <string name="help_link_failed">Impossibile aprire il sito.</string>
+    <string name="test_ads_title">Annunci di prova</string>
+    <string name="test_ads_notice">Solo sviluppo: banner dimostrativi Google nella schermata iniziale. Richiede internet. Annunci reali e pagamenti disattivati.</string>
+    <string name="test_ads_unavailable">Annuncio di prova non disponibile. Controlla connessione e consenso.</string>
+    <string name="test_ads_privacy">Opzioni privacy annunci</string>
+    <string name="plan_online">Connessione internet necessaria</string>
+    <string name="free_offline_message">Free richiede internet. Riconnettiti per continuare; i dati rimangono salvati. Guida e limitazione di responsabilità sono disponibili offline.</string>
+    <string name="lease_add_clause">Aggiungi condizione concordata</string>
+    <string name="lease_clause_instruction">Scegli un argomento e inserisci solo quanto concordato dalle parti.</string>
+    <string name="lease_clause_topics">Adeguamento del canone|Restituzione del deposito|Occupanti e ospiti|Animali domestici|Fumo|Riparazioni e manutenzione|Visite e accesso|Sublocazione|Assicurazione|Consegna e riconsegna|Comunicazioni|Allegati</string>
+    <string name="dev_preview_free">Anteprima Free (solo test)</string>
+    <string name="lease_appendix">Allegato al contratto di locazione</string>
+    <string name="lease_add_appendix">Collega un’ispezione completata</string>
+    <string name="lease_no_completed">Nessuna ispezione di ingresso o uscita completata corrisponde a questo contratto.</string>
+    <string name="lease_parent_missing">Prima di firmare questo allegato, importa questo esatto contratto firmato da tutte le parti e non annullato.</string>
 </resources>

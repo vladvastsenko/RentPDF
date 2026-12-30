@@ -224,7 +224,7 @@
     <string name="plan_one_property">Um imóvel ativo</string>
     <string name="plan_unlimited_properties">Imóveis ilimitados</string>
     <string name="plan_core">Inspeções, fotografias e assinaturas ilimitadas</string>
-    <string name="plan_basic_reports">PDF básicos e comparação do estado</string>
+    <string name="plan_basic_reports">PDF básicos de inspeção</string>
     <string name="plan_advanced_reports">PDF comparativos avançados e relatórios bilingues</string>
     <string name="plan_offline">Funciona sem ligação</string>
     <string name="plan_no_ads">Sem publicidade</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF é uma ferramenta para documentar imóveis arrendados, não aconselhamento jurídico, uma inspeção profissional de edifícios ou um serviço de confiança qualificado. Relatórios, comparações e eventuais modelos de contratos não determinam a responsabilidade, deduções da caução ou a validade jurídica de um acordo. Verifique os dados, anexos, partes e requisitos legais locais antes de assinar; consulte um profissional se necessário. As assinaturas eletrónicas manuscritas no RentPDF não são assinaturas eletrónicas qualificadas; a verificação de integridade não confirma a identidade nem os poderes do signatário. Guarde cópias seguras dos documentos importantes e partilhe-as apenas com destinatários autorizados. Este aviso não exclui nem limita direitos ou responsabilidades que não possam legalmente ser excluídos ou limitados.</string>
     <string name="help_open_site">Ler no site</string>
     <string name="help_link_failed">Não foi possível abrir o site.</string>
+    <string name="test_ads_title">Anúncios de teste</string>
+    <string name="test_ads_notice">Apenas desenvolvimento: banners de demonstração Google no ecrã inicial. Requer internet. Anúncios reais e pagamentos desativados.</string>
+    <string name="test_ads_unavailable">Anúncio de teste indisponível. Verifique a ligação e o consentimento.</string>
+    <string name="test_ads_privacy">Opções de privacidade dos anúncios</string>
+    <string name="plan_online">Ligação à internet necessária</string>
+    <string name="free_offline_message">Free requer internet. Volte a ligar-se para continuar; os dados são preservados. O manual e o aviso de responsabilidade estão disponíveis offline.</string>
+    <string name="lease_add_clause">Adicionar condição acordada</string>
+    <string name="lease_clause_instruction">Escolha um tema e indique apenas o que as partes acordaram.</string>
+    <string name="lease_clause_topics">Atualização da renda|Devolução da caução|Ocupantes e convidados|Animais de estimação|Tabaco|Reparações e manutenção|Visitas e acesso|Subarrendamento|Seguro|Entrega e devolução|Notificações|Anexos</string>
+    <string name="dev_preview_free">Pré-visualização Free (só testes)</string>
+    <string name="lease_appendix">Anexo ao contrato de arrendamento</string>
+    <string name="lease_add_appendix">Associar uma inspeção concluída</string>
+    <string name="lease_no_completed">Nenhuma inspeção de entrada ou saída concluída corresponde a este contrato.</string>
+    <string name="lease_parent_missing">Antes de assinar este anexo, importa exatamente este contrato totalmente assinado e não anulado.</string>
 </resources>

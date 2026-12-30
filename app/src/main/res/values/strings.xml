@@ -224,7 +224,7 @@
     <string name="plan_one_property">One active property</string>
     <string name="plan_unlimited_properties">Unlimited properties</string>
     <string name="plan_core">Unlimited inspections, photos and signatures</string>
-    <string name="plan_basic_reports">Basic PDFs and condition comparison</string>
+    <string name="plan_basic_reports">Basic inspection PDFs</string>
     <string name="plan_advanced_reports">Advanced comparison PDFs and bilingual reports</string>
     <string name="plan_offline">Works offline</string>
     <string name="plan_no_ads">No ads</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF is a tool for documenting rental property, not legal advice, a professional building inspection or a qualified trust service. Reports, comparisons and any lease templates do not determine liability, deposit deductions or the legal validity of an agreement. Check all entries, attachments, parties and local legal requirements before signing; seek qualified advice when necessary. Handwritten electronic signatures in RentPDF are not qualified electronic signatures; integrity checks do not verify a signer\'s identity or authority. Keep secure copies of important documents and share them only with authorized recipients. Nothing in this notice excludes or restricts rights or liability that cannot lawfully be excluded or restricted.</string>
     <string name="help_open_site">Read on website</string>
     <string name="help_link_failed">Unable to open the website.</string>
+    <string name="test_ads_title">Test ads</string>
+    <string name="test_ads_notice">Development only: Google demo banners on the home screen. Uses the internet. Real ads and payments are not enabled.</string>
+    <string name="test_ads_unavailable">Test ad unavailable. Check your connection and ad consent.</string>
+    <string name="test_ads_privacy">Ad privacy options</string>
+    <string name="plan_online">Internet connection required</string>
+    <string name="free_offline_message">Free requires an internet connection. Reconnect to continue; your data are saved. The manual and disclaimer remain available offline.</string>
+    <string name="lease_add_clause">Add agreed condition</string>
+    <string name="lease_clause_instruction">Choose a topic and enter only what the parties have agreed.</string>
+    <string name="lease_clause_topics">Rent adjustments|Deposit return|Occupants and guests|Pets|Smoking|Repairs and maintenance|Visits and access|Subletting|Insurance|Handover and return|Notices|Attachments</string>
+    <string name="dev_preview_free">Preview Free (development only)</string>
+    <string name="lease_appendix">Appendix to lease agreement</string>
+    <string name="lease_add_appendix">Link a completed inspection</string>
+    <string name="lease_no_completed">No completed move-in or move-out inspection matches this agreement.</string>
+    <string name="lease_parent_missing">Import the exact fully signed, non-annulled lease agreement before signing this appendix.</string>
 </resources>

@@ -224,7 +224,7 @@
     <string name="plan_one_property">Jedna aktivní nemovitost</string>
     <string name="plan_unlimited_properties">Neomezený počet nemovitostí</string>
     <string name="plan_core">Neomezené kontroly, fotografie a podpisy</string>
-    <string name="plan_basic_reports">Základní PDF a porovnání stavu</string>
+    <string name="plan_basic_reports">Základní PDF kontrol</string>
     <string name="plan_advanced_reports">Rozšířené srovnávací PDF a dvojjazyčné zprávy</string>
     <string name="plan_offline">Funguje offline</string>
     <string name="plan_no_ads">Bez reklam</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF je nástroj pro dokumentaci nájemních nemovitostí, nikoli právní poradenství, odborná prohlídka budovy ani kvalifikovaná služba vytvářející důvěru. Zprávy, porovnání a případné vzory nájemních smluv neurčují odpovědnost, srážky z kauce ani právní platnost smlouvy. Před podpisem zkontrolujte údaje, přílohy, strany a místní právní požadavky; v případě potřeby se poraďte s odborníkem. Ručně vytvořené elektronické podpisy v RentPDF nejsou kvalifikované elektronické podpisy; kontrola integrity neověřuje totožnost ani oprávnění podepisujícího. Bezpečně uchovávejte kopie důležitých dokumentů a sdílejte je pouze s oprávněnými příjemci. Toto upozornění nevylučuje ani neomezuje práva nebo odpovědnost, které podle zákona nelze vyloučit ani omezit.</string>
     <string name="help_open_site">Přečíst na webu</string>
     <string name="help_link_failed">Web se nepodařilo otevřít.</string>
+    <string name="test_ads_title">Testovací reklamy</string>
+    <string name="test_ads_notice">Pouze pro vývoj: ukázkové bannery Google na úvodní obrazovce. Vyžaduje internet. Skutečné reklamy a platby jsou vypnuté.</string>
+    <string name="test_ads_unavailable">Testovací reklama není dostupná. Zkontrolujte připojení a souhlas s reklamami.</string>
+    <string name="test_ads_privacy">Soukromí reklam</string>
+    <string name="plan_online">Vyžadováno připojení k internetu</string>
+    <string name="free_offline_message">Free vyžaduje internet. Připojte se znovu a pokračujte; data zůstanou zachována. Příručka a omezení odpovědnosti jsou dostupné offline.</string>
+    <string name="lease_add_clause">Přidat dohodnutou podmínku</string>
+    <string name="lease_clause_instruction">Vyberte téma a zadejte pouze dohodu stran.</string>
+    <string name="lease_clause_topics">Změna nájemného|Vrácení kauce|Obyvatelé a hosté|Domácí zvířata|Kouření|Opravy a údržba|Návštěvy a přístup|Podnájem|Pojištění|Předání a vrácení|Oznámení|Přílohy</string>
+    <string name="dev_preview_free">Náhled Free (pouze test)</string>
+    <string name="lease_appendix">Příloha k nájemní smlouvě</string>
+    <string name="lease_add_appendix">Připojit dokončenou prohlídku</string>
+    <string name="lease_no_completed">Této smlouvě neodpovídá žádná dokončená prohlídka při převzetí či vrácení.</string>
+    <string name="lease_parent_missing">Před podpisem přílohy importujte přesně tuto plně podepsanou a nezrušenou nájemní smlouvu.</string>
 </resources>

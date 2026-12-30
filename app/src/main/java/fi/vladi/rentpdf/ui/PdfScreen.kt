@@ -51,10 +51,11 @@ fun languageName(l:Labels,id:String)=when(id){"system"->l.s(R.string.system);""-
     val context=LocalContext.current
     val scope=rememberCoroutineScope()
     val bilingual=entitlement.permits(Feature.BILINGUAL_PDF,d.inspection.propertyId)
-    val extended=entitlement.permits(Feature.EXTENDED_COMPARISON,d.inspection.propertyId)
+    val extended=entitlement.permits(Feature.BASIC_COMPARISON)&&entitlement.permits(Feature.EXTENDED_COMPARISON,d.inspection.propertyId)
+    val allowedKinds=allowedReportKinds(entitlement)
     val manualComparison=selectedBefore!=null
-    var options by remember(d.inspection.id,selectedBefore?.inspection?.id,bilingual,extended){
-        mutableStateOf(PdfOptions(language=settings.pdfLanguage,second=settings.pdfSecondLanguage.takeIf{bilingual}.orEmpty(),paper=settings.pdfProfile.paper,
+    var options by remember(d.inspection.id,selectedBefore?.inspection?.id,bilingual,extended,allowedKinds){
+        mutableStateOf(PdfOptions(kind=allowedKinds.first(),language=settings.pdfLanguage,second=settings.pdfSecondLanguage.takeIf{bilingual}.orEmpty(),paper=settings.pdfProfile.paper,
             photosPerPage=settings.pdfProfile.photosPerPage,comparison=manualComparison&&extended,profile=settings.pdfProfile))
     }
     var generatedPath by rememberSaveable(d.inspection.id,selectedBefore?.inspection?.id){mutableStateOf<String?>(null)}
@@ -62,7 +63,7 @@ fun languageName(l:Labels,id:String)=when(id){"system"->l.s(R.string.system);""-
     var error by remember{mutableStateOf(false)}
     var busy by remember{mutableStateOf(false)}
     var editProfile by rememberSaveable{mutableStateOf(false)}
-    val types=ReportKind.entries.map{it.name}+(if(d.inspection.baselineId!=null&&extended)listOf("COMPARISON")else emptyList())
+    val types=allowedKinds.map{it.name}+(if(d.inspection.baselineId!=null&&extended)listOf("COMPARISON")else emptyList())
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical=12.dp).testTag("pdf-screen"),verticalArrangement=Arrangement.spacedBy(10.dp)){
         if(manualComparison){
             Text(l.s(R.string.comparison),style=MaterialTheme.typography.titleLarge)

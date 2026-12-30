@@ -224,7 +224,7 @@
     <string name="plan_one_property">Jeden aktywny obiekt</string>
     <string name="plan_unlimited_properties">Nieograniczona liczba obiektów</string>
     <string name="plan_core">Nieograniczone kontrole, zdjęcia i podpisy</string>
-    <string name="plan_basic_reports">Podstawowe PDF i porównanie stanu</string>
+    <string name="plan_basic_reports">Podstawowe PDF z kontroli</string>
     <string name="plan_advanced_reports">Rozszerzone PDF porównawcze i raporty dwujęzyczne</string>
     <string name="plan_offline">Działa offline</string>
     <string name="plan_no_ads">Bez reklam</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF to narzędzie do dokumentowania wynajmowanych nieruchomości, a nie porada prawna, profesjonalna inspekcja budynku ani kwalifikowana usługa zaufania. Raporty, porównania i ewentualne wzory umów najmu nie rozstrzygają odpowiedzialności, potrąceń z kaucji ani ważności prawnej umowy. Przed podpisaniem sprawdź dane, załączniki, strony i lokalne wymogi prawne; w razie potrzeby skorzystaj z porady specjalisty. Odręczne podpisy elektroniczne w RentPDF nie są kwalifikowanymi podpisami elektronicznymi; kontrola integralności nie potwierdza tożsamości ani uprawnień podpisującego. Przechowuj bezpieczne kopie ważnych dokumentów i udostępniaj je tylko uprawnionym odbiorcom. Niniejsza informacja nie wyłącza ani nie ogranicza praw lub odpowiedzialności, których zgodnie z prawem nie można wyłączyć ani ograniczyć.</string>
     <string name="help_open_site">Przeczytaj na stronie</string>
     <string name="help_link_failed">Nie można otworzyć strony.</string>
+    <string name="test_ads_title">Reklamy testowe</string>
+    <string name="test_ads_notice">Tylko do testów: banery demonstracyjne Google na ekranie głównym. Wymaga internetu. Prawdziwe reklamy i płatności wyłączone.</string>
+    <string name="test_ads_unavailable">Reklama testowa niedostępna. Sprawdź połączenie i zgodę na reklamy.</string>
+    <string name="test_ads_privacy">Opcje prywatności reklam</string>
+    <string name="plan_online">Wymagane połączenie z internetem</string>
+    <string name="free_offline_message">Free wymaga internetu. Połącz się ponownie, aby kontynuować; dane zostaną zachowane. Instrukcja i ograniczenie odpowiedzialności są dostępne offline.</string>
+    <string name="lease_add_clause">Dodaj uzgodniony warunek</string>
+    <string name="lease_clause_instruction">Wybierz temat i wpisz wyłącznie uzgodnienia stron.</string>
+    <string name="lease_clause_topics">Zmiana czynszu|Zwrot kaucji|Mieszkańcy i goście|Zwierzęta|Palenie|Naprawy i konserwacja|Wizyty i dostęp|Podnajem|Ubezpieczenie|Przekazanie i zwrot|Powiadomienia|Załączniki</string>
+    <string name="dev_preview_free">Podgląd Free (tylko test)</string>
+    <string name="lease_appendix">Załącznik do umowy najmu</string>
+    <string name="lease_add_appendix">Powiąż ukończone oględziny</string>
+    <string name="lease_no_completed">Brak ukończonych oględzin przy przekazaniu lub zwrocie zgodnych z tą umową.</string>
+    <string name="lease_parent_missing">Przed podpisaniem załącznika zaimportuj dokładnie tę w pełni podpisaną i nieanulowaną umowę najmu.</string>
 </resources>

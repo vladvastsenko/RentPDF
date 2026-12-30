@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -34,6 +35,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.roundToInt
+
+internal val PhotoToolOrder=listOf(MarkKind.PEN, MarkKind.ARROW, MarkKind.ELLIPSE, MarkKind.RECTANGLE, MarkKind.TEXT)
 
 private fun Labels.markKind(k:MarkKind)=s(when(k){
     MarkKind.ARROW->R.string.mark_arrow;MarkKind.ELLIPSE->R.string.mark_circle;MarkKind.RECTANGLE->R.string.mark_rectangle;MarkKind.PEN->R.string.mark_pen;MarkKind.TEXT->R.string.mark_text
@@ -46,7 +49,7 @@ private fun Labels.markKind(k:MarkKind)=s(when(k){
     val initialMarks=remember(initial){runCatching{MarkCodec.decode(initial)}.getOrDefault(emptyList())}
     var marks by remember(initial){mutableStateOf(initialMarks)}
     var active by remember{mutableStateOf<PhotoMark?>(null)}
-    var kind by remember{mutableStateOf(MarkKind.ARROW)}
+    var kind by remember{mutableStateOf(PhotoToolOrder.first())}
     var color by remember{mutableStateOf(MarkColor.RED)}
     var text by remember{mutableStateOf("")}
     var confirm by remember{mutableStateOf(false)}
@@ -64,7 +67,7 @@ private fun Labels.markKind(k:MarkKind)=s(when(k){
                     Button(enabled=bitmap!=null&&marks!=initialMarks,onClick={save(marks)}){Text(l.s(R.string.save))}
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-                    MarkKind.entries.forEach{k->FilterChip(selected=kind==k,onClick={kind=k;active=null},label={Text(l.markKind(k))})}
+                    PhotoToolOrder.forEach{k->FilterChip(selected=kind==k,onClick={kind=k;active=null},label={Text(l.markKind(k))},modifier=Modifier.testTag("photo-tool-${k.name}"))}
                 }
                 Row(Modifier.horizontalScroll(rememberScrollState()),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
                     MarkColor.entries.forEach{c->

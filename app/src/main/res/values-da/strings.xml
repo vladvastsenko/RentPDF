@@ -224,7 +224,7 @@
     <string name="plan_one_property">Én aktiv ejendom</string>
     <string name="plan_unlimited_properties">Ubegrænset antal ejendomme</string>
     <string name="plan_core">Ubegrænsede inspektioner, fotos og underskrifter</string>
-    <string name="plan_basic_reports">Grundlæggende PDF og sammenligning af tilstand</string>
+    <string name="plan_basic_reports">Grundlæggende kontrol-PDF</string>
     <string name="plan_advanced_reports">Udvidede sammenlignings-PDF\'er og tosprogede rapporter</string>
     <string name="plan_offline">Virker offline</string>
     <string name="plan_no_ads">Ingen reklamer</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF er et værktøj til dokumentation af lejeboliger, ikke juridisk rådgivning, en professionel bygningsinspektion eller en kvalificeret tillidstjeneste. Rapporter, sammenligninger og eventuelle lejekontraktskabeloner afgør ikke ansvar, fradrag i depositum eller en aftales juridiske gyldighed. Kontrollér oplysninger, bilag, parter og lokale lovkrav før underskrift; søg faglig rådgivning ved behov. Håndskrevne elektroniske underskrifter i RentPDF er ikke kvalificerede elektroniske underskrifter; integritetskontrol bekræfter ikke underskriverens identitet eller bemyndigelse. Opbevar sikre kopier af vigtige dokumenter og del dem kun med berettigede modtagere. Denne meddelelse udelukker eller begrænser ikke rettigheder eller ansvar, som ikke lovligt kan udelukkes eller begrænses.</string>
     <string name="help_open_site">Læs på webstedet</string>
     <string name="help_link_failed">Webstedet kunne ikke åbnes.</string>
+    <string name="test_ads_title">Testannoncer</string>
+    <string name="test_ads_notice">Kun til udvikling: Googles testbanner på startsiden. Kræver internet. Rigtige annoncer og betalinger er deaktiveret.</string>
+    <string name="test_ads_unavailable">Testannoncen er ikke tilgængelig. Kontrollér forbindelse og annoncesamtykke.</string>
+    <string name="test_ads_privacy">Privatlivsindstillinger for annoncer</string>
+    <string name="plan_online">Internetforbindelse kræves</string>
+    <string name="free_offline_message">Free kræver internet. Tilslut igen for at fortsætte; dine data bevares. Vejledningen og ansvarsfraskrivelsen er tilgængelige offline.</string>
+    <string name="lease_add_clause">Tilføj aftalt vilkår</string>
+    <string name="lease_clause_instruction">Vælg emne og angiv kun det, parterne har aftalt.</string>
+    <string name="lease_clause_topics">Lejeregulering|Tilbagebetaling af depositum|Beboere og gæster|Kæledyr|Rygning|Reparation og vedligehold|Besøg og adgang|Fremleje|Forsikring|Overdragelse og tilbagelevering|Meddelelser|Bilag</string>
+    <string name="dev_preview_free">Free-forhåndsvisning (kun test)</string>
+    <string name="lease_appendix">Bilag til lejeaftale</string>
+    <string name="lease_add_appendix">Tilknyt et afsluttet eftersyn</string>
+    <string name="lease_no_completed">Intet afsluttet ind- eller fraflytningseftersyn matcher denne aftale.</string>
+    <string name="lease_parent_missing">Importér præcis denne fuldt underskrevne, ikke annullerede lejeaftale før bilaget underskrives.</string>
 </resources>

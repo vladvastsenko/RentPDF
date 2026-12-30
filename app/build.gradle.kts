@@ -27,8 +27,8 @@ android {
         applicationId = "fi.vladi.rentpdf"
         minSdk = 26
         targetSdk = 36
-        versionCode = 35
-        versionName = "0.7.14"
+        versionCode = 38
+        versionName = "0.7.17"
         buildConfigField("boolean", "BILLING_QA", "false")
         buildConfigField("String", "BILLING_PUBLIC_KEY", "\"$playLicenseKey\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -83,6 +83,9 @@ dependencies {
     androidTestImplementation(platform("androidx.compose:compose-bom:2025.10.01"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+    // Sample AdMob SDK is debug-only, isolated from billing QA and release.
+    debugImplementation("com.google.android.gms:play-services-ads:25.5.0")
+    debugImplementation("com.google.android.ump:user-messaging-platform:4.0.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
 }

@@ -15,11 +15,11 @@ foundation for later implementations.
 - .pdf: ordinary final/read-only PDF, independently accessible on all
   platforms, not an editable signing container. An incoming derived PDF is
   not authoritative; generate a new one from the validated content.
-- RENTPDF v1-v3 and RENTBACK v1-v4 are existing wire versions. Preserve
+- RENTPDF v1-v4 and RENTBACK v1-v4 are existing wire versions. Preserve
   previously issued documents/decisions exactly; never recanonicalize or
   upgrade them in place. Unsupported versions must fail closed with no
   partial restore or signing. Changed signed semantics, unknown fields or new
-  required extensions need an explicit supported format version.
+  required extensions need an explicit supported format version. V4 links a move-in or move-out appendix to an exact signed lease using [the V4 contract](RENTPDF-v4.md).
 - Stable UUIDs, UTF-8 scalar strings (no Unicode normalization), ASCII enum
   codes, UTC ISO instants, date-only calendar values, decimal strings, exact
   integer ranges, original photo bytes and SHA-256. Language, timezone,

@@ -224,7 +224,7 @@
     <string name="plan_one_property">Jedna aktivna nekretnina</string>
     <string name="plan_unlimited_properties">Neograničen broj nekretnina</string>
     <string name="plan_core">Neograničeni pregledi, fotografije i potpisi</string>
-    <string name="plan_basic_reports">Osnovni PDF-ovi i usporedba stanja</string>
+    <string name="plan_basic_reports">Osnovni PDF pregleda</string>
     <string name="plan_advanced_reports">Napredni usporedni PDF-ovi i dvojezična izvješća</string>
     <string name="plan_offline">Radi izvan mreže</string>
     <string name="plan_no_ads">Bez oglasa</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF je alat za dokumentiranje iznajmljenih nekretnina, a ne pravno savjetovanje, stručni pregled zgrade ili kvalificirana usluga povjerenja. Izvješća, usporedbe i mogući predlošci ugovora o najmu ne određuju odgovornost, odbitke od pologa ni pravnu valjanost ugovora. Prije potpisivanja provjerite podatke, priloge, stranke i lokalne zakonske zahtjeve; po potrebi se obratite stručnjaku. Rukom uneseni elektronički potpisi u RentPDF-u nisu kvalificirani elektronički potpisi; provjera cjelovitosti ne potvrđuje identitet ni ovlaštenje potpisnika. Čuvajte sigurne kopije važnih dokumenata i dijelite ih samo s ovlaštenim primateljima. Ova obavijest ne isključuje niti ograničava prava ili odgovornost koji se zakonski ne mogu isključiti niti ograničiti.</string>
     <string name="help_open_site">Pročitajte na web-stranici</string>
     <string name="help_link_failed">Web-stranicu nije moguće otvoriti.</string>
+    <string name="test_ads_title">Testni oglasi</string>
+    <string name="test_ads_notice">Samo za razvoj: Googleovi demonstracijski banneri na početnom zaslonu. Potreban je internet. Pravi oglasi i plaćanja su isključeni.</string>
+    <string name="test_ads_unavailable">Testni oglas nije dostupan. Provjerite vezu i pristanak na oglase.</string>
+    <string name="test_ads_privacy">Privatnost oglasa</string>
+    <string name="plan_online">Potrebna je internetska veza</string>
+    <string name="free_offline_message">Free zahtijeva internet. Ponovno se povežite za nastavak; podaci su sačuvani. Priručnik i ograničenje odgovornosti dostupni su izvan mreže.</string>
+    <string name="lease_add_clause">Dodaj dogovoreni uvjet</string>
+    <string name="lease_clause_instruction">Odaberite temu i unesite samo što su stranke dogovorile.</string>
+    <string name="lease_clause_topics">Promjena najamnine|Povrat pologa|Stanari i gosti|Kućni ljubimci|Pušenje|Popravci i održavanje|Posjeti i pristup|Podnajam|Osiguranje|Primopredaja i povrat|Obavijesti|Prilozi</string>
+    <string name="dev_preview_free">Pregled Free (samo test)</string>
+    <string name="lease_appendix">Prilog ugovoru o najmu</string>
+    <string name="lease_add_appendix">Poveži završeni pregled</string>
+    <string name="lease_no_completed">Nema završenog pregleda pri useljenju ili iseljenju koji odgovara ovom ugovoru.</string>
+    <string name="lease_parent_missing">Prije potpisivanja priloga uvezite upravo ovaj potpuno potpisani i neponišteni ugovor o najmu.</string>
 </resources>

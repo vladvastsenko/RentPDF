@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Información importante y limitación de responsabilidad",
+    "body": "RentPDF es una herramienta para documentar viviendas de alquiler, no asesoramiento jurídico, una inspección profesional de edificios ni un servicio de confianza cualificado. Los informes, comparaciones y posibles plantillas de contratos no determinan la responsabilidad, las deducciones de la fianza ni la validez jurídica de un acuerdo. Compruebe los datos, anexos, partes y requisitos legales locales antes de firmar; consulte a un profesional si es necesario. Las firmas electrónicas manuscritas en RentPDF no son firmas electrónicas cualificadas; las comprobaciones de integridad no verifican la identidad ni las facultades del firmante. Guarde copias seguras de documentos importantes y compártalas solo con destinatarios autorizados. Este aviso no excluye ni limita derechos o responsabilidades que legalmente no puedan excluirse ni limitarse."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Prepara la vivienda",
+    "body": "Elige idioma, tema y diseño PDF en Ajustes. Abre Inmuebles → Añadir inmueble; introduce nombre, dirección, tipo, partes, fechas y fianza. Guarda. Añade habitaciones durante la inspección si es necesario."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Inicia la inspección",
+    "body": "Selecciona Nueva inspección, inmueble, tipo y fecha; pulsa Iniciar inspección. En la salida puedes enlazar la inspección de entrada completada. Las plantillas Premium reutilizan la estructura, no las observaciones.\n\nPremium · Comparar estado"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Revisa habitaciones y fotos",
+    "body": "Añade habitaciones y elementos, estado, notas y reparaciones. Usa Cámara o Galería. Con Marcar foto añade líneas libres, flechas, círculos/óvalos, rectángulos y texto. Se conserva el original. Guarda; deja sin comprobar lo no revisado."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Entrega · Premium",
+    "body": "En Datos de entrega registra llaves, cantidades, contadores, fechas e inventario. Añade fotos, modelo y serie. Verifica código de barras/OCR antes de guardar. Galería y documentos están separados."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Finaliza y compara",
+    "body": "Revisa y pulsa Completar inspección para bloquear. Correcciones mediante Crear revisión corregida requieren nuevas firmas. En la salida evalúa de nuevo. En Comparar estado elige dos inspecciones del mismo inmueble. La aplicación no determina responsabilidad ni deducciones de fianza.\n\nPremium · Comparar estado"
+  },
+  {
+    "id": "step-6",
+    "title": "6. Crea PDF",
+    "body": "Abre Informe PDF; elige tipo, idioma, A4/A3, fotos y diseño. Comparación avanzada y PDF bilingüe dependen del plan. Crear PDF, vista previa, Compartir. El PDF se lee sin app; .rentpdf sirve para firmar.\n\nPremium · Acta de entrega del inmueble · Inventario · Comparar estado"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Envía para firmar · Premium",
+    "body": "En la inspección abre Firma e intercambio de archivos, añade nombres, roles y adjuntos. Listo para firmar fija la versión. Los cambios requieren nueva versión y firmas. Envía Compartir .rentpdf a cada parte. Para contenido confidencial, Compartir copia cifrada; contraseña de al menos 8 caracteres por separado. El archivo puede contener fotos originales, metadatos y adjuntos."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Firma en dispositivos propios",
+    "body": "El receptor abre Firma e intercambio de archivos → Importar .rentpdf en su Android. Revisa archivo, versión, rol y contenido; acepta y dibuja solo tu firma o rechaza. Devuelve .rentpdf firmado. El remitente importa las devoluciones al intercambio original. Cuando todos firmen la misma versión, Crear PDF y comparte el PDF final. Revisa conflictos por separado. Firma nativa solo Android; firma dibujada no cualificada y verificación de integridad no acredita identidad o validez legal."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Documentos, calendario y copias",
+    "body": "Documentos: importa hasta 100 MiB. Calendario: fechas y recordatorios locales. Ajustes → Copias de seguridad: Premium exporta copia cifrada a carpeta/proveedor Android elegido; no sincronización automática. Guarda la contraseña. Restauración en todos los planes sin sobrescribir conflictos. Copia antes de reinstalar; bloqueo Android opcional."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free y Premium",
+    "body": "Recibir y firmar documentos siempre es gratis.\n\nGratis\n• Un inmueble activo\n• Inspecciones, fotos y firmas ilimitadas\n• PDF básicos de inspección\n• Se requiere internet\n• Anuncios con conexión (previstos)\n\nPremium\n• Inmuebles ilimitados\n• Funciona sin conexión\n• Sin anuncios\n• Datos de entrega\n• Inventario\n• Comparar estado\n• PDF comparativos avanzados e informes bilingües\n• Plantillas de inspección\n• Crear copia cifrada\n• Contrato de alquiler\n\nAbre Contrato de alquiler en la pantalla de inicio. Selecciona el inmueble, añade arrendador y arrendatario e introduce renta, fechas y condiciones. Revisa y guarda el borrador antes de enviarlo para firmar. Introduce tus condiciones. Comprueba los requisitos locales antes de firmar.\n\nPremium funciona sin conexión hasta 7 días después de la verificación. Conéctate para verificar el acceso."
+  }
+]

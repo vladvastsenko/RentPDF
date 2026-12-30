@@ -63,6 +63,11 @@ internal fun SigningReviewDialog(
                         Text(l.s(R.string.exchange_disclaimer),style=MaterialTheme.typography.bodySmall)
                         Text(l.s(if(lease!=null)R.string.lease_neutral else R.string.neutral_note),style=MaterialTheme.typography.bodySmall)
                     }
+                    s.leaseReference?.let{ref->item{
+                        Text(l.s(R.string.lease_appendix)+" · "+l.kind(ref.kind),style=MaterialTheme.typography.titleLarge)
+                        ReviewLine(l.s(R.string.lease_agreement),"ID: "+ref.agreementId)
+                        ReviewLine(l.s(R.string.revision_number,ref.agreementRevision),ref.agreementSha256)
+                    }}
                     item{Text(l.s(R.string.exchange_participants),style=MaterialTheme.typography.titleLarge)}
                     s.parties.forEach{p->
                         item{

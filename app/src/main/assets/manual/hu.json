@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Fontos tudnivalók és felelősségkorlátozás",
+    "body": "A RentPDF bérelt ingatlanok dokumentálására szolgáló eszköz, nem jogi tanácsadás, szakszerű épületvizsgálat vagy minősített bizalmi szolgáltatás. A jelentések, összehasonlítások és esetleges bérleti szerződésminták nem állapítják meg a felelősséget, a kaucióból levonható összeget vagy a megállapodás jogi érvényességét. Aláírás előtt ellenőrizze az adatokat, mellékleteket, feleket és a helyi jogi követelményeket; szükség esetén kérjen szakértői tanácsot. A RentPDF kézzel rajzolt elektronikus aláírásai nem minősített elektronikus aláírások; az integritás-ellenőrzés nem igazolja az aláíró személyazonosságát vagy jogosultságát. Tárolja biztonságosan a fontos dokumentumok másolatait, és csak jogosult címzettekkel ossza meg őket. Ez a tájékoztatás nem zárja ki és nem korlátozza azokat a jogokat vagy felelősséget, amelyek jogszerűen nem zárhatók ki vagy nem korlátozhatók."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Ingatlan előkészítése",
+    "body": "A Beállítások alatt válasszon nyelvet, témát és PDF-elrendezést. Ingatlanok → Ingatlan hozzáadása: adja meg a nevet, címet, típust, feleket, bérleti időt és kauciót. Mentse. Helyiségek ellenőrzés közben is hozzáadhatók."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Ellenőrzés indítása",
+    "body": "Válassza a Új felmérés lehetőséget, ingatlant, típust és dátumot, majd Felmérés indítása. Kiköltözésnél kapcsolható a befejezett beköltözési ellenőrzés. A Premium-sablonok csak a szerkezetet veszik át.\n\nPremium · Állapot összehasonlítása"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Helyiségek és fotók",
+    "body": "Adjon hozzá helyiségeket, elemeket, állapotot, megjegyzéseket és javításokat. Fotó: Kamera vagy Galéria. Fotó jelölése: szabad vonal, nyíl, kör/ovális, téglalap és szöveg. Az eredeti megmarad. Mentse; az ellenőrizetlen elemek maradjanak ellenőrizetlenek."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Átadás · Premium",
+    "body": "A Átadási adatok alatt rögzítse a kulcsokat, mennyiségeket, mérőóraállásokat, dátumokat és leltárt. Fotó, modell, sorozatszám hozzáadható. Mentés előtt ellenőrizze a vonalkód/OCR eredményt. Galéria és dokumentumok külön érhetők el."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Befejezés és összehasonlítás",
+    "body": "Ellenőrizze, majd Felmérés lezárása a zároláshoz. Javítás Javított változat létrehozása útján új aláírásokat igényel. Kiköltözésnél értékelje újra. A Állapot összehasonlítása alatt válassza ugyanazon ingatlan két ellenőrzését. Az alkalmazás nem állapít meg felelősséget vagy kauciólevonást.\n\nPremium · Állapot összehasonlítása"
+  },
+  {
+    "id": "step-6",
+    "title": "6. PDF készítése",
+    "body": "Nyissa meg PDF-jelentés, válasszon típust, nyelvet, A4/A3, képeket, elrendezést. Bővített/kétnyelvű PDF csomagfüggő. PDF létrehozása, előnézet, Megosztás. PDF app nélkül olvasható; aláíráshoz .rentpdf szükséges.\n\nPremium · Ingatlan átadás-átvételi jegyzőkönyve · Leltár · Állapot összehasonlítása"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Küldés aláírásra · Premium",
+    "body": "Az ellenőrzésből nyissa meg Aláírás és fájlcsere, adja hozzá a neveket, szerepeket és mellékleteket. Aláírásra kész rögzíti a verziót; változás új verziót és aláírásokat igényel. .rentpdf megosztása minden félnek. Bizalmas anyagnál Titkosított példány megosztása, legalább 8 karakteres jelszó külön elküldve. A fájl eredeti fotókat, metaadatokat, mellékleteket tartalmazhat."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Aláírás saját eszközökön",
+    "body": "A címzett saját Androidján Aláírás és fájlcsere → .rentpdf importálása. Ellenőrizze a fájlt, verziót, szerepet és tartalmat; fogadja el és csak saját aláírását rajzolja vagy utasítsa el. Küldje vissza az aláírt .rentpdf fájlt. A feladó importálja a visszaküldéseket az eredeti cserébe. Ha mindenki ugyanazt a verziót aláírta, PDF létrehozása és megosztás. Konfliktusokat külön vizsgáljon. Natív aláírás csak Androidon; rajzolt aláírás nem minősített, integritás nem igazolja személyazonosságot vagy jogi érvényességet."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumentumok, naptár, mentés",
+    "body": "Dokumentumok: import 100 MiB-ig. Naptár: időpontok és helyi emlékeztetők. Beállítások → Biztonsági mentések: Premium titkosított másolatot exportál kiválasztott mappába/Android-szolgáltatóhoz; automatikus szinkron nincs. Őrizze meg a jelszót. Minden csomagban visszaállítás konfliktusfelülírás nélkül. Újratelepítés előtt mentsen; Android-zár választható."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free és Premium",
+    "body": "A dokumentumok fogadása és aláírása mindig ingyenes.\n\nIngyenes\n• Egy aktív ingatlan\n• Korlátlan ellenőrzés, fotó és aláírás\n• Alap ellenőrzési PDF-ek\n• Internetkapcsolat szükséges\n• Online hirdetések (tervezett)\n\nPremium\n• Korlátlan számú ingatlan\n• Offline működés\n• Reklámmentes\n• Átadási adatok\n• Leltár\n• Állapot összehasonlítása\n• Bővített összehasonlító PDF és kétnyelvű jelentések\n• Ellenőrzési sablonok\n• Titkosított mentés létrehozása\n• Bérleti szerződés\n\nA kezdőképernyőn nyissa meg a Bérleti szerződés menüt. Válassza ki az ingatlant, adja hozzá a bérbeadót és a bérlőt, adja meg a díjat, dátumokat és feltételeket. Aláírásra küldés előtt ellenőrizze és mentse a tervezetet. Adja meg saját feltételeit. Aláírás előtt ellenőrizze a helyi követelményeket.\n\nA Premium az ellenőrzés után legfeljebb 7 napig működik offline. Csatlakozz a hozzáférés ellenőrzéséhez."
+  }
+]

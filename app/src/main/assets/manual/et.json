@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Oluline teave ja vastutuse piirangud",
+    "body": "RentPDF on üüripinna dokumenteerimise vahend, mitte õigusnõustamine, professionaalne ehitise ülevaatus ega kvalifitseeritud usaldusteenus. Aruanded, võrdlused ja võimalikud üürilepingumallid ei määra vastutust, tagatisrahast tehtavaid mahaarvamisi ega lepingu õiguslikku kehtivust. Enne allkirjastamist kontrollige andmeid, lisasid, osapooli ja kohaliku õiguse nõudeid; vajaduse korral pöörduge spetsialisti poole. RentPDF-is käsitsi joonistatud e-allkirjad ei ole kvalifitseeritud e-allkirjad; tervikluse kontroll ei tõenda allkirjastaja isikut ega volitusi. Hoidke tähtsate dokumentide turvalisi koopiaid ja jagage neid ainult õigustatud saajatega. Käesolev teade ei välista ega piira õigusi või vastutust, mida seaduse järgi ei saa välistada ega piirata."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Valmista objekt ette",
+    "body": "Vali Seaded all liidese keel, teema ja PDF-i vaikekujundus. Ava Kinnisvara, vajuta Lisa objekt, sisesta nimi, aadress, eluruumi tüüp, osapooled, üüriperiood ja tagatisraha. Salvesta. Ruume saab lisada kohe või ülevaatuse ajal."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Alusta ülevaatust",
+    "body": "Vali Uus ülevaatus, objekt, ülevaatuse tüüp ja kuupäev. Esmalt vali sissekolimine ja Alusta ülevaatust. Väljakolimisel saad valida lõpetatud sissekolimise ülevaatuse võrdlusaluseks. Premiumi mallid annavad ruumide ja elementide struktuuri, mitte varasemaid hinnanguid.\n\nPremium · Seisukorra võrdlus"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Kontrolli ruume ja pildista",
+    "body": "Lisa ruume ja kontrollitavaid elemente. Ava element, vali seisukord ning lisa märkused, kahjustuste mõõtmed ja remondivajadus. Lisa foto Kaamera või Galerii kaudu. Suurenda pilti või vali Märgi fotot: vaba joon, nool, ring/ovaal, ristkülik või tekst. Originaal säilib. Salvesta; kontrollimata elemendid jäta kontrollimata."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Üleandmise andmed · Premium",
+    "body": "Ava Üleandmise andmed. Märgi võtmed ja ligipääsuvahendid, väljastatud/tagastatud kogused, näidud, kuupäevad ja inventar. Vajadusel lisa mudel, seerianumber ja fotod. Kontrolli triipkoodi või OCR-i tulemust enne salvestamist. Objekti galerii ja dokumendid saab lisada eraldi."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Lõpeta ja võrdle",
+    "body": "Kontrolli andmeid ja vali Lõpeta ülevaatus; ülevaatus lukustatakse. Parandamiseks kasuta Loo parandatud redaktsioon; algne jääb alles ja vaja on uusi allkirju. Väljakolimisel seo varasem ülevaatus ja hinda elemente uuesti. Vali Seisukorra võrdlus ja kaks sama objekti ülevaatust. Rakendus ei määra vastutust ega tagatisrahast mahaarvamist.\n\nPremium · Seisukorra võrdlus"
+  },
+  {
+    "id": "step-6",
+    "title": "6. Koosta PDF",
+    "body": "Ava PDF-aruanne ülevaatuse või võrdluse ekraanilt. Vali aruande tüüp, keel, A4/A3, fotode arv ja kujundus. Laiendatud võrdlus ja kakskeelne PDF sõltuvad paketist. Vali Loo PDF, vaata eelvaadet ja salvesta või saada Jaga kaudu. PDF-i saab lugeda ilma RentPDF-ita; allkirjade kogumiseks on vaja .rentpdf-faili.\n\nPremium · Kinnisvara üleandmise-vastuvõtmise akt · Inventuur · Seisukorra võrdlus"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Saada allkirjastamiseks · Premium",
+    "body": "Ava ülevaatusest Allkirjastamine ja failivahetus. Lisa kõigi osapoolte nimed, rollid ja vajalikud manused. Vali Allkirjastamiseks valmis; versioon lukustub. Muudatusteks on vaja uut versiooni ja allkirju. Saada Jaga .rentpdf kaudu igale osapoolele. Konfidentsiaalse sisu puhul vali Jaga krüpteeritud koopiat, kasuta vähemalt 8 märgi pikkust parooli ja edasta see eraldi. Fail võib sisaldada originaalfotosid, metaandmeid ja manuseid: jaga ainult asjakohast."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Allkirjasta eri seadmetes",
+    "body": "Saaja avab oma Android-seadmes Allkirjastamine ja failivahetus → Impordi .rentpdf ning valib saadud .rentpdf-faili. Kontrolli versiooni, rolli, sisu ja manuseid, kinnita tutvumine ja joonista ainult oma allkiri või keeldu. Saada allkirjastatud .rentpdf tagasi, mitte ainult PDF. Saatja impordib tagastatud failid algsesse vahetusdokumenti. Kui kõik on sama versiooni allkirjastanud, vali Loo PDF ja jaga lõplikku PDF-i. Konfliktseid koopiaid vaata eraldi. Selles versioonis toimub vahetus ja allkirjastamine Androidis. Joonistatud e-allkiri ei ole kvalifitseeritud e-allkiri; tervikluskontroll ei tõenda isikut ega õiguslikku kehtivust."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Dokumendid, kalender ja varukoopiad",
+    "body": "Dokumendid: impordi faile kuni 100 MiB ja vaata PDF-e. Kalender: üüri-, ülevaatus- ja remondikuupäevad ning kohalikud meeldetuletused. Seadetes Varukoopiad: Premiumi eksport loob krüptitud koopia valitud kausta või Androidi failiteenusesse. Automaatset pilvesünkroonimist ei ole. Hoia parooli; seda ei saa taastada. Taastamine on kõigile pakettidele ja ei kirjuta konfliktseid andmeid üle. Tee koopia enne uuesti installimist või telefoni vahetust. Soovi korral aktiveeri Androidi seadmelukk."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free ja Premium",
+    "body": "Dokumentide vastuvõtmine ja allkirjastamine on alati tasuta.\n\nTasuta\n• Üks aktiivne objekt\n• Piiramatult ülevaatusi, fotosid ja allkirju\n• Kontrollide põhi-PDF-id\n• Vajalik internetiühendus\n• Reklaamid internetis (plaanis)\n\nPremium\n• Piiramatult objekte\n• Töötab võrguühenduseta\n• Reklaamideta\n• Üleandmise andmed\n• Inventuur\n• Seisukorra võrdlus\n• Täiustatud võrdlus-PDF-id ja kakskeelsed aruanded\n• Kontrollimallid\n• Loo krüpteeritud varukoopia\n• Üürileping\n\nAva avalehel Üürileping. Vali objekt, lisa üürileandja ja üürnik, sisesta üür, kuupäevad ja tingimused. Kontrolli ja salvesta mustand enne allkirjastamiseks saatmist. Sisestage oma tingimused. Enne allkirjastamist kontrollige kohalikke nõudeid.\n\nPremium töötab võrguühenduseta kuni 7 päeva pärast kontrollimist. Juurdepääsu kontrollimiseks loo võrguühendus."
+  }
+]

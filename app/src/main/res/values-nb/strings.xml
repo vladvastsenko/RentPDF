@@ -224,7 +224,7 @@
     <string name="plan_one_property">Én aktiv eiendom</string>
     <string name="plan_unlimited_properties">Ubegrenset antall eiendommer</string>
     <string name="plan_core">Ubegrensede kontroller, bilder og signaturer</string>
-    <string name="plan_basic_reports">Grunnleggende PDF og tilstandssammenligning</string>
+    <string name="plan_basic_reports">Grunnleggende inspeksjons-PDF</string>
     <string name="plan_advanced_reports">Utvidede sammenlignings-PDF-er og tospråklige rapporter</string>
     <string name="plan_offline">Fungerer frakoblet</string>
     <string name="plan_no_ads">Ingen reklame</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF er et verktøy for dokumentasjon av utleieboliger, ikke juridisk rådgivning, profesjonell bygningsinspeksjon eller en kvalifisert tillitstjeneste. Rapporter, sammenligninger og eventuelle leiekontraktmaler avgjør ikke ansvar, trekk fra depositum eller avtalens rettslige gyldighet. Kontroller opplysninger, vedlegg, parter og lokale lovkrav før signering; søk faglig råd ved behov. Håndskrevne elektroniske signaturer i RentPDF er ikke kvalifiserte elektroniske signaturer; integritetskontroller bekrefter ikke signatarens identitet eller fullmakt. Oppbevar sikre kopier av viktige dokumenter og del dem bare med autoriserte mottakere. Denne informasjonen utelukker eller begrenser ikke rettigheter eller ansvar som ikke lovlig kan utelukkes eller begrenses.</string>
     <string name="help_open_site">Les på nettstedet</string>
     <string name="help_link_failed">Kunne ikke åpne nettstedet.</string>
+    <string name="test_ads_title">Testannonser</string>
+    <string name="test_ads_notice">Kun for utvikling: Googles testbanner på startsiden. Krever internett. Ekte annonser og betalinger er deaktivert.</string>
+    <string name="test_ads_unavailable">Testannonse utilgjengelig. Kontroller tilkobling og annonsesamtykke.</string>
+    <string name="test_ads_privacy">Personvernvalg for annonser</string>
+    <string name="plan_online">Internettforbindelse kreves</string>
+    <string name="free_offline_message">Free krever internett. Koble til igjen for å fortsette; dataene dine beholdes. Veiledningen og ansvarsfraskrivelsen er tilgjengelige frakoblet.</string>
+    <string name="lease_add_clause">Legg til avtalt vilkår</string>
+    <string name="lease_clause_instruction">Velg tema og skriv bare det partene har avtalt.</string>
+    <string name="lease_clause_topics">Leiejustering|Tilbakebetaling av depositum|Beboere og gjester|Kjæledyr|Røyking|Reparasjoner og vedlikehold|Besøk og adgang|Fremleie|Forsikring|Overlevering og tilbakelevering|Varsler|Vedlegg</string>
+    <string name="dev_preview_free">Free-forhåndsvisning (kun testing)</string>
+    <string name="lease_appendix">Vedlegg til leieavtale</string>
+    <string name="lease_add_appendix">Knytt til en fullført inspeksjon</string>
+    <string name="lease_no_completed">Ingen fullført inn- eller utflyttingsinspeksjon samsvarer med avtalen.</string>
+    <string name="lease_parent_missing">Importer nøyaktig denne fullstendig signerte, ikke annullerte leieavtalen før vedlegget signeres.</string>
 </resources>

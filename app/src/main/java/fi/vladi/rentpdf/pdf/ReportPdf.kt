@@ -12,13 +12,17 @@ import fi.vladi.rentpdf.data.*
 import fi.vladi.rentpdf.data.Point
 import fi.vladi.rentpdf.media.PhotoStore
 import fi.vladi.rentpdf.exchange.LeaseTerms
+import fi.vladi.rentpdf.exchange.LeaseReference
 import fi.vladi.rentpdf.ui.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
 data class PdfOptions(val language:String="system",val second:String="",val paper:String="A4",val photosPerPage:Int=4,val comparison:Boolean=false,val kind:ReportKind=ReportKind.FULL,val profile:PdfProfile=PdfProfile(),val customTitle:String="",val customNotes:String="")
+fun allowedReportKinds(entitlement:Entitlement):List<ReportKind> =
+    if(entitlement.permits(Feature.HANDOVER))ReportKind.entries else listOf(ReportKind.CONDITION,ReportKind.DAMAGE)
 fun PdfOptions.forEntitlement(entitlement:Entitlement,propertyId:String,signed:Boolean=false)=copy(
+    kind=if(signed||kind in allowedReportKinds(entitlement))kind else ReportKind.CONDITION,
     second=second.takeIf{entitlement.permits(Feature.BILINGUAL_PDF,propertyId)}.orEmpty(),
     comparison=comparison&&(signed||entitlement.permits(Feature.EXTENDED_COMPARISON,propertyId))
 )
@@ -31,7 +35,7 @@ fun reportTitle(kind:ReportKind):Int=when(kind){
     ReportKind.CUSTOM->R.string.kind_custom
 }
 data class PdfParty(val role:String,val name:String,val signedAt:String?,val acknowledged:Boolean,val png:File?)
-data class SigningAppendix(val documentId:String,val revision:Int,val hash:String,val parties:List<PdfParty>,val attachments:List<String> = emptyList(),val standaloneAnnotations:List<File> = emptyList())
+data class SigningAppendix(val documentId:String,val revision:Int,val hash:String,val parties:List<PdfParty>,val attachments:List<String> = emptyList(),val standaloneAnnotations:List<File> = emptyList(),val leaseReference:LeaseReference?=null)
 private data class PhotoCell(val photo:Photo?,val title:String,val detail:String="",val directFile:File?=null)
 object ReportPdf {
     suspend fun generate(context:Context, after:InspectionDetails,before:InspectionDetails?,options:PdfOptions,store:PhotoStore):File=generate(context,after,before,options,store::reportFile,null)
@@ -57,11 +61,17 @@ object ReportPdf {
         try {
             val writer=Writer(document,if(options.paper=="A3")842 else 595,if(options.paper=="A3")1191 else 842,profile,logo)
             val chosenKind=if(options.comparison)ReportKind.FULL else options.kind
-            val title=if(lease!=null)label(R.string.lease_agreement)else if(options.comparison)label(R.string.comparison)else if(chosenKind==ReportKind.CUSTOM)options.customTitle.trim().take(150).ifBlank{label(reportTitle(chosenKind))}else label(reportTitle(chosenKind))
+            val reference=appendix?.leaseReference
+            val title=if(reference!=null)label(R.string.lease_appendix)+" · "+both{it.kind(reference.kind)}else if(lease!=null)label(R.string.lease_agreement)else if(options.comparison)label(R.string.comparison)else if(chosenKind==ReportKind.CUSTOM)options.customTitle.trim().take(150).ifBlank{label(reportTitle(chosenKind))}else label(reportTitle(chosenKind))
             writer.title(title)
             writer.heading(inspection.propertyName,17f)
             if(inspection.address.isNotBlank())writer.paragraph(inspection.address,12f)
             writer.divider()
+            appendix?.leaseReference?.let{ref->
+                writer.section(label(R.string.lease_agreement))
+                writer.paragraph("ID: "+ref.agreementId+" · "+label(R.string.revision_number,ref.agreementRevision),10f)
+                writer.paragraph(label(R.string.document_checksum)+": "+ref.agreementSha256,9f)
+            }
             if(lease!=null){
                 val signers=requireNotNull(appendix)
                 writer.paragraph("ID: "+signers.documentId+" · "+label(R.string.revision_number,signers.revision),10f)

@@ -224,7 +224,7 @@
     <string name="plan_one_property">Üks aktiivne objekt</string>
     <string name="plan_unlimited_properties">Piiramatult objekte</string>
     <string name="plan_core">Piiramatult ülevaatusi, fotosid ja allkirju</string>
-    <string name="plan_basic_reports">Põhilised PDF-id ja seisundi võrdlus</string>
+    <string name="plan_basic_reports">Kontrollide põhi-PDF-id</string>
     <string name="plan_advanced_reports">Täiustatud võrdlus-PDF-id ja kakskeelsed aruanded</string>
     <string name="plan_offline">Töötab võrguühenduseta</string>
     <string name="plan_no_ads">Reklaamideta</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF on üüripinna dokumenteerimise vahend, mitte õigusnõustamine, professionaalne ehitise ülevaatus ega kvalifitseeritud usaldusteenus. Aruanded, võrdlused ja võimalikud üürilepingumallid ei määra vastutust, tagatisrahast tehtavaid mahaarvamisi ega lepingu õiguslikku kehtivust. Enne allkirjastamist kontrollige andmeid, lisasid, osapooli ja kohaliku õiguse nõudeid; vajaduse korral pöörduge spetsialisti poole. RentPDF-is käsitsi joonistatud e-allkirjad ei ole kvalifitseeritud e-allkirjad; tervikluse kontroll ei tõenda allkirjastaja isikut ega volitusi. Hoidke tähtsate dokumentide turvalisi koopiaid ja jagage neid ainult õigustatud saajatega. Käesolev teade ei välista ega piira õigusi või vastutust, mida seaduse järgi ei saa välistada ega piirata.</string>
     <string name="help_open_site">Loe veebilehel</string>
     <string name="help_link_failed">Veebilehte ei õnnestunud avada.</string>
+    <string name="test_ads_title">Testreklaamid</string>
+    <string name="test_ads_notice">Ainult arenduseks: Google’i testbännerid avalehel. Vajab internetti. Pärisreklaamid ja maksed on keelatud.</string>
+    <string name="test_ads_unavailable">Testreklaam pole saadaval. Kontrolli ühendust ja reklaaminõusolekut.</string>
+    <string name="test_ads_privacy">Reklaami privaatsusseaded</string>
+    <string name="plan_online">Vajalik internetiühendus</string>
+    <string name="free_offline_message">Free vajab internetiühendust. Jätkamiseks taasta ühendus; andmed säilivad. Juhend ja vastutuse piirang on võrguühenduseta saadaval.</string>
+    <string name="lease_add_clause">Lisa kokkulepitud tingimus</string>
+    <string name="lease_clause_instruction">Vali teema ja kirjuta ainult poolte kokkulepe.</string>
+    <string name="lease_clause_topics">Üüri muutmine|Tagatisraha tagastamine|Elanikud ja külalised|Lemmikloomad|Suitsetamine|Remont ja hooldus|Külastused ja ligipääs|Allüür|Kindlustus|Üleandmine ja tagastamine|Teated|Lisad</string>
+    <string name="dev_preview_free">Free eelvaade (ainult testimiseks)</string>
+    <string name="lease_appendix">Üürilepingu lisa</string>
+    <string name="lease_add_appendix">Seo lõpetatud ülevaatus</string>
+    <string name="lease_no_completed">Selle lepinguga sobivat lõpetatud sisse- või väljakolimise ülevaatust ei ole.</string>
+    <string name="lease_parent_missing">Enne lisa allkirjastamist impordi täpselt see täielikult allkirjastatud ja tühistamata üürileping.</string>
 </resources>

@@ -17,7 +17,7 @@ suspend fun finalPdf(context:Context,s:PortableSession,options:PdfOptions):File 
         val decision=requireNotNull(s.decision(p.id("id")))
         PdfParty(listOfNotNull(l.partyRole(p),options.second.takeIf{it.isNotBlank()}?.let{Labels(localizedContext(context,it)).partyRole(p)}).distinct().joinToString(" / "),p.text("name"),decision.text("at"),decision.getBoolean("acknowledged"),s.file(decision.text("path")))
     },s.document.getJSONArray("attachments").objects().map{a->a.optString("name",a.text("path"))},
-        s.annotations.filterNot{it.has("photoId")}.map{s.file(it.text("path"))})
+        s.annotations.filterNot{it.has("photoId")}.map{s.file(it.text("path"))},s.leaseReference)
     val current=s.current
     val locked=current.copy(inspection=current.inspection.copy(observedDate=current.inspection.portableDate(),completedAt=s.signed.maxOf{java.time.Instant.parse(it.text("at")).toEpochMilli()}))
     val baseline=s.baseline?.let{it.copy(inspection=it.inspection.copy(observedDate=it.inspection.portableDate()))}

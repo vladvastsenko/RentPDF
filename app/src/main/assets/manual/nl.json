@@ -1,0 +1,57 @@
+[
+  {
+    "id": "usage-disclaimer",
+    "title": "Belangrijke informatie en aansprakelijkheidsbeperking",
+    "body": "RentPDF is een hulpmiddel voor het documenteren van huurwoningen, geen juridisch advies, professionele gebouwinspectie of gekwalificeerde vertrouwensdienst. Rapporten, vergelijkingen en eventuele huurcontractmodellen bepalen geen aansprakelijkheid, inhoudingen op de waarborgsom of de rechtsgeldigheid van een overeenkomst. Controleer gegevens, bijlagen, partijen en lokale wettelijke vereisten vóór ondertekening; vraag zo nodig deskundig advies. Handgeschreven elektronische handtekeningen in RentPDF zijn geen gekwalificeerde elektronische handtekeningen; integriteitscontroles verifiëren niet de identiteit of bevoegdheid van de ondertekenaar. Bewaar veilige kopieën van belangrijke documenten en deel deze alleen met bevoegde ontvangers. Deze waarschuwing sluit geen rechten of aansprakelijkheid uit en beperkt deze niet voor zover dat wettelijk niet is toegestaan."
+  },
+  {
+    "id": "step-1",
+    "title": "1. Bereid de woning voor",
+    "body": "Kies taal, thema en PDF-layout in Instellingen. Open Vastgoed → Object toevoegen; voer naam, adres, type, partijen, huurperiode en borg in. Sla op. Kamers kunnen tijdens de inspectie worden toegevoegd."
+  },
+  {
+    "id": "step-2",
+    "title": "2. Start inspectie",
+    "body": "Kies Nieuwe inspectie, woning, type en datum, daarna Inspectie starten. Bij vertrek kan de afgeronde intrekinspectie worden gekoppeld. Premium-sjablonen hergebruiken alleen de structuur.\n\nPremium · Staat vergelijken"
+  },
+  {
+    "id": "step-3",
+    "title": "3. Inspecteer kamers en foto’s",
+    "body": "Voeg kamers en controlepunten toe; noteer staat, opmerkingen en reparaties. Gebruik Camera of Galerij. Foto markeren: vrije lijnen, pijlen, cirkels/ovalen, rechthoeken en tekst. Het origineel blijft behouden. Sla op; laat niet-beoordeelde punten ongemoeid."
+  },
+  {
+    "id": "step-4",
+    "title": "4. Overdracht · Premium",
+    "body": "In Overdrachtsgegevens: sleutels, aantallen, meterstanden, datums en inventaris. Voeg foto, model en serienummer toe. Controleer barcode/OCR vóór opslaan. Galerij en documenten staan apart."
+  },
+  {
+    "id": "step-5",
+    "title": "5. Afronden en vergelijken",
+    "body": "Controleer en kies Inspectie afronden om te vergrendelen. Correcties via Gecorrigeerde revisie maken vragen nieuwe handtekeningen. Beoordeel bij vertrek opnieuw. Kies in Staat vergelijken twee inspecties van dezelfde woning. De app bepaalt geen aansprakelijkheid of borginhouding.\n\nPremium · Staat vergelijken"
+  },
+  {
+    "id": "step-6",
+    "title": "6. PDF maken",
+    "body": "Open PDF-rapport, kies type, taal, A4/A3, foto’s en layout. Uitgebreide/tweetalige PDF is planaf­hankelijk. PDF maken, voorbeeld, Delen. PDF leesbaar zonder app; .rentpdf voor ondertekening.\n\nPremium · Overdrachtsrapport van het pand · Inventaris · Staat vergelijken"
+  },
+  {
+    "id": "step-7",
+    "title": "7. Stuur ter ondertekening · Premium",
+    "body": "Open vanuit de inspectie Ondertekenen en bestanden uitwisselen, voeg namen, rollen en bijlagen toe. Klaar voor ondertekening zet de versie vast. Wijzigingen vragen nieuwe versie en handtekeningen. Stuur .rentpdf delen naar elke partij. Voor vertrouwelijke inhoud Versleutelde kopie delen, wachtwoord van minimaal 8 tekens apart. Het bestand kan originele foto’s, metadata en bijlagen bevatten."
+  },
+  {
+    "id": "step-8",
+    "title": "8. Onderteken op eigen apparaten",
+    "body": "Ontvanger opent Ondertekenen en bestanden uitwisselen → .rentpdf importeren op eigen Android. Controleer bestand, versie, rol en inhoud; bevestig en teken alleen je eigen handtekening of weiger. Stuur ondertekende .rentpdf terug. Afzender importeert retouren in de oorspronkelijke uitwisseling. Als iedereen dezelfde versie heeft getekend, PDF maken en deel de eind-PDF. Bekijk conflicten apart. Native ondertekening alleen Android; getekende handtekening is niet gekwalificeerd, integriteitscontrole bewijst geen identiteit of rechtsgeldigheid."
+  },
+  {
+    "id": "step-9",
+    "title": "9. Documenten, kalender en back-ups",
+    "body": "Documenten: import tot 100 MiB. Kalender: data en lokale herinneringen. Instellingen → Back-ups: Premium exporteert versleutelde kopie naar gekozen map/Android-provider; geen automatische cloudsync. Bewaar wachtwoord. Herstellen in alle plannen zonder conflicten te overschrijven. Maak back-up vóór herinstallatie; optionele Android-vergrendeling."
+  },
+  {
+    "id": "step-10",
+    "title": "10. Free en Premium",
+    "body": "Documenten ontvangen en ondertekenen is altijd gratis.\n\nGratis\n• Eén actief object\n• Onbeperkte inspecties, foto's en handtekeningen\n• Basisinspectie-PDF’s\n• Internetverbinding vereist\n• Advertenties online (gepland)\n\nPremium\n• Onbeperkt aantal objecten\n• Werkt offline\n• Geen advertenties\n• Overdrachtsgegevens\n• Inventaris\n• Staat vergelijken\n• Uitgebreide vergelijkings-PDF's en tweetalige rapporten\n• Inspectiesjablonen\n• Versleutelde back-up maken\n• Huurovereenkomst\n\nOpen Huurovereenkomst op het startscherm. Selecteer de woning, voeg verhuurder en huurder toe en vul huur, datums en voorwaarden in. Controleer en bewaar het concept vóór verzending ter ondertekening. Voer uw eigen voorwaarden in. Controleer de lokale vereisten voordat u ondertekent.\n\nPremium werkt tot 7 dagen na verificatie offline. Maak verbinding om toegang te verifiëren."
+  }
+]

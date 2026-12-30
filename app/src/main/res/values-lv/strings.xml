@@ -224,7 +224,7 @@
     <string name="plan_one_property">Viens aktīvs objekts</string>
     <string name="plan_unlimited_properties">Neierobežots objektu skaits</string>
     <string name="plan_core">Neierobežotas pārbaudes, fotoattēli un paraksti</string>
-    <string name="plan_basic_reports">Pamata PDF un stāvokļa salīdzinājums</string>
+    <string name="plan_basic_reports">Pamata apskates PDF</string>
     <string name="plan_advanced_reports">Paplašināti salīdzinājuma PDF un divvalodu pārskati</string>
     <string name="plan_offline">Darbojas bezsaistē</string>
     <string name="plan_no_ads">Bez reklāmām</string>
@@ -383,4 +383,18 @@
     <string name="help_disclaimer_body" formatted="false">RentPDF ir īrētu mājokļu dokumentēšanas rīks, nevis juridiska konsultācija, profesionāla ēkas pārbaude vai kvalificēts uzticamības pakalpojums. Ziņojumi, salīdzinājumi un iespējamās īres līgumu veidnes nenosaka atbildību, ieturējumus no drošības naudas vai līguma juridisko spēkā esamību. Pirms parakstīšanas pārbaudiet datus, pielikumus, puses un vietējo tiesību aktu prasības; vajadzības gadījumā konsultējieties ar speciālistu. RentPDF ar roku veidoti elektroniskie paraksti nav kvalificēti elektroniskie paraksti; integritātes pārbaude neapstiprina parakstītāja identitāti vai pilnvaras. Droši glabājiet svarīgu dokumentu kopijas un kopīgojiet tās tikai ar pilnvarotiem saņēmējiem. Šis paziņojums neizslēdz un neierobežo tiesības vai atbildību, ko likums neļauj izslēgt vai ierobežot.</string>
     <string name="help_open_site">Lasīt vietnē</string>
     <string name="help_link_failed">Vietni neizdevās atvērt.</string>
+    <string name="test_ads_title">Testa reklāmas</string>
+    <string name="test_ads_notice">Tikai izstrādei: Google demonstrācijas reklāmkarogi sākuma ekrānā. Nepieciešams internets. Īstas reklāmas un maksājumi ir atspējoti.</string>
+    <string name="test_ads_unavailable">Testa reklāma nav pieejama. Pārbaudi savienojumu un piekrišanu reklāmām.</string>
+    <string name="test_ads_privacy">Reklāmu privātuma iestatījumi</string>
+    <string name="plan_online">Nepieciešams interneta savienojums</string>
+    <string name="free_offline_message">Free nepieciešams internets. Atjauno savienojumu, lai turpinātu; dati tiek saglabāti. Rokasgrāmata un atbildības ierobežojums pieejami bezsaistē.</string>
+    <string name="lease_add_clause">Pievienot saskaņotu noteikumu</string>
+    <string name="lease_clause_instruction">Izvēlies tēmu un ieraksti tikai pušu saskaņoto.</string>
+    <string name="lease_clause_topics">Nomas maksas maiņa|Drošības naudas atmaksa|Iedzīvotāji un viesi|Mājdzīvnieki|Smēķēšana|Remonts un apkope|Apmeklējumi un piekļuve|Apakšnoma|Apdrošināšana|Nodošana un atdošana|Paziņojumi|Pielikumi</string>
+    <string name="dev_preview_free">Free priekšskatījums (tikai testiem)</string>
+    <string name="lease_appendix">Īres līguma pielikums</string>
+    <string name="lease_add_appendix">Piesaistīt pabeigtu apskati</string>
+    <string name="lease_no_completed">Nav pabeigtas ievākšanās vai izvākšanās apskates, kas atbilst šim līgumam.</string>
+    <string name="lease_parent_missing">Pirms pielikuma parakstīšanas importējiet tieši šo pilnībā parakstīto un neatcelto īres līgumu.</string>
 </resources>
