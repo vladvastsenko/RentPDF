@@ -363,4 +363,24 @@
     <string name="lease_terms">Citi saskaņotie noteikumi</string>
     <string name="lease_invalid">Pārbaudiet datumus, summas un valūtas kodu.</string>
     <string name="lease_required">Norādiet sākuma datumu un nomas maksu, pievienojiet iznomātāju un nomnieku.</string>
+    <string name="exchange_review_title">Pārskatiet pirms parakstīšanas</string>
+    <string name="exchange_review_attachments">Esmu atvēris un pārskatījis visus pielikumus.</string>
+    <string name="exchange_review_failed">Dokumentu vai daļu pierādījumu neizdevās parādīt. Parakstīšana nav pieejama.</string>
+    <string name="pdf_attachment_package_note">Šeit ir uzskaitīti pielikumi. To oriģinālie faili ir iekļauti .rentpdf pakotnē.</string>
+    <string name="billing_restore">Atjaunot pirkumus</string>
+    <string name="billing_manage">Pārvaldīt abonementu</string>
+    <string name="billing_subscribe">Abonēt</string>
+    <string name="billing_renewal">Automātiski atjaunojas. Atceliet pakalpojumā Google Play.</string>
+    <string name="billing_unavailable">Premium piedāvājumi nav pieejami. Pārbaudiet Google Play un savienojumu, pēc tam atjaunojiet pirkumus.</string>
+    <string name="billing_pending">Maksājums gaida apstiprinājumu. Premium aktivizēs pēc apstiprinājuma.</string>
+    <string name="billing_offline">Neizdevās pārbaudīt pirkumus. Izveidojiet savienojumu un atjaunojiet pirkumus.</string>
+    <string name="billing_personal_planned">Vēl nav pieejams.</string>
+    <string name="billing_offline_limit">Premium darbojas bezsaistē līdz %1$d dienām pēc pārbaudes. Izveidojiet savienojumu, lai pārbaudītu piekļuvi.</string>
+    <string name="billing_test_mode">Tikai maksājumu testēšanai. Izmantojiet licences testētāja kontu un Google Play testa maksājuma veidu. Atceliet, ja tiek piedāvāts īsts maksājums.</string>
+    <string name="help_manual">Lietotāja rokasgrāmata</string>
+    <string name="help_disclaimer">Atbildības ierobežojums</string>
+    <string name="help_disclaimer_heading">Svarīga informācija un atbildības ierobežojumi</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF ir īrētu mājokļu dokumentēšanas rīks, nevis juridiska konsultācija, profesionāla ēkas pārbaude vai kvalificēts uzticamības pakalpojums. Ziņojumi, salīdzinājumi un iespējamās īres līgumu veidnes nenosaka atbildību, ieturējumus no drošības naudas vai līguma juridisko spēkā esamību. Pirms parakstīšanas pārbaudiet datus, pielikumus, puses un vietējo tiesību aktu prasības; vajadzības gadījumā konsultējieties ar speciālistu. RentPDF ar roku veidoti elektroniskie paraksti nav kvalificēti elektroniskie paraksti; integritātes pārbaude neapstiprina parakstītāja identitāti vai pilnvaras. Droši glabājiet svarīgu dokumentu kopijas un kopīgojiet tās tikai ar pilnvarotiem saņēmējiem. Šis paziņojums neizslēdz un neierobežo tiesības vai atbildību, ko likums neļauj izslēgt vai ierobežot.</string>
+    <string name="help_open_site">Lasīt vietnē</string>
+    <string name="help_link_failed">Vietni neizdevās atvērt.</string>
 </resources>

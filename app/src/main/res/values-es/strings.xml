@@ -363,4 +363,24 @@
     <string name="lease_terms">Otras condiciones acordadas</string>
     <string name="lease_invalid">Comprueba las fechas, los importes y el código de moneda.</string>
     <string name="lease_required">Indica la fecha de inicio y el alquiler, y añade arrendador y arrendatario.</string>
+    <string name="exchange_review_title">Revisar antes de firmar</string>
+    <string name="exchange_review_attachments">He abierto y revisado todos los archivos adjuntos.</string>
+    <string name="exchange_review_failed">No se pudo mostrar el documento o parte de la documentación. No es posible firmar.</string>
+    <string name="pdf_attachment_package_note">Aquí se enumeran los archivos adjuntos. Los archivos originales están incluidos en el paquete .rentpdf.</string>
+    <string name="billing_restore">Restaurar compras</string>
+    <string name="billing_manage">Gestionar suscripción</string>
+    <string name="billing_subscribe">Suscribirse</string>
+    <string name="billing_renewal">Renovación automática. Cancela en Google Play.</string>
+    <string name="billing_unavailable">Las ofertas Premium no están disponibles. Comprueba Google Play y la conexión y restaura las compras.</string>
+    <string name="billing_pending">Pago pendiente de confirmación. Premium se activa tras la confirmación.</string>
+    <string name="billing_offline">No se pudieron verificar las compras. Conéctate y restaura las compras.</string>
+    <string name="billing_personal_planned">Aún no disponible.</string>
+    <string name="billing_offline_limit">Premium funciona sin conexión hasta %1$d días después de la verificación. Conéctate para verificar el acceso.</string>
+    <string name="billing_test_mode">Solo pruebas de facturación. Usa una cuenta de prueba de licencias y un método de pago de prueba de Google Play. Cancela si se ofrece un pago real.</string>
+    <string name="help_manual">Manual de usuario</string>
+    <string name="help_disclaimer">Limitación de responsabilidad</string>
+    <string name="help_disclaimer_heading">Información importante y limitación de responsabilidad</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF es una herramienta para documentar viviendas de alquiler, no asesoramiento jurídico, una inspección profesional de edificios ni un servicio de confianza cualificado. Los informes, comparaciones y posibles plantillas de contratos no determinan la responsabilidad, las deducciones de la fianza ni la validez jurídica de un acuerdo. Compruebe los datos, anexos, partes y requisitos legales locales antes de firmar; consulte a un profesional si es necesario. Las firmas electrónicas manuscritas en RentPDF no son firmas electrónicas cualificadas; las comprobaciones de integridad no verifican la identidad ni las facultades del firmante. Guarde copias seguras de documentos importantes y compártalas solo con destinatarios autorizados. Este aviso no excluye ni limita derechos o responsabilidades que legalmente no puedan excluirse ni limitarse.</string>
+    <string name="help_open_site">Leer en el sitio web</string>
+    <string name="help_link_failed">No se pudo abrir el sitio web.</string>
 </resources>

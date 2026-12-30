@@ -363,4 +363,24 @@
     <string name="lease_terms">Alte condiții convenite</string>
     <string name="lease_invalid">Verifică datele, sumele și codul monedei.</string>
     <string name="lease_required">Introdu data de început și chiria și adaugă locatorul și chiriașul.</string>
+    <string name="exchange_review_title">Verificați înainte de a semna</string>
+    <string name="exchange_review_attachments">Am deschis și verificat toate anexele.</string>
+    <string name="exchange_review_failed">Documentul sau o parte din dovezi nu au putut fi afișate. Semnarea nu este posibilă.</string>
+    <string name="pdf_attachment_package_note">Anexele sunt enumerate aici. Fișierele originale sunt incluse în pachetul .rentpdf.</string>
+    <string name="billing_restore">Restabilește achizițiile</string>
+    <string name="billing_manage">Gestionează abonamentul</string>
+    <string name="billing_subscribe">Abonează-te</string>
+    <string name="billing_renewal">Reînnoire automată. Anulează în Google Play.</string>
+    <string name="billing_unavailable">Ofertele Premium nu sunt disponibile. Verifică Google Play și conexiunea, apoi restabilește achizițiile.</string>
+    <string name="billing_pending">Plata așteaptă confirmarea. Premium se activează după confirmare.</string>
+    <string name="billing_offline">Achizițiile nu au putut fi verificate. Conectează-te și restabilește achizițiile.</string>
+    <string name="billing_personal_planned">Nu este încă disponibil.</string>
+    <string name="billing_offline_limit">Premium funcționează offline până la %1$d zile după verificare. Conectează-te pentru a verifica accesul.</string>
+    <string name="billing_test_mode">Doar testarea plăților. Folosește un cont de tester de licențe și o metodă de plată de test Google Play. Anulează dacă apare o plată reală.</string>
+    <string name="help_manual">Ghid de utilizare</string>
+    <string name="help_disclaimer">Limitarea răspunderii</string>
+    <string name="help_disclaimer_heading">Informații importante și limitarea răspunderii</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF este un instrument de documentare a locuințelor închiriate, nu consultanță juridică, inspecție profesională a clădirii sau serviciu de încredere calificat. Rapoartele, comparațiile și eventualele modele de contracte de închiriere nu stabilesc răspunderea, reținerile din garanție sau valabilitatea juridică a unui acord. Verificați datele, anexele, părțile și cerințele legale locale înainte de semnare; consultați un specialist dacă este necesar. Semnăturile electronice olografe din RentPDF nu sunt semnături electronice calificate; verificările de integritate nu confirmă identitatea sau împuternicirea semnatarului. Păstrați copii securizate ale documentelor importante și transmiteți-le numai destinatarilor autorizați. Acest avertisment nu exclude și nu limitează drepturile sau răspunderea care nu pot fi excluse ori limitate legal.</string>
+    <string name="help_open_site">Citește pe site</string>
+    <string name="help_link_failed">Site-ul nu a putut fi deschis.</string>
 </resources>

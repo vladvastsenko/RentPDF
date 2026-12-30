@@ -363,4 +363,24 @@
     <string name="lease_terms">Övriga överenskomna villkor</string>
     <string name="lease_invalid">Kontrollera datum, belopp och valutakod.</string>
     <string name="lease_required">Ange startdatum och hyra samt lägg till hyresvärd och hyresgäst.</string>
+    <string name="exchange_review_title">Granska före underskrift</string>
+    <string name="exchange_review_attachments">Jag har öppnat och granskat alla bilagor.</string>
+    <string name="exchange_review_failed">Dokumentet eller vissa underlag kunde inte visas. Underskrift är inte möjlig.</string>
+    <string name="pdf_attachment_package_note">Bilagorna listas här. Deras originalfiler ingår i .rentpdf-paketet.</string>
+    <string name="billing_restore">Återställ köp</string>
+    <string name="billing_manage">Hantera prenumeration</string>
+    <string name="billing_subscribe">Prenumerera</string>
+    <string name="billing_renewal">Förnyas automatiskt. Avsluta i Google Play.</string>
+    <string name="billing_unavailable">Premium-erbjudanden är inte tillgängliga. Kontrollera Google Play och anslutningen och återställ sedan köp.</string>
+    <string name="billing_pending">Betalningen väntar på bekräftelse. Premium aktiveras efter bekräftelse.</string>
+    <string name="billing_offline">Köpen kunde inte verifieras. Anslut till internet och återställ köp.</string>
+    <string name="billing_personal_planned">Inte tillgängligt ännu.</string>
+    <string name="billing_offline_limit">Premium fungerar offline i upp till %1$d dagar efter verifiering. Anslut för att verifiera åtkomsten.</string>
+    <string name="billing_test_mode">Endast betalningstest. Använd ett licenstestkonto och en testbetalningsmetod i Google Play. Avbryt om en riktig betalning erbjuds.</string>
+    <string name="help_manual">Användarhandbok</string>
+    <string name="help_disclaimer">Ansvarsbegränsning</string>
+    <string name="help_disclaimer_heading">Viktig information och ansvarsbegränsning</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF är ett verktyg för att dokumentera hyresbostäder, inte juridisk rådgivning, en professionell byggnadsbesiktning eller en kvalificerad betrodd tjänst. Rapporter, jämförelser och eventuella hyresavtalsmallar avgör inte ansvar, avdrag från depositionen eller avtalets rättsliga giltighet. Kontrollera uppgifter, bilagor, parter och lokala rättsliga krav före underskrift; anlita vid behov en sakkunnig. Handskrivna elektroniska underskrifter i RentPDF är inte kvalificerade elektroniska underskrifter; integritetskontroller verifierar inte undertecknarens identitet eller behörighet. Förvara säkra kopior av viktiga dokument och dela dem bara med behöriga mottagare. Meddelandet utesluter eller begränsar inte rättigheter eller ansvar som enligt lag inte får uteslutas eller begränsas.</string>
+    <string name="help_open_site">Läs på webbplatsen</string>
+    <string name="help_link_failed">Det gick inte att öppna webbplatsen.</string>
 </resources>

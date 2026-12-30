@@ -14,7 +14,7 @@ import java.io.InputStream
 
 /** Private normalized PNG assets; these are presentation preferences, not evidence. */
 class LogoStore(private val context:Context) {
-    private val dir get()=File(context.filesDir,"pdf-profile").apply{check(isDirectory||mkdirs())}
+    private val dir get()=File(context.filesDir,"pdf-profile").apply{if(!isDirectory)mkdirs();check(isDirectory){"Storage directory unavailable"}}
     fun file(name:String):File{
         require(name.matches(Regex("[0-9a-f-]{36}\\.png")))
         return File(dir,name)

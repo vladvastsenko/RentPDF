@@ -22,3 +22,9 @@ object DateOnly {
     fun toPickerMillis(date:LocalDate)=date.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
     fun fromPickerMillis(value:Long)=Instant.ofEpochMilli(value).atZone(ZoneOffset.UTC).toLocalDate().toString()
 }
+
+/** Older portable snapshots have no civil date. Use the UTC date of their
+ * creation instant for display only, so two signers see the same date.
+ * Never rewrite the signed JSON to add this fallback.
+ */
+fun Inspection.portableDate():String=observedDate.ifBlank{DateOnly.fromPickerMillis(createdAt)}

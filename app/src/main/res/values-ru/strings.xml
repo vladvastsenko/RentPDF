@@ -363,4 +363,24 @@
     <string name="lease_terms">Другие согласованные условия</string>
     <string name="lease_invalid">Проверьте даты, суммы и код валюты.</string>
     <string name="lease_required">Укажите дату начала и арендную плату, добавьте арендодателя и арендатора.</string>
+    <string name="exchange_review_title">Проверка перед подписанием</string>
+    <string name="exchange_review_attachments">Я открыл и просмотрел все вложения.</string>
+    <string name="exchange_review_failed">Не удалось отобразить документ или часть материалов. Подписание недоступно.</string>
+    <string name="pdf_attachment_package_note">Здесь перечислены вложения. Их исходные файлы находятся в пакете .rentpdf.</string>
+    <string name="billing_restore">Восстановить покупки</string>
+    <string name="billing_manage">Управление подпиской</string>
+    <string name="billing_subscribe">Подписаться</string>
+    <string name="billing_renewal">Автоматическое продление. Отменить можно в Google Play.</string>
+    <string name="billing_unavailable">Предложения Premium недоступны. Проверьте Google Play и интернет, затем восстановите покупки.</string>
+    <string name="billing_pending">Платёж ожидает подтверждения. Premium активируется после подтверждения.</string>
+    <string name="billing_offline">Не удалось проверить покупки. Подключитесь к интернету и восстановите покупки.</string>
+    <string name="billing_personal_planned">Пока недоступно.</string>
+    <string name="billing_offline_limit">Premium работает без интернета до %1$d дней после проверки. Подключитесь к интернету для проверки доступа.</string>
+    <string name="billing_test_mode">Только тестирование покупок. Используйте аккаунт тестировщика лицензий и тестовый способ оплаты Google Play. Если предлагается реальная оплата, отмените покупку.</string>
+    <string name="help_manual">Руководство пользователя</string>
+    <string name="help_disclaimer">Отказ от ответственности</string>
+    <string name="help_disclaimer_heading">Важная информация и ограничение ответственности</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF помогает документировать состояние арендного жилья и не заменяет юридическую консультацию, профессиональную техническую проверку или квалифицированную доверительную услугу. Отчёты, сравнения и любые шаблоны договоров не устанавливают виновность, размер удержания залога или юридическую силу соглашения. Перед подписанием проверьте все данные, приложения, участников и требования местного законодательства; при необходимости обратитесь к специалисту. Рукописные электронные подписи в RentPDF не являются квалифицированными электронными подписями; проверка целостности не удостоверяет личность или полномочия подписанта. Храните защищённые копии важных документов и передавайте их только уполномоченным получателям. Настоящее предупреждение не исключает и не ограничивает права или ответственность, которые по закону не могут быть исключены или ограничены.</string>
+    <string name="help_open_site">Читать на сайте</string>
+    <string name="help_link_failed">Не удалось открыть сайт.</string>
 </resources>

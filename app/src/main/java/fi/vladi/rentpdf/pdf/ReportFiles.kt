@@ -4,6 +4,7 @@ import fi.vladi.rentpdf.data.DateOnly
 import fi.vladi.rentpdf.data.Inspection
 import fi.vladi.rentpdf.data.newId
 import java.io.File
+import java.io.OutputStream
 import fi.vladi.rentpdf.exchange.Canonical
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -26,11 +27,23 @@ object ReportFiles {
 
     /** Separate immutable exports, even when two inspections have the same address/date. */
     fun allocate(root: File, inspection: Inspection): File {
-        check(root.isDirectory || root.mkdirs())
+        if(!root.isDirectory)root.mkdirs();check(root.isDirectory){"Report directory unavailable"}
         val folder = File(root, newId())
         check(folder.mkdir())
         File(folder,"property.id").writeText(inspection.propertyId)
         return File(folder, name(inspection))
+    }
+
+    /** Publish only after a complete, flushed file exists. A killed process may leave
+     * an invisible .tmp file, never a partial PDF at the user-visible filename. */
+    internal fun publish(output:File,write:(OutputStream)->Unit){
+        require(!output.exists()&&output.parentFile!!.isDirectory)
+        val temp=File.createTempFile("report-",".tmp",output.parentFile)
+        try{
+            temp.outputStream().use{out->write(out);out.flush();out.fd.sync()}
+            require(temp.length()>0)
+            Files.move(temp.toPath(),output.toPath(),StandardCopyOption.ATOMIC_MOVE)
+        }finally{temp.delete()}
     }
 
     fun propertyId(report:File):String?=runCatching{
@@ -49,7 +62,7 @@ object ReportFiles {
         val digest=source.nameWithoutExtension
         require(source.isFile&&Canonical.hash(source)==digest){"Received report checksum mismatch"}
         val folder = File(root, "received-" + digest)
-        check(folder.isDirectory || folder.mkdirs())
+        if(!folder.isDirectory)folder.mkdirs();check(folder.isDirectory){"Report directory unavailable"}
         val output = File(folder, name(inspection))
         if(!File(folder,"property.id").exists())File(folder,"property.id").writeText(inspection.propertyId)
         if (output.isFile && output.length() == source.length() && Canonical.hash(output)==digest) return output

@@ -75,7 +75,7 @@ object MarkRenderer {
             val result=requireNotNull(source.copy(Bitmap.Config.ARGB_8888,true));bitmap=result
             draw(Canvas(result),result.width.toFloat(),result.height.toFloat(),marks)
             output.parentFile?.mkdirs()
-            output.outputStream().use{check(result.compress(Bitmap.CompressFormat.PNG,100,it))}
+            output.outputStream().use{check(result.compress(Bitmap.CompressFormat.PNG,100,it));it.fd.sync()}
         }finally{bitmap?.recycle();source.recycle()}
     }
     /** Used by the editor and export, with identical normalized geometry. */

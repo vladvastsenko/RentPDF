@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.window.Dialog
@@ -60,20 +61,33 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         while(result.toByteArray(Charsets.UTF_8).size>maxBytes)result=result.dropLast(if(result.last().isLowSurrogate())2 else 1)
         return result.trimEnd(' ','.','_')
     }
-    val decision=s.localDecision?:s.signed.singleOrNull()
-    val party=target?.let(s::party)?:decision?.let{s.party(it.id("participantId"))}
+    val decision=if(s.status==DocumentStatus.REJECTED)
+        s.localDecision?.takeIf{it.text("decision")=="REJECT"}?:s.signed.filter{it.text("decision")=="REJECT"}.singleOrNull()
+    else s.localDecision?:s.signed.singleOrNull()
+    val destination=target?:s.pendingRecipient
+    val party=destination?.let(s::party)?:decision?.let{s.party(it.id("participantId"))}
     val state=when{
-        target!=null->this.s(R.string.exchange_for_signing)
+        destination!=null->this.s(R.string.exchange_for_signing)
+        s.closed||s.allSigned||s.status==DocumentStatus.REJECTED->statusName(s.status)
         decision!=null->this.s(if(decision.text("decision")=="SIGN")R.string.exchange_copy_signed else R.string.exchange_rejected)
         else->statusName(s.status)
     }
     val address=s.current.inspection.address.ifBlank{s.title}
-    return listOfNotNull("RentPDF",safe(address,50),safe(state,40),
-        party?.let{safe(partyRole(it),32)},party?.let{safe(it.text("name"),40)},
-        "r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
+    // A name is a delivery convenience, not document/participant identity.
+    // Short opaque codes distinguish same-name properties and multiple same-role signers.
+    val documentCode=Canonical.hash(s.id.toByteArray(Charsets.UTF_8)).take(8)
+    val partyCode=party?.let{Canonical.hash(it.id("id").toByteArray(Charsets.UTF_8)).take(8)}
+    val role=party?.let{if(encrypted)roleName(PartyRole.valueOf(it.text("role")))else partyRole(it)}
+    // Password protection would be misleading if the basename leaked names/addresses.
+    return listOfNotNull("RentPDF",if(encrypted)null else safe(address,42),safe(state,30),
+        role?.let{safe(it,28)},if(encrypted)null else party?.let{safe(it.text("name"),32)},
+        documentCode,partyCode,"r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
     ).filter{it.isNotBlank()}.joinToString("_")+".rentpdf"
 }
-@Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:()->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},onBusyChange:(Boolean)->Unit={}){
+private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:String)=listOf(
+    s(R.string.properties) to name,s(R.string.address) to address,s(R.string.owner) to owner,s(R.string.tenant) to tenant)
+
+@Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:(Uri)->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},onBusyChange:(Boolean)->Unit={}){
     val ctx=LocalContext.current;val scope=rememberCoroutineScope()
     val store=remember{ExchangeStore(ctx.applicationContext)}
     var listing by remember{mutableStateOf(emptyList<StoredDocument>())}
@@ -88,17 +102,20 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
     var pdf by remember{mutableStateOf<File?>(null)}
     var incomingPdf by remember{mutableStateOf<File?>(null)}
     var passwordUri by rememberSaveable{mutableStateOf<Uri?>(null)}
-    var conflictUri by remember{mutableStateOf<Uri?>(null)}
-    val latestIncoming by rememberUpdatedState(incomingUri)
+    var conflictUri by rememberSaveable{mutableStateOf<Uri?>(null)}
     val latestConsumed by rememberUpdatedState(consumed)
     val latestBusyChange by rememberUpdatedState(onBusyChange)
-    fun consume(uri:Uri){if(latestIncoming==uri)latestConsumed()}
+    fun consume(uri:Uri){latestConsumed(uri)}
     var encryptDialog by remember{mutableStateOf(false)}
     var exportTarget by remember{mutableStateOf<String?>(null)}
     var exportChoice by remember{mutableStateOf<Pair<String,String?>?>(null)}
     var pendingExport by rememberSaveable{mutableStateOf<String?>(null)}
-    var chooseProperty by remember{mutableStateOf(false)}
-    var newLeaseProperty by remember{mutableStateOf<Property?>(null)}
+    var pendingExportSlot by rememberSaveable{mutableStateOf<String?>(null)}
+    var pendingSaveUri by rememberSaveable{mutableStateOf<Uri?>(null)}
+    var chooseProperty by rememberSaveable{mutableStateOf(false)}
+    var newLeaseProperty by rememberSaveable(stateSaver=NullablePropertySaver){mutableStateOf<Property?>(null)}
+    var editingLeaseKey by rememberSaveable{mutableStateOf<String?>(null)}
+    val leaseEditors=rememberSaveableStateHolder()
     var photoFor by rememberSaveable{mutableStateOf<String?>(null)}
     var recordPhotoFor by rememberSaveable{mutableStateOf(false)}
     var capturePath by rememberSaveable{mutableStateOf("")}
@@ -121,16 +138,30 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             closeCurrent();slot=id;session=opened;opened=null;integrity=true;stamp++
         }finally{opened?.close()}
     }
-    fun mutate(block:(PortableSession)->Unit){
-        val id=slot?:return;val old=session
+    fun mutate(material:Boolean=true,onSuccess:()->Unit={},block:(PortableSession)->Unit){
+        val id=slot?:return;val old=session;val grant=entitlement
         runWork{
             // Work on a validated private copy. Publish only after successful atomic save.
             var next:PortableSession?=null
             try{
-                withContext(Dispatchers.IO){val s=store.open(id);next=s;block(s);store.save(id,s)}
-                old?.close();session=next;next=null;integrity=true;stamp++;pdf=null;incomingPdf=null;refresh()
+                withContext(Dispatchers.IO){val s=store.open(id);next=s;check(!material||s.lease==null||grant.permits(Feature.LEASE_BUILDER));block(s);store.save(id,s)}
+                old?.close();session=next;next=null;integrity=true;stamp++;pdf=null;incomingPdf=null;onSuccess();refresh()
+            }catch(e:Exception){
+                // Reopen the current state if the review or saved copy went stale.
+                if(e is StaleSavedCopy||e is ReviewChanged){open(id);refresh()}
+                throw e
             }finally{next?.close()}
         }
+    }
+    suspend fun openAttachment(s:PortableSession,a:JSONObject){
+        val file=withContext(Dispatchers.IO){store.attachmentCopy(s,a)}
+        val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".files",file)
+        val type=a.optString("mimeType").takeIf{it.matches(Regex("[A-Za-z0-9.+_-]+/[A-Za-z0-9.+_-]+"))}?: "application/octet-stream"
+        ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_VIEW).apply{
+            setDataAndType(uri,type)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            clipData=android.content.ClipData.newRawUri(file.name,uri)
+        },l.s(R.string.documents)))
     }
     fun importUri(uri:Uri,password:String?=null){
         runWork{
@@ -150,21 +181,36 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         }
     }
     val importLauncher=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->uri?.let{importUri(it)}}
+    fun pendingFile(path:String?):File?=runCatching{
+        val f=File(requireNotNull(path)).canonicalFile
+        val root=File(ctx.cacheDir,"exchange-out").canonicalFile
+        f.takeIf{it.extension=="rentpdf"&&it.parentFile?.parentFile==root&&isUuid(it.parentFile!!.name)}
+    }.getOrNull()
     val exportLauncher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(Container.MIME)){uri->
-        val path=pendingExport;pendingExport=null
-        if(uri!=null&&path!=null)runWork{withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openOutputStream(uri)).use{out->File(path).inputStream().use{it.copyTo(out)}}}}
+        if(uri==null){
+            pendingFile(pendingExport)?.parentFile?.deleteRecursively()
+            pendingExport=null;pendingExportSlot=null;pendingSaveUri=null
+        }else pendingSaveUri=uri
     }
     fun export(mode:String,target:String?=null,password:String?=null){
         val id=slot?:return
-        val current=session?:return
-        val name=l.exchangeName(current,target,password!=null)
+        if(session==null||pendingExport!=null)return
         runWork{
-            val frozen=withContext(Dispatchers.IO){store.shareCopy(id,name,target,password).also{store.markShared(id)}}
-            open(id);refresh()
-            if(mode=="save"){pendingExport=frozen.path;exportLauncher.launch(frozen.name)}
-            else{
-                val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".files",frozen)
-                ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type=Container.MIME;putExtra(Intent.EXTRA_STREAM,uri);putExtra(Intent.EXTRA_SUBJECT,frozen.nameWithoutExtension);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},l.s(R.string.share)))
+            val frozen=withContext(Dispatchers.IO){
+                store.shareCopy(id,target,password){copy,destination->l.exchangeName(copy,destination,password!=null)}
+            }
+            if(mode=="save"){
+                pendingExport=frozen.path;pendingExportSlot=id
+                try{exportLauncher.launch(frozen.name)}
+                catch(t:Throwable){pendingExport=null;pendingExportSlot=null;frozen.parentFile?.deleteRecursively();throw t}
+            }else{
+                try{
+                    val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".files",frozen)
+                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type=Container.MIME;putExtra(Intent.EXTRA_STREAM,uri);putExtra(Intent.EXTRA_SUBJECT,frozen.nameWithoutExtension);clipData=android.content.ClipData.newRawUri(frozen.name,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},l.s(R.string.share)))
+                }catch(t:Throwable){frozen.parentFile?.deleteRecursively();throw t}
+                // The chooser only confirms handoff, not receipt by the participant.
+                withContext(Dispatchers.IO){store.markShared(id)}
+                open(id);refresh()
             }
         }
     }
@@ -206,17 +252,56 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             refresh()
             if(slot!=null){open(requireNotNull(slot))}
             else if(sourceId!=null&&!createdSource){
-                val after=requireNotNull(repo.dao.load(sourceId))
-                val before=after.inspection.baselineId?.let{repo.dao.load(it)}
-                open(withContext(Dispatchers.IO){store.create(after,before,photos)});createdSource=true;refresh()
+                val created=MediaTransactions.snapshot{
+                    val after=requireNotNull(repo.dao.load(sourceId))
+                    val before=after.inspection.baselineId?.let{repo.dao.load(it)}
+                    withContext(Dispatchers.IO){store.create(after,before,photos)}
+                }
+                open(created);createdSource=true;refresh()
             }
         }
     }
-    LaunchedEffect(incomingUri,busy,passwordUri,conflict){if(incomingUri!=null&&!busy&&passwordUri==null&&conflict==null)importUri(incomingUri)}
+    val locked=LocalProtectionLocked.current
+    // A result may arrive while Activity recreation is reopening the saved slot.
+    // Wait for that work (and any biometric unlock) instead of dropping the result.
+    LaunchedEffect(pendingSaveUri,busy,locked){
+        val destination=pendingSaveUri
+        if(destination!=null&&!busy&&!locked){
+            val file=pendingFile(pendingExport)
+            val id=pendingExportSlot
+            pendingSaveUri=null;pendingExport=null;pendingExportSlot=null
+            runWork{
+                try{
+                    requireNotNull(file);requireNotNull(id)
+                    withContext(Dispatchers.IO){
+                        VerifiedFileDelivery.writeNew(file,
+                            {requireNotNull(ctx.contentResolver.openInputStream(destination))},
+                            {requireNotNull(ctx.contentResolver.openOutputStream(destination,"w"))})
+                        store.markShared(id)
+                    }
+                    if(slot==id)open(id)
+                    refresh()
+                }finally{withContext(NonCancellable+Dispatchers.IO){file?.parentFile?.deleteRecursively()}}
+            }
+        }
+    }
+    // Restore a staged conflict after Activity recreation. Never persist its password.
+    LaunchedEffect(conflictUri,conflict,busy,passwordUri,locked){
+        val retry=conflictUri
+        if(retry!=null&&conflict==null&&!busy&&passwordUri==null&&!locked){
+            conflictUri=null
+            importUri(retry)
+        }
+    }
+    // With an active document, retain new arrivals until the user explicitly imports them.
+    // In particular, a new intent must not discard a signature or editor modal.
+    LaunchedEffect(incomingUri,busy,passwordUri,conflict,conflictUri,session,locked,chooseProperty,newLeaseProperty){
+        if(incomingUri!=null&&!busy&&!locked&&session==null&&passwordUri==null&&conflict==null&&
+            conflictUri==null&&!chooseProperty&&newLeaseProperty==null)importUri(incomingUri)
+    }
     DisposableEffect(Unit){onDispose{session?.close();conflict?.incoming?.close()}}
     BackHandler(enabled=busy||session!=null){if(!busy)closeCurrent()}
     fun dismissConflict(){conflict?.incoming?.close();conflict=null;conflictUri?.let(::consume);conflictUri=null}
-    val locked=LocalProtectionLocked.current
     if(!locked)conflict?.let{c->
         AlertDialog(onDismissRequest={if(!busy)dismissConflict()},title={Text(l.s(R.string.exchange_conflict))},
             text={Text(l.s(R.string.exchange_conflict_note)+"\n"+c.existing.joinToString("\n"){l.s(R.string.revision_number,it.revision)+" · "+it.hash.take(12)})},
@@ -250,15 +335,59 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             }
         },confirmButton={},dismissButton={TextButton(onClick={exportChoice=null}){Text(l.s(R.string.cancel))}})
     }
-    if(!locked&&chooseProperty)LeasePropertyPicker(l,properties,{chooseProperty=false}){p->chooseProperty=false;newLeaseProperty=p}
-    if(!locked)newLeaseProperty?.let{p->LeaseEditor(l,LeaseTerms.from(p),{newLeaseProperty=null}){terms->
-        newLeaseProperty=null
-        runWork{open(withContext(Dispatchers.IO){store.createLease(p,terms,entitlement,photos)});refresh()}
-    }}
+    if(!locked&&chooseProperty)LeasePropertyPicker(l,properties,{chooseProperty=false}){p->chooseProperty=false;error=false;newLeaseProperty=p}
+    if(!locked)newLeaseProperty?.let{p->
+        val key="new-lease:"+p.id
+        leaseEditors.SaveableStateProvider(key){
+            fun close(){newLeaseProperty=null;leaseEditors.removeState(key)}
+            LeaseEditor(l,LeaseTerms.from(p),::close,entitlement.permits(Feature.LEASE_BUILDER),busy,
+                l.leaseHeader(p.name,p.address,p.owner,p.tenant),error){terms->
+                runWork{
+                    val id=withContext(Dispatchers.IO){store.createLease(p,terms,entitlement,photos)}
+                    close();open(id);refresh()
+                }
+            }
+        }
+    }
+    // Outside key(stamp): reopening the same revision after rotation must
+    // restore its unsaved text, but a different revision must never inherit it.
+    val editSession=session
+    val currentEditKey=editSession?.let{s->slot?.let{"edit-lease:$it:${s.hash}"}}
+    LaunchedEffect(currentEditKey,busy){
+        if(!busy&&currentEditKey!=null&&editingLeaseKey!=null&&editingLeaseKey!=currentEditKey){
+            editingLeaseKey?.let(leaseEditors::removeState);editingLeaseKey=null
+        }
+    }
+    if(!locked&&editSession!=null&&currentEditKey!=null&&editingLeaseKey==currentEditKey){
+        editSession.lease?.let{terms->
+            leaseEditors.SaveableStateProvider(currentEditKey){
+                val i=editSession.current.inspection
+                fun close(){editingLeaseKey=null;leaseEditors.removeState(currentEditKey)}
+                LeaseEditor(l,terms,::close,editSession.editable&&entitlement.permits(Feature.LEASE_BUILDER),busy,
+                    l.leaseHeader(i.propertyName,i.address,i.owner,i.tenant),error){value->
+                    mutate(onSuccess=::close){copy->
+                        if(copy.hash!=editSession.hash)throw StaleSavedCopy()
+                        copy.putLease(value,entitlement)
+                    }
+                }
+            }
+        }
+    }
     Column(Modifier.fillMaxSize()){
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         if(error)Text(l.s(R.string.exchange_error),color=MaterialTheme.colorScheme.error)
         val s=session
+        if(!locked&&incomingUri!=null&&s!=null&&!busy&&passwordUri==null&&conflict==null&&conflictUri==null){
+            Card(Modifier.fillMaxWidth()){
+                Column(Modifier.padding(12.dp)){
+                    Text(l.s(R.string.exchange_open_received))
+                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        TextButton(onClick={importUri(incomingUri)}){Text(l.s(R.string.exchange_import))}
+                        TextButton(onClick={consume(incomingUri)}){Text(l.s(R.string.cancel))}
+                    }
+                }
+            }
+        }
         if(s==null){
             if(leaseMode){
                 if(entitlement.permits(Feature.LEASE_BUILDER)){
@@ -275,8 +404,14 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             }
         }else key(stamp){
             var adding by remember{mutableStateOf(false)}
-            var signing by remember{mutableStateOf<String?>(null)}
-            var rejecting by remember{mutableStateOf<String?>(null)}
+            var reviewing by remember{mutableStateOf<String?>(null)}
+            var signing by remember{mutableStateOf<ReviewStamp?>(null)}
+            var rejecting by remember{mutableStateOf<ReviewStamp?>(null)}
+            // Preserve only attachment handoff progress for this exact session/party.
+            // Returning from an external viewer can trigger biometric relock.
+            // The acknowledgement and any drawn signature must be entered again.
+            val openedAttachments=remember(s,reviewing){mutableStateListOf<Int>()}
+            LaunchedEffect(locked){if(locked){signing=null;rejecting=null}}
             var editing by remember{mutableStateOf<Item?>(null)}
             var editingRecord by remember{mutableStateOf<HandoverRecord?>(null)}
             var editingPhoto by remember{mutableStateOf<Photo?>(null)}
@@ -284,7 +419,6 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             var roomAction by remember{mutableStateOf<Pair<String,InspectionRoom?>?>(null)}
             var addingItem by remember{mutableStateOf<String?>(null)}
             var removal by remember{mutableStateOf<Pair<Int,(PortableSession)->Unit>?>(null)}
-            var editingLease by remember{mutableStateOf(false)}
             val current=s.current
             val lease=s.lease
             val mayEdit=s.editable&&(lease==null||entitlement.permits(Feature.LEASE_BUILDER))
@@ -307,9 +441,9 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     integrity?.let{Text(l.s(if(it)R.string.document_integrity_ok else R.string.document_integrity_failed),color=if(it)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)}
                 }
                 if(lease!=null)item{
-                    Text(current.inspection.address,style=MaterialTheme.typography.titleMedium)
+                    l.leaseHeader(current.inspection.propertyName,current.inspection.address,current.inspection.owner,current.inspection.tenant).filter{it.second.isNotBlank()}.forEach{(field,value)->Text(field,style=MaterialTheme.typography.labelMedium);Text(value)}
                     l.leaseLines(lease).forEach{(field,value)->Text(field,style=MaterialTheme.typography.labelMedium);Text(value);Spacer(Modifier.height(6.dp))}
-                    if(mayEdit)OutlinedButton(enabled=!busy,onClick={editingLease=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.edit))}
+                    if(mayEdit)OutlinedButton(enabled=!busy,onClick={error=false;editingLeaseKey=currentEditKey},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.edit))}
                 }
                 item{
                     Text(l.s(R.string.exchange_participants),style=MaterialTheme.typography.titleLarge)
@@ -322,11 +456,11 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     val pid=p.id("id");val decision=s.decision(pid)
                     Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){
                         Text(p.text("name")+" · "+l.partyRole(p),style=MaterialTheme.typography.titleMedium)
-                        Text(when(decision?.text("decision")){"SIGN"->l.s(R.string.exchange_signed);"REJECT"->l.s(R.string.exchange_rejected);else->l.s(R.string.exchange_waiting)})
-                        decision?.let{d->Text(d.text("at"));if(d.text("decision")=="SIGN"){Text(l.s(R.string.exchange_ack));PortableImage(s.file(d.text("path")),100)}else Text(d.text("reason"))}
+                        Text(when(decision?.text("decision")){"SIGN"->l.s(R.string.exchange_copy_signed)+" "+p.text("name");"REJECT"->l.s(R.string.exchange_rejected);else->l.s(R.string.exchange_waiting)})
+                        decision?.let{d->Text(d.text("at"));if(d.text("decision")=="SIGN"){Text(l.s(R.string.exchange_ack));PortableImage(l,s.file(d.text("path")),100)}else Text(d.text("reason"))}
                         if(mayEdit)TextButton(enabled=!busy,onClick={mutate{it.removeParty(pid)}}){Text(l.s(R.string.delete))}
                         if(s.canDecide(pid)){
-                            Row{Button(enabled=!busy,onClick={signing=pid}){Text(l.s(R.string.sign))};TextButton(enabled=!busy,onClick={rejecting=pid}){Text(l.s(R.string.exchange_reject))}}
+                            Row{Button(enabled=!busy&&integrity==true,onClick={reviewing=pid}){Text(l.s(R.string.sign))};TextButton(enabled=!busy&&integrity==true,onClick={runCatching{s.reviewStamp(pid)}.onSuccess{rejecting=it}.onFailure{error=true}}){Text(l.s(R.string.exchange_reject))}}
                         }
                         if(s.devicePolicy&&s.ready&&!s.closed&&s.status!=DocumentStatus.REJECTED&&decision==null){
                             OutlinedButton(enabled=!busy,onClick={export("share",pid)},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_send_to))}
@@ -335,6 +469,9 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                 }
                 if(mayEdit)item{
                     OutlinedButton(enabled=!busy,onClick={adding=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_add_party))}
+                }
+                if(s.editable)item{
+                    if(lease!=null&&!mayEdit)Text(l.s(R.string.premium),style=MaterialTheme.typography.bodySmall)
                     Button(enabled=!busy&&s.canPrepare,onClick={confirmation="ready"},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_ready))}
                     if(lease!=null&&!s.canPrepare)Text(l.s(R.string.lease_required),style=MaterialTheme.typography.bodySmall)
                 }
@@ -373,8 +510,8 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     }
                     if(reports.isNotEmpty())Text(l.s(R.string.exchange_enclosed_pdf),style=MaterialTheme.typography.bodySmall)
                     reports.forEach{f->TextButton(enabled=!busy,onClick={runWork{
-                        incomingPdf=withContext(Dispatchers.IO){ReportFiles.copyReceived(File(ctx.filesDir,"reports"),current.inspection,f)}
-                    }}){Text(ReportFiles.name(current.inspection))}}
+                        incomingPdf=withContext(Dispatchers.IO){ReportFiles.copyReceived(File(ctx.filesDir,"reports"),current.inspection.copy(observedDate=current.inspection.portableDate()),f)}
+                    }}){Text(ReportFiles.name(current.inspection.copy(observedDate=current.inspection.portableDate())))}}
                     (pdf?:incomingPdf)?.let{PdfViewer(l,it)}
                 }
                 item{
@@ -382,18 +519,16 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     s.document.getJSONArray("attachments").objects().forEachIndexed{index,a->
                         Text(a.optString("name",a.text("path")))
                         OutlinedButton(enabled=!busy,onClick={runWork{
-                            val file=withContext(Dispatchers.IO){store.attachmentCopy(s,a)}
-                            val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".files",file)
-                            ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_VIEW).apply{setDataAndType(uri,a.optString("mimeType","application/octet-stream"));addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},l.s(R.string.documents)))
+                            openAttachment(s,a)
                         }}){Text(l.s(R.string.documents))}
                         if(mayEdit)TextButton(enabled=!busy,onClick={removal=R.string.document_delete to {draft:PortableSession->draft.removeAttachment(index)}}){Text(l.s(R.string.delete))}
                     }
                     if(mayEdit)OutlinedButton(enabled=!busy,onClick={attachmentLauncher.launch(arrayOf("*/*"))},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.documents)+" +")}
-                    s.document.getJSONArray("annotations").objects().filterNot{it.has("photoId")}.forEach{a->PortableImage(s.file(a.text("path")),200)}
+                    s.document.getJSONArray("annotations").objects().filterNot{it.has("photoId")}.forEach{a->PortableImage(l,s.file(a.text("path")),200)}
                 }
                 if(lease==null){
                 item{Text(l.s(R.string.exchange_content),style=MaterialTheme.typography.titleLarge);Text(current.inspection.address);Text(l.kind(current.inspection.kind))
-                    val date=current.inspection.observedDate.ifBlank{DateOnly.fromTimestamp(current.inspection.createdAt)}
+                    val date=current.inspection.portableDate()
                     if(s.editable)DateField(l,R.string.inspection_date,date,enabled=!busy,allowClear=false){value->mutate{it.setInspectionDate(value)}}
                     else Text(l.s(R.string.inspection_date)+": "+l.dateOnly(date))
                 }
@@ -464,15 +599,19 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                 }
                 }
             }
-            if(editingLease&&lease!=null)LeaseEditor(l,lease,{editingLease=false}){value->editingLease=false;mutate{it.putLease(value,entitlement)}}
             editingRecord?.let{r->RecordDialog(l,r,photos,r.valueCurrency,{editingRecord=null}){value->editingRecord=null;mutate{it.putRecord(value)}}}
             editingPhoto?.let{p->PhotoEditor(l,s.file(p.original),p.marks,{editingPhoto=null}){marks->editingPhoto=null;mutate{it.annotatePhoto(p.id,marks)}}}
-            if(adding)PartyDialog(l,{adding=false}){name,role,custom->adding=false;mutate{it.addParty(name,role,custom)}}
-            signing?.let{id->SigningDialog(l,s.party(id),{signing=null}){strokes->signing=null;mutate{it.sign(id,strokes,true)}}}
-            rejecting?.let{id->
+            if(adding)PartyDialog(l,{adding=false},mayEdit){name,role,custom->adding=false;mutate{it.addParty(name,role,custom)}}
+            if(!locked)reviewing?.let{id->SigningReviewDialog(l,s,id,{reviewing=null},openedAttachments,{a->openAttachment(s,a)}){stamp->
+                reviewing=null;signing=stamp
+            }}
+            if(!locked)signing?.let{review->SigningDialog(l,s.party(review.participantId),{signing=null}){strokes->
+                signing=null;mutate(material=false){it.requireReview(review);it.sign(review.participantId,strokes,true)}
+            }}
+            if(!locked)rejecting?.let{review->
                 var reason by remember{mutableStateOf("")}
-                AlertDialog(onDismissRequest={rejecting=null},title={Text(l.s(R.string.exchange_reject))},text={OutlinedTextField(reason,{reason=it},label={Text(l.s(R.string.comment))})},
-                    confirmButton={TextButton(enabled=reason.isNotBlank(),onClick={rejecting=null;mutate{it.reject(id,reason)}}){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={rejecting=null}){Text(l.s(R.string.cancel))}})
+                AlertDialog(onDismissRequest={rejecting=null},title={Text(l.s(R.string.exchange_reject))},text={OutlinedTextField(reason,{reason=it.take(10000)},label={Text(l.s(R.string.comment))})},
+                    confirmButton={TextButton(enabled=reason.isNotBlank(),onClick={rejecting=null;mutate(material=false){it.requireReview(review);it.reject(review.participantId,reason)}}){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={rejecting=null}){Text(l.s(R.string.cancel))}})
             }
             editing?.let{item->PortableItemDialog(l,item,{editing=null}){value->editing=null;mutate{it.editItem(value)}}}
             roomAction?.let{(action,room)->DraftRoomDialog(l,action,room,{roomAction=null}){kind,name->
@@ -489,13 +628,13 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     dismissButton={TextButton(onClick={addingItem=null}){Text(l.s(R.string.cancel))}})
             }
             removal?.let{(msg,action)->AlertDialog(onDismissRequest={removal=null},text={Text(l.s(msg))},
-                confirmButton={TextButton(onClick={removal=null;mutate(action)}){Text(l.s(R.string.delete))}},
+                confirmButton={TextButton(enabled=mayEdit,onClick={removal=null;mutate(block=action)}){Text(l.s(R.string.delete))}},
                 dismissButton={TextButton(onClick={removal=null}){Text(l.s(R.string.cancel))}})}
             confirmation?.let{action->
                 AlertDialog(onDismissRequest={confirmation=null},text={Text(l.s(if(action=="ready")R.string.exchange_lock else if(action=="revision")R.string.revision_warning else R.string.exchange_confirm_status))},
-                    confirmButton={TextButton(onClick={
+                    confirmButton={TextButton(enabled=action!="revision"||lease==null||entitlement.permits(Feature.LEASE_BUILDER),onClick={
                         confirmation=null
-                        when(action){"ready"->mutate{it.prepare()};"revision"->runWork{open(withContext(Dispatchers.IO){store.newRevision(requireNotNull(slot))});refresh()};else->mutate{it.setLifecycle(action)}}
+                        when(action){"ready"->mutate(material=false){it.prepare()};"revision"->runWork{open(withContext(Dispatchers.IO){store.newRevision(requireNotNull(slot),entitlement)});refresh()};else->mutate(material=false){it.setLifecycle(action)}}
                     }){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={confirmation=null}){Text(l.s(R.string.cancel))}})
             }
         }
@@ -537,29 +676,33 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         }
     }
 }
-@Composable private fun PortablePhoto(l:Labels,s:PortableSession,p:Photo,height:Int){
+@Composable internal fun PortablePhoto(l:Labels,s:PortableSession,p:Photo,height:Int){
     var zoom by remember(p.id){mutableStateOf(false)}
-    Box(Modifier.clickable{zoom=true}){PortableImage(s.file(p.annotation?:p.original),height)}
+    Box(Modifier.clickable{zoom=true}){PortableImage(l,s.file(p.annotation?:p.original),height)}
     if(p.annotation!=null)Text(l.s(R.string.mark_annotated),style=MaterialTheme.typography.labelSmall)
     if(zoom)PhotoZoom(l,s.file(p.original),p.annotation?.let(s::file)){zoom=false}
 }
-@Composable private fun PortableImage(file:File,height:Int){
-    val bitmap by produceState<Bitmap?>(null,file){value=withContext(Dispatchers.IO){runCatching{
-        MarkRenderer.oriented(file,1200)
-    }.getOrNull()}}
-    bitmap?.let{Image(it.asImageBitmap(),null,Modifier.fillMaxWidth().height(height.dp))}
+@Composable internal fun PortableImage(l:Labels,file:File,height:Int){
+    var failed by remember(file){mutableStateOf(false)}
+    val bitmap by produceState<Bitmap?>(null,file){
+        try{value=withContext(Dispatchers.IO){MarkRenderer.oriented(file,1200)}}
+        catch(e:CancellationException){throw e}catch(_:Exception){failed=true}
+    }
+    if(failed)Text(l.s(R.string.exchange_review_failed),color=MaterialTheme.colorScheme.error)
+    else bitmap?.let{Image(it.asImageBitmap(),null,Modifier.fillMaxWidth().height(height.dp))}
+        ?:Box(Modifier.fillMaxWidth().height(height.dp),contentAlignment=Alignment.Center){CircularProgressIndicator()}
 }
 @Composable private fun ExchangeChoice(label:String,values:List<String>,selected:String,display:(String)->String,choose:(String)->Unit){
     var open by remember{mutableStateOf(false)}
     Box{OutlinedButton(onClick={open=true},modifier=Modifier.fillMaxWidth()){Text(label+": "+display(selected))};DropdownMenu(open,{open=false}){values.forEach{v->DropdownMenuItem(text={Text(display(v))},onClick={choose(v);open=false})}}}
 }
-@Composable private fun PartyDialog(l:Labels,dismiss:()->Unit,save:(String,PartyRole,String)->Unit){
+@Composable private fun PartyDialog(l:Labels,dismiss:()->Unit,saveAllowed:Boolean=true,save:(String,PartyRole,String)->Unit){
     var name by remember{mutableStateOf("")};var role by remember{mutableStateOf(PartyRole.OWNER)};var custom by remember{mutableStateOf("")}
     AlertDialog(onDismissRequest=dismiss,title={Text(l.s(R.string.exchange_add_party))},text={Column{
         OutlinedTextField(name,{name=it},label={Text(l.s(R.string.name))})
         ExchangeChoice(l.s(R.string.role),PartyRole.entries.map{it.name},role.name,{l.roleName(PartyRole.valueOf(it))}){role=PartyRole.valueOf(it)}
         if(role==PartyRole.CUSTOM)OutlinedTextField(custom,{custom=it},label={Text(l.s(R.string.role))})
-    }},confirmButton={TextButton(enabled=name.isNotBlank()&&(role!=PartyRole.CUSTOM||custom.isNotBlank()),onClick={save(name,role,custom)}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick=dismiss){Text(l.s(R.string.cancel))}})
+    }},confirmButton={TextButton(enabled=saveAllowed&&name.isNotBlank()&&(role!=PartyRole.CUSTOM||custom.isNotBlank()),onClick={save(name,role,custom)}){Text(l.s(R.string.save))}},dismissButton={TextButton(onClick=dismiss){Text(l.s(R.string.cancel))}})
 }
 @Composable private fun SigningDialog(l:Labels,p:JSONObject,dismiss:()->Unit,save:(List<List<Point>>)->Unit){
     var ack by remember{mutableStateOf(false)};var strokes by remember{mutableStateOf<List<List<Point>>>(emptyList())}

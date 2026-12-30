@@ -55,7 +55,7 @@ import fi.vladi.rentpdf.data.*
 }
 
 /** Editor values live independently of the source inspection and property. */
-@Composable internal fun TemplateEditor(l:Labels,seed:InspectionTemplate,selectedRoom:String,busy:Boolean,
+@Composable internal fun TemplateEditor(l:Labels,seed:InspectionTemplate,selectedRoom:String,busy:Boolean,allowed:Boolean,
     onRoom:(String)->Unit,onDirty:(Boolean)->Unit,onSave:(InspectionTemplate)->Unit){
     var name by rememberSaveable(seed.id){mutableStateOf(seed.name)}
     var layout by rememberSaveable(seed.id){mutableStateOf(seed.layout)}
@@ -75,6 +75,7 @@ import fi.vladi.rentpdf.data.*
     var creating by remember{mutableStateOf(false)}
     LazyColumn(Modifier.fillMaxSize().testTag("template-editor"),verticalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(vertical=12.dp)){
         item{
+            if(!allowed)Text(l.s(R.string.template_premium))
             OutlinedTextField(name,{name=it.filterNot(Char::isISOControl).take(TemplateCodec.MAX_NAME);onDirty(true)},label={Text(l.s(R.string.name))},singleLine=true,modifier=Modifier.fillMaxWidth().testTag("template-name"))
             Text(l.s(R.string.template_structure_note),style=MaterialTheme.typography.bodySmall)
         }
@@ -94,7 +95,7 @@ import fi.vladi.rentpdf.data.*
         item{
             OutlinedButton(onClick={creating=true},enabled=!busy&&rooms.size<TemplateCodec.MAX_ROOMS&&total+14<=TemplateCodec.MAX_TOTAL_ELEMENTS,modifier=Modifier.fillMaxWidth().testTag("template-room-add")){Text(l.s(R.string.add_room))}
             if(!valid)Text(l.s(R.string.template_required),style=MaterialTheme.typography.bodySmall)
-            Button(onClick={onSave(seed.copy(name=name.trim(),layout=normalized))},enabled=!busy&&valid,modifier=Modifier.fillMaxWidth().testTag("template-save")){Text(l.s(R.string.save))}
+            Button(onClick={onSave(seed.copy(name=name.trim(),layout=normalized))},enabled=!busy&&valid&&allowed,modifier=Modifier.fillMaxWidth().testTag("template-save")){Text(l.s(R.string.save))}
         }
     }
     if(creating){

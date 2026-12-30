@@ -363,4 +363,24 @@
     <string name="lease_terms">Kitos sutartos sąlygos</string>
     <string name="lease_invalid">Patikrinkite datas, sumas ir valiutos kodą.</string>
     <string name="lease_required">Nurodykite pradžios datą, nuomos mokestį, nuomotoją ir nuomininką.</string>
+    <string name="exchange_review_title">Peržiūrėkite prieš pasirašydami</string>
+    <string name="exchange_review_attachments">Atidariau ir peržiūrėjau visus priedus.</string>
+    <string name="exchange_review_failed">Nepavyko parodyti dokumento arba dalies įrodymų. Pasirašyti negalima.</string>
+    <string name="pdf_attachment_package_note">Čia išvardyti priedai. Jų originalūs failai yra .rentpdf pakete.</string>
+    <string name="billing_restore">Atkurti pirkinius</string>
+    <string name="billing_manage">Tvarkyti prenumeratą</string>
+    <string name="billing_subscribe">Prenumeruoti</string>
+    <string name="billing_renewal">Atnaujinama automatiškai. Atšaukti galima „Google Play“.</string>
+    <string name="billing_unavailable">Premium pasiūlymai nepasiekiami. Patikrinkite „Google Play“ ir ryšį, tada atkurkite pirkinius.</string>
+    <string name="billing_pending">Mokėjimas laukia patvirtinimo. Premium bus aktyvuota po patvirtinimo.</string>
+    <string name="billing_offline">Nepavyko patikrinti pirkinių. Prisijunkite prie interneto ir atkurkite pirkinius.</string>
+    <string name="billing_personal_planned">Dar nepasiekiama.</string>
+    <string name="billing_offline_limit">Premium veikia neprisijungus iki %1$d dienų po patikrinimo. Prisijunkite, kad patikrintumėte prieigą.</string>
+    <string name="billing_test_mode">Tik mokėjimų testavimas. Naudokite licencijų testuotojo paskyrą ir bandomąjį „Google Play“ mokėjimo būdą. Atšaukite, jei siūlomas tikras mokėjimas.</string>
+    <string name="help_manual">Naudotojo vadovas</string>
+    <string name="help_disclaimer">Atsakomybės ribojimas</string>
+    <string name="help_disclaimer_heading">Svarbi informacija ir atsakomybės ribojimas</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF yra nuomojamo būsto dokumentavimo priemonė, o ne teisinė konsultacija, profesionali statinio apžiūra ar kvalifikuota patikimumo užtikrinimo paslauga. Ataskaitos, palyginimai ir galimi nuomos sutarčių šablonai nenustato atsakomybės, išskaitų iš užstato ar sutarties teisinio galiojimo. Prieš pasirašydami patikrinkite duomenis, priedus, šalis ir vietos teisės reikalavimus; prireikus kreipkitės į specialistą. Ranka įvesti elektroniniai parašai RentPDF nėra kvalifikuoti elektroniniai parašai; vientisumo patikros nepatvirtina pasirašančiojo tapatybės ar įgaliojimų. Saugokite svarbių dokumentų saugias kopijas ir perduokite jas tik įgaliotiems gavėjams. Šis pranešimas nepanaikina ir neapriboja teisių ar atsakomybės, kurių pagal įstatymą negalima panaikinti ar apriboti.</string>
+    <string name="help_open_site">Skaityti svetainėje</string>
+    <string name="help_link_failed">Nepavyko atidaryti svetainės.</string>
 </resources>

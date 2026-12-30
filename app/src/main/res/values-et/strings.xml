@@ -363,4 +363,24 @@
     <string name="lease_terms">Muud kokkulepitud tingimused</string>
     <string name="lease_invalid">Kontrollige kuupäevi, summasid ja valuutakoodi.</string>
     <string name="lease_required">Lisage alguskuupäev, üür, üürileandja ja üürnik.</string>
+    <string name="exchange_review_title">Kontroll enne allkirjastamist</string>
+    <string name="exchange_review_attachments">Olen avanud ja üle vaadanud kõik manused.</string>
+    <string name="exchange_review_failed">Dokumenti või osa tõenditest ei saanud kuvada. Allkirjastamine ei ole võimalik.</string>
+    <string name="pdf_attachment_package_note">Manused on siin loetletud. Nende algfailid sisalduvad .rentpdf-paketis.</string>
+    <string name="billing_restore">Taasta ostud</string>
+    <string name="billing_manage">Halda tellimust</string>
+    <string name="billing_subscribe">Telli</string>
+    <string name="billing_renewal">Pikeneb automaatselt. Tühista Google Plays.</string>
+    <string name="billing_unavailable">Premiumi pakkumised pole saadaval. Kontrolli Google Playd ja ühendust, seejärel taasta ostud.</string>
+    <string name="billing_pending">Makse ootab kinnitust. Premium aktiveerub pärast kinnitamist.</string>
+    <string name="billing_offline">Oste ei saanud kontrollida. Ühendu internetiga ja taasta ostud.</string>
+    <string name="billing_personal_planned">Pole veel saadaval.</string>
+    <string name="billing_offline_limit">Premium töötab võrguühenduseta kuni %1$d päeva pärast kontrollimist. Juurdepääsu kontrollimiseks loo võrguühendus.</string>
+    <string name="billing_test_mode">Ainult maksete testimiseks. Kasuta litsentsitesti kontot ja Google Play testmakseviisi. Tegeliku makse pakkumisel tühista ost.</string>
+    <string name="help_manual">Kasutusjuhend</string>
+    <string name="help_disclaimer">Vastutuse piirang</string>
+    <string name="help_disclaimer_heading">Oluline teave ja vastutuse piirangud</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF on üüripinna dokumenteerimise vahend, mitte õigusnõustamine, professionaalne ehitise ülevaatus ega kvalifitseeritud usaldusteenus. Aruanded, võrdlused ja võimalikud üürilepingumallid ei määra vastutust, tagatisrahast tehtavaid mahaarvamisi ega lepingu õiguslikku kehtivust. Enne allkirjastamist kontrollige andmeid, lisasid, osapooli ja kohaliku õiguse nõudeid; vajaduse korral pöörduge spetsialisti poole. RentPDF-is käsitsi joonistatud e-allkirjad ei ole kvalifitseeritud e-allkirjad; tervikluse kontroll ei tõenda allkirjastaja isikut ega volitusi. Hoidke tähtsate dokumentide turvalisi koopiaid ja jagage neid ainult õigustatud saajatega. Käesolev teade ei välista ega piira õigusi või vastutust, mida seaduse järgi ei saa välistada ega piirata.</string>
+    <string name="help_open_site">Loe veebilehel</string>
+    <string name="help_link_failed">Veebilehte ei õnnestunud avada.</string>
 </resources>

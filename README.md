@@ -4,7 +4,7 @@ Native Android app by VLADI Mobile Tools & Vision — https://vladi.fi/rentpdf (
 ## 0.5.0 development prototype
 Kotlin, Jetpack Compose, Room, DataStore; Android API 26–36. No server, registration, analytics, ads or internet permission. Debug package `fi.vladi.rentpdf.dev`; public release build deliberately blocked until production requirements are implemented.
 
-Implemented: native PDF export and preview (A4/A3, bilingual labels, comparison photo pairs, local sharing), SHA-256 integrity and available EXIF capture dates, report revisions, handwritten signatures, key/meter/inventory records, multiple properties, configurable room lists, direct start of an inspection even without preconfigured rooms (rooms added in a draft are stored as a property template), inspection snapshots, six inspection types, nine condition statuses, notes and repair metadata, localized calendar date selection for leases, repair deadlines, actual inspection dates and handover records, camera/gallery imports with separately stored originals and optimized previews, pinch zoom and non-destructive photo markup (arrows, ellipses, rectangles, freehand and text), locked completed reports, linked move-out checks with fresh ratings, comparison by stable room/item IDs. All 25 VLADI locales have complete string catalogs for the implemented interface and PDF labels, with independent PDF language selection (Norwegian uses nb). Translations require native-speaker review. Calendar, document import and encrypted local backups are implemented. Optional Android screen-lock protection and encrypted backup sharing to available cloud providers are implemented. Direct Drive API sync, live billing/UMP and full physical-device QA are pending. All core features work offline in free mode; only debug unlocks developer Premium. No real ads or payments.
+Implemented: native PDF export and preview (A4/A3, bilingual labels, comparison photo pairs, local sharing), SHA-256 integrity and available EXIF capture dates, report revisions, handwritten signatures, key/meter/inventory records, multiple properties, configurable room lists, direct start of an inspection even without preconfigured rooms (rooms added in a draft are stored as a property template), inspection snapshots, six inspection types, nine condition statuses, notes and repair metadata, localized calendar date selection for leases, repair deadlines, actual inspection dates and handover records, camera/gallery imports with separately stored originals and optimized previews, pinch zoom and non-destructive photo markup (arrows, ellipses, rectangles, freehand and text), locked completed reports, linked move-out checks with fresh ratings, comparison by stable room/item IDs. All 25 VLADI locales have complete string catalogs for the implemented interface and PDF labels, with independent PDF language selection (Norwegian uses nb). Translations require native-speaker review. Calendar, document import and encrypted local backups are implemented. Optional Android screen-lock protection and encrypted backup sharing to available cloud providers are implemented. Direct Drive API sync, Play Console setup, live purchase/restore QA, UMP and full physical-device QA are pending. All core features work offline in free mode; standard debug builds unlock developer Premium. No real ads or payments have been activated.
 
 ## 0.4.7 PDF presentation
 
@@ -24,7 +24,7 @@ Password-encrypted local backups use the portable [RENTBACK1 format](docs/RENTBA
 
 Free: one active property at a time (archive without deleting history, reactivate when the slot is free), unlimited checks and photos, offline basic PDFs, on-screen comparisons and signing. Personal (€4.99 one-time) is a grant for one specific property, adding extended comparative and bilingual PDF generation. Premium (€2.99/month or €24.99/year, planned 7-day trial) permits unlimited properties and all extended features. Custom templates and Google Drive are planned; encrypted local backup export is implemented for Premium, restore for all. Free signed-file import, signing, sharing and complete final PDF generation are never gated; optional bilingual output follows the plan. Historic PDFs, existing drafts, corrections and evidence are retained on downgrade. The active Free slot is stored separately from app settings, not as a purchase entitlement; legacy installs select one property deterministically. Repository checks restrict new properties and new checks, not completion of existing drafts.
 
-The native plans screen is available from the top bar. All 25 locales include the planned pricing and feature labels. The prototype entitlement provider returns Free for production and Premium for debug via the compile-time BuildConfig flag. No local purchase toggle, Play Billing SDK, real trial, payment, ad SDK or UMP is enabled. Connecting verified purchases, persisting/restoring a Personal grant's property binding and validating offline entitlements are separate pre-release work. Release remains deliberately blocked.
+The native plans screen is available from the top bar. All 25 locales include feature and purchase-status labels. Since 0.7.6, the Android Play Billing adapter is integrated; checkout is disabled unless a valid Play public license key is configured and the development override is off. Actual eligible offer prices and trial terms come from Play. Personal remains a planned tier with no checkout. Production release remains deliberately blocked; see [Premium setup and QA](docs/PREMIUM.md).
 
 ## 0.4.3 usability and PDF names
 
@@ -126,3 +126,238 @@ the shared portable signing/PDF pipeline. Import and signing remain free.
 The format and fixtures are platform-neutral for later Swift/iOS or desktop
 implementations. Device separation is a client-side offline restriction,
 not physical-device attestation. No mandatory registration, ads or live payments.
+
+
+## 0.7.1 — platform-neutral Android exchange foundation
+
+Android remains the only client under active development. The existing
+RENTPDF v1-v3 and RENTBACK v1-v4 formats, application ID and Room schema are
+preserved. New v3 imports validate a closed supported field schema and exact
+scalar types before presenting content to a signer, so a later client cannot
+add undisplayed material terms without a supported new version. Merges
+require the same wire version; imports cannot contradict a previously bound
+local signing role. Names distinguish the document and participant with
+opaque short codes. Password-protected exports avoid address/person/custom
+role in the filename while preserving generic role and status.
+
+Independent fixtures and tests verify canonical bytes, archive integrity,
+decision conflicts, unknown signed fields, encrypted .rentpdf and the
+multi-frame .rentbackup format on Windows, macOS and Linux. Native iOS,
+desktop and optional web implementation are deferred. See the
+[cross-platform contract and acceptance plan](docs/CROSS-PLATFORM.md).
+Physical cross-OS app signing has not yet been tested. No server, production
+release, billing, ads, or database migration are introduced.
+
+## 0.7.2 — signing review and device-test coverage
+
+Before drawing a signature, the recipient opens a read-only review of the
+document, full inspection snapshots (including both sides of a comparison),
+available original/annotated evidence, lease fields, other parties' decisions
+and attachments. Evidence images must decode successfully. Attachments are
+handed to an Android viewer and the user confirms review; this is not proof
+the external file was actually read. The final signature still requires its
+own acknowledgement. Immediately before saving a decision, the client
+checks the reviewed document ID, version, revision, content digest, decisions
+and addressed participant against the validated saved package. A changed
+copy must be reviewed again. Legacy missing inspection dates are presented
+using the UTC creation date without changing signed bytes.
+
+No wire format or database migration, no new platform client. Device tests
+now also run for pull requests on API 26 and 36.
+
+## 0.7.3 — multi-participant return and merge safety
+
+The Android store serializes import/commit operations inside the app process,
+compares each edited copy against the exact saved archive version it came
+from, and refuses a stale replacement before touching the saved archive.
+The screen reloads after a stale save/review. Decisions are never silently
+replaced by older copies. Imports staged for a conflict choice cannot claim
+a local signing role merely by being opened.
+
+A generic export of an unsigned directed invitation preserves the intended
+participant and role-specific filename. The name and bytes are generated
+from the same validated snapshot. An unbound installation adopts a directed
+invitation when merging into an unaddressed copy; differently addressed
+invitations conflict rather than silently switching roles. A bound
+installation keeps its local role, and does not adopt another target.
+Explicitly retained siblings are selected only by an unambiguous exact
+revision/content and directed recipient; an ambiguous return is kept separate
+only with user approval. Existing wire versions and the database are unchanged.
+
+New Android integration tests use three isolated stores and simulated
+installation bindings to exercise encrypted invitations, parallel and
+duplicate returns, refusal, final PDF generation, stale save rejection,
+concurrent imports, recipient conflicts and revision preservation.
+
+## 0.7.4 — signed PDF completeness and recovery checks
+
+Fixes a concurrent directory-initialization race identified by the API 26
+multi-participant test. Directory creation now tolerates another store
+creating the same directory first (and still fails if the directory does
+not exist). Android API 36 passed the entire 0.7.3 device suite.
+
+Signed comparative PDFs include both room/item/record labels, complete
+room lists including empty rooms, and the original plus annotated evidence
+under matching photo references. Historical unlinked annotated images
+are rendered on separate pages. A signed snapshot is not described as an
+unsigned draft. Completion uses the decision instant in UTC. Attachment
+names are listed, explicitly noting original files reside in the .rentpdf
+package. The lease summary includes the frozen owner/tenant fields as
+well as the signers. Signatures, original photo bytes, document hashes and
+wire formats are unchanged.
+
+New PDF output is written to a temporary file and synced before publishing
+the final filename; interrupted output is not listed as a report. Encrypted
+backup creation and restore independently validate nested .rentpdf packages
+without claiming any signing role; corrupt nested content fails before
+restore changes existing data. The backup format remains unchanged.
+These measures do not guarantee recovery from loss of the device or
+physical storage failure; keep an independent encrypted backup.
+
+CI extracts a synthetic signed comparison from Android instrumentation and
+checks actual PDF text for both sides, evidence sections, attachment and
+signer names. Physical device and future-platform app tests remain pending.
+
+## 0.7.5 — safe incoming document queue
+
+Android accepts content-URI invitations and signed returns through View,
+Send and Send Multiple, including share providers using ClipData. Up to
+32 distinct pending references are retained across Activity recreation;
+invalid or overflowing batches are rejected with an error. Consuming a
+reference never removes a different pending document, even during relock.
+An arrival while another document is open requires an explicit import or
+dismissal; the incoming file cannot automatically replace an active
+editor or signature review. Staged conflicts are re-imported after
+Activity recreation, without retaining passwords.
+
+These are temporary operating-system URI grants, not an inbox or durable
+copy; if the provider revokes access, reopen the original file. Only the
+specific RentPDF MIME type is registered; files with generic MIME types
+can still be picked manually. The package and backup format are unchanged.
+
+
+## 0.7.6 — Premium billing boundary
+
+Google Play Billing integration, localized store-driven offers, restore and
+subscription management, signed purchase validation, pending/suspended
+purchase handling, and device-local encrypted offline proof. The first
+online check that no longer returns an active verified subscription
+returns the editor to Free without deleting data. Signing and final
+signed PDF export remain free. The local offline allowance is up to
+seven days from the last successful online client query; exact server
+subscription expiry is not available in a signed client receipt.
+No trial is fabricated locally and no production payment has been
+activated. Prices and trial availability are determined by Play.
+The Personal property-bound purchase is deferred. Platform billing
+credentials never enter portable documents or backups. The device test
+for signed PDF evidence now has an explicit Unit return so JUnit can
+execute it. See [PREMIUM.md](docs/PREMIUM.md) for console and QA requirements.
+
+
+## 0.7.7 — isolated billing QA and encrypted proof tests
+
+An opt-in debug-signed Billing QA variant uses the production package
+for Play license testing, but never grants developer Premium. It has a
+distinct label and checkout warning; standard .dev remains unchanged.
+The build requires a valid public licensing key. CI validates this
+variant using a fictional public key and discards the resulting APK.
+Adds actual Android SDK Purchase and Keystore cache checks for incorrect
+package/product, pending receipt, altered signature, cache tampering,
+expiry and clearing. Manual restore clears prior checkout errors before
+the ownership check. No Play Console changes, no live payments, and no
+document/backup wire change. See [Premium QA](docs/PREMIUM.md).
+
+
+## 0.7.8 — safe Free/Premium transitions
+
+Keep in-progress template text and explicit inspection selections during
+downgrade and restoration. Block new premium saves, prevent late dialog
+saves on archived properties, and allow existing valid leases to be
+prepared and signed without a subscription. Gate new lease revisions and
+material lease changes. Preserve existing inspection history, exported
+PDFs, attachments and signatures. Added Compose transition tests and
+extended lease signing regression coverage. No changes to portable or
+backup schemas, store configuration, or production billing.
+
+
+## 0.7.9 — user guide and liability information in Settings
+
+Settings now offers all users a localized link to the public manual at
+`https://vladi.fi/rentpdf/manual/<language>/` and an offline liability notice.
+The notice reproduces the published `#usage-disclaimer` section from the
+website's `rentpdf/manual/<language>/index.html` files in
+`vladvastsenko/noviproba`, with a direct link to the current online version.
+All 25 interface languages are supported; unrecognized languages use English.
+Opening web pages is external and requires a browser and connectivity,
+but the local disclaimer has no network or Premium requirement.
+No account, inspection, or property information is included in these links.
+The website's manual still identifies Android 0.6.2; its editorial update
+is independent of the app settings changes.
+
+
+## 0.7.10 — verified backup delivery and migration regression
+
+Complete and validate a private encrypted archive before launching the
+system save picker or writing to a selected provider folder. Retain only
+the encrypted cache filename while the picker is active (including
+activity recreation), not the password. Refuse nonempty destinations,
+read back the new file and compare length plus SHA-256 before reporting
+success. Providers that do not allow read-back verification cannot report
+a verified save; a share target remains outside the application's control.
+Expired encrypted staging files are removed from the cache.
+
+Tests simulate silent truncation, changed bytes, appended data, inaccessible
+destination and attempted overwrite. The expanded restore regression
+transfers real images (including an annotation), a handover inventory photo,
+legacy signature data, completed inspection, calendar event and PDFs between
+isolated databases, checks file hashes, reopens a PDF, and checks repeated
+or conflicting imports. Signed exchange packages retain their original
+bytes in the separate nested-package regression. RENTBACK v1-v4 and
+RENTPDF v1-v3 are unchanged. Purchase grants, identity bindings, private
+security settings and provider permissions remain device-specific.
+
+
+## 0.7.11 — lease editor and verified signing-file delivery
+
+Keep the selected property snapshot and unsaved (including temporarily
+invalid) lease fields through activity recreation or a temporary protection
+gate. An existing editor is scoped to the saved slot and content hash; it
+cannot apply a stale draft to another revision. Keep terms open after a
+failed save. Show the frozen property and named contractual parties while
+editing and reviewing the lease, separately from the list of signers.
+The property itself is not changed.
+
+Reuse the verified file-delivery routine for saving .rentpdf copies.
+A cancelled or failed save does not mark a document as shared; a successful
+save requires byte-count and SHA-256 read-back. A successful share chooser
+handoff is not proof of receipt. Providers that cannot support read-back
+cannot report a verified save.
+
+New instrumentation checks unsaved and invalid form values after saved-state
+restoration, Premium transitions, encrypted directed invitations exchanged
+by two isolated installations, wrong passwords, one role per installation,
+identical signed terms, repeat imports, retained signed revisions and
+Premium-only revision creation. The synthetic multi-page lease PDF is
+also extracted in CI and checked for all 120 clause markers, named parties,
+amounts, contacts and attachment reference. No legal jurisdiction-specific
+terms are generated, no schema or billing changes, no actual iOS device test.
+
+## 0.7.12 — adaptive Android editing
+
+- Object and room forms retain their IDs and unsaved metadata through saved-instance-state recreation. The current entitlement still controls saving.
+- Settings store only pending field overrides in UI state, including deliberately empty text. Untouched fields continue to follow the current settings repository rather than a stale copy.
+- The main screen respects the keyboard inset; the lease editor centers its content on larger displays, stacks form actions on narrower displays or with larger fonts, and includes the actions in the scrollable form when vertical space is restricted. Full-screen PDF previews respect safe system insets.
+- Instrumentation adds saved-state recreation and adaptive action layout coverage. No changes to the portable format, cryptography, billing, localization resources or database schema.
+
+## 0.7.13 — media commit and verified PDF export
+
+- Inspection images, record images, property images, imported documents and annotations use a single media transaction gate. After an operation acquires the gate it finishes the staged-file/Room commit or rolls back the new file before a cancelled UI observes the result. A queued operation is still cancellable. Media deletion and completion of an inspection also use the gate.
+- Backup export/restore, report generation and the initial creation of a portable inspection coordinate with media mutations. Annotations are synced before their new paths are committed. The existing database and portable file schemas are unchanged.
+- PDF Save uses the same non-overwriting byte count and SHA-256 read-back verification used for portable signing files. The original local PDF is kept; a provider that fails verification produces an error. Generated inspection PDF paths and archive selections survive saved-state recreation when the local PDF/document still exists.
+- Date selection clears text focus and hides the keyboard; repair fields are separate lazy items so the date button is reachable in a short IME-resized viewport (API 36 regression). Instrumentation adds cancellation-after-commit, blocked snapshot, encrypted backup round-trip, and failed foreign-key rollback coverage with real Room databases and test files. This protects screen recreation, not an absolute guarantee against power loss or a faulty external storage provider.
+
+## 0.7.14 — Android compile correction
+
+The media staging helper now returns Unit to its UI callers, and photo annotation commits explicitly retain the nullable String identifying the old unreferenced annotation. This addresses the 0.7.13 Android Kotlin compiler failure without changing the commit/rollback policy or portable schemas.
+
+The full Android navigation test explicitly dismisses the system keyboard and waits for IME insets before scrolling from the comment field to the repair-date selector. This avoids an asynchronous focus-driven scroll during the API 26 IME resize, while continuing to assert the selected date and the persisted comment in Room. No app binary behavior changes.

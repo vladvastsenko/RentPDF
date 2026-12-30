@@ -6,7 +6,7 @@ enum class Plan { FREE, PERSONAL, PREMIUM }
 enum class Feature { CORE, BASIC_PDF, BASIC_COMPARISON, SIGNING, EXTENDED_COMPARISON, BILINGUAL_PDF, TEMPLATES, DRIVE, BACKUPS, LEASE_BUILDER }
 
 /** A grant is supplied by the billing boundary, never by editable app preferences.
- * The current prototype deliberately has no payment provider. */
+ * The platform billing adapter injects verified grants at runtime. */
 data class Entitlement internal constructor(val plan: Plan, val unlockedPropertyId: String? = null) {
     init { require((plan == Plan.PERSONAL) == !unlockedPropertyId.isNullOrBlank()) }
     val premium: Boolean get() = plan == Plan.PREMIUM
@@ -33,7 +33,7 @@ data class Entitlement internal constructor(val plan: Plan, val unlockedProperty
     val adsEnabled: Boolean get() = false // Ads SDK and actual advertising remain disabled.
 }
 
-/** Future Play Billing integration will replace the free provider with verified grants.
+/** Default for isolated tests and non-UI callers; production UI injects the store grant.
  * The debug override is compile-time only, not a local entitlement flag. */
 interface EntitlementProvider { fun current():Entitlement }
 object PrototypeEntitlements : EntitlementProvider {
@@ -45,5 +45,4 @@ object BillingPlan {
     const val MONTHLY_EUR_CENTS = 299
     const val YEARLY_EUR_CENTS = 2499
     const val TRIAL_DAYS = 7
-    const val PAYMENTS_ENABLED = false
 }

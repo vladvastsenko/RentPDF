@@ -363,4 +363,24 @@
     <string name="lease_terms">Інші погоджені умови</string>
     <string name="lease_invalid">Перевірте дати, суми та код валюти.</string>
     <string name="lease_required">Вкажіть дату початку та орендну плату, додайте орендодавця й орендаря.</string>
+    <string name="exchange_review_title">Перевірка перед підписанням</string>
+    <string name="exchange_review_attachments">Я відкрив і переглянув усі вкладення.</string>
+    <string name="exchange_review_failed">Не вдалося відобразити документ або частину матеріалів. Підписання недоступне.</string>
+    <string name="pdf_attachment_package_note">Тут перелічено вкладення. Їхні оригінальні файли містяться в пакеті .rentpdf.</string>
+    <string name="billing_restore">Відновити покупки</string>
+    <string name="billing_manage">Керування підпискою</string>
+    <string name="billing_subscribe">Підписатися</string>
+    <string name="billing_renewal">Автоматичне поновлення. Скасувати можна в Google Play.</string>
+    <string name="billing_unavailable">Пропозиції Premium недоступні. Перевірте Google Play і з’єднання, потім відновіть покупки.</string>
+    <string name="billing_pending">Платіж очікує підтвердження. Premium активується після підтвердження.</string>
+    <string name="billing_offline">Не вдалося перевірити покупки. Підключіться до інтернету та відновіть покупки.</string>
+    <string name="billing_personal_planned">Поки недоступно.</string>
+    <string name="billing_offline_limit">Premium працює без інтернету до %1$d днів після перевірки. Підключіться до інтернету для перевірки доступу.</string>
+    <string name="billing_test_mode">Лише тестування покупок. Використовуйте акаунт тестувальника ліцензій і тестовий спосіб оплати Google Play. Скасуйте покупку, якщо пропонується справжня оплата.</string>
+    <string name="help_manual">Посібник користувача</string>
+    <string name="help_disclaimer">Обмеження відповідальності</string>
+    <string name="help_disclaimer_heading">Важлива інформація та обмеження відповідальності</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF є засобом документування стану орендованого житла, а не юридичною консультацією, професійним технічним оглядом або кваліфікованою довірчою послугою. Звіти, порівняння та будь-які шаблони договорів оренди не визначають відповідальність, утримання із застави чи юридичну чинність угоди. Перед підписанням перевірте дані, додатки, сторони та вимоги місцевого законодавства; за потреби зверніться до фахівця. Рукописні електронні підписи в RentPDF не є кваліфікованими електронними підписами; перевірка цілісності не підтверджує особу або повноваження підписанта. Зберігайте захищені копії важливих документів і передавайте їх лише уповноваженим одержувачам. Це застереження не виключає та не обмежує права або відповідальність, які за законом не можуть бути виключені чи обмежені.</string>
+    <string name="help_open_site">Читати на сайті</string>
+    <string name="help_link_failed">Не вдалося відкрити сайт.</string>
 </resources>

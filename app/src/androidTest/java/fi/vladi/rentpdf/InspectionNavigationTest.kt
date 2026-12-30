@@ -3,6 +3,9 @@ package fi.vladi.rentpdf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.platform.app.InstrumentationRegistry
 import fi.vladi.rentpdf.data.*
 import kotlinx.coroutines.flow.first
@@ -18,8 +21,13 @@ import org.junit.runner.RunWith
 class InspectionNavigationTest {
     @get:Rule val ui=createAndroidComposeRule<MainActivity>()
     private fun waitFor(tag:String){
-        ui.waitUntil(timeoutMillis=20000){
-            runCatching{ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}.getOrDefault(false)
+        try{
+            ui.waitUntil(timeoutMillis=20000){
+                runCatching{ui.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()}.getOrDefault(false)
+            }
+        }catch(e:ComposeTimeoutException){
+            runCatching{ui.onRoot(useUnmergedTree=true).printToLog("NavigationTimeout")}
+            throw AssertionError("Timed out waiting for $tag",e)
         }
     }
     private fun tap(tag:String){
@@ -29,6 +37,7 @@ class InspectionNavigationTest {
     }
     private fun chooseDate(tag:String,day:Int,scroll:Boolean=true){
         if(scroll)ui.onNodeWithTag(tag).performScrollTo()
+        ui.onNodeWithTag(tag).assertIsDisplayed()
         tap(tag)
         waitFor("calendar-picker")
         // Material3 exposes the complete spoken date as semantic Text on the day button.
@@ -75,6 +84,10 @@ class InspectionNavigationTest {
         tap("home-documents");waitFor("documents-screen");tap("navigate-back")
         ui.onNodeWithTag("home-screen").performScrollToNode(hasTestTag("home-settings"))
         tap("home-settings")
+        waitFor("open-manual")
+        ui.onNodeWithTag("open-manual").performScrollTo().assertIsEnabled()
+        ui.onNodeWithTag("open-disclaimer").performScrollTo()
+        tap("open-disclaimer");waitFor("disclaimer-body");tap("close-disclaimer")
         waitFor("open-pdf-profile")
         ui.onNodeWithTag("open-pdf-profile").performScrollTo()
         tap("open-pdf-profile");waitFor("pdf-profile-screen")
@@ -128,6 +141,21 @@ class InspectionNavigationTest {
         tap("select-condition-GOOD")
         ui.onNodeWithTag("item-screen").performScrollToNode(hasTestTag("item-comment"))
         ui.onNodeWithTag("item-comment").performTextInput("Checked in UI")
+        // A system IME resize/bring-into-view is asynchronous and is not part
+        // of Compose idleness on older Android. Dismiss the keyboard like a
+        // user before scrolling to a distant control; wait for its insets.
+        // DateField itself still clears focus/hides IME when tapped directly.
+        val activity=ui.activity
+        val window=activity.window
+        ui.runOnIdle{
+            WindowCompat.getInsetsController(window,window.decorView).hide(WindowInsetsCompat.Type.ime())
+        }
+        ui.waitUntil(timeoutMillis=10000){
+            ui.runOnIdle{
+                ViewCompat.getRootWindowInsets(window.decorView)?.isVisible(WindowInsetsCompat.Type.ime())==false
+            }
+        }
+        ui.waitForIdle()
         ui.onNodeWithTag("item-screen").performScrollToNode(hasTestTag("repair-due"))
         chooseDate("repair-due",20,false)
         ui.onNodeWithTag("item-screen").performScrollToNode(hasTestTag("save-item"))

@@ -66,6 +66,35 @@ class DeviceSigningTest{
             }
         }finally{listOf(first,second,invitation,conflict).forEach{it.close()}}
     }
+    @Test fun reviewReceiptRequiresSameContentDecisionsAndRecipient(){
+        val s=fixture("v3-owner-signed.rentpdf")
+        val incoming=fixture("v3-tenant-signed.rentpdf")
+        try{
+            s.useDevice(testDevice("review-device"))
+            val witness=s.parties[2].id("id")
+            val reviewed=s.reviewStamp(witness)
+            s.requireReview(reviewed)
+            s.merge(incoming)
+            assertThrows(IllegalStateException::class.java){s.requireReview(reviewed)}
+            val fresh=s.reviewStamp(witness)
+            s.requireReview(fresh)
+            s.directTo(witness)
+            assertThrows(IllegalStateException::class.java){s.requireReview(fresh)}
+            val addressed=s.reviewStamp(witness)
+            s.requireReview(addressed)
+            s.revise();s.prepare()
+            assertThrows(IllegalStateException::class.java){s.requireReview(addressed)}
+        }finally{s.close();incoming.close()}
+    }
+    @Test fun reviewRejectsUndecodableEvidence()=runBlocking{
+        val s=fixture("v3-tenant-invitation.rentpdf")
+        try{
+            s.verifyReviewEvidence()
+            val photo=s.current.allPhotos().first()
+            s.file(photo.original).writeBytes(byteArrayOf(1,2,3))
+            assertTrue(runCatching{s.verifyReviewEvidence()}.isFailure)
+        }finally{s.close()}
+    }
     @Test fun actualAndroidBindingSurvivesReopeningImportsAndRevision(){
         val store=ExchangeStore(ctx)
         val property=Property(name="Device test",address="Example street 5",owner="Owner",tenant="Tenant")
@@ -78,6 +107,12 @@ class DeviceSigningTest{
                 s.prepare();val owner=s.parties.first().id("id");val tenant=s.parties.last().id("id")
                 val l=Labels(localizedContext(ctx,"ru"))
                 assertTrue(l.exchangeName(s,tenant).contains("Арендатор",ignoreCase=true))
+                val encryptedName=l.exchangeName(s,tenant,true)
+                assertTrue(encryptedName.contains("Арендатор",ignoreCase=true))
+                assertFalse(encryptedName.contains(property.address))
+                assertFalse(encryptedName.contains(property.tenant))
+                assertTrue(l.exchangeName(s,tenant).toByteArray(Charsets.UTF_8).size<=200)
+                assertNotEquals(l.exchangeName(s,owner),l.exchangeName(s,tenant))
                 store.save(slot,s)
                 val invite=store.shareCopy(slot,l.exchangeName(s,tenant),tenant)
                 outgoing=invite.parentFile
@@ -102,6 +137,43 @@ class DeviceSigningTest{
             }
         }finally{store.saved(slot).delete();revisionSlot?.let{store.saved(it).delete()};outgoing?.deleteRecursively()}
     }
+    @Test fun importedDecisionCannotClaimAnotherParticipantWithLocalTag(){
+        val store=ExchangeStore(ctx)
+        val p=Property(name="Role test",address="Example 99",owner="Owner",tenant="Tenant")
+        val i=Inspection(propertyId=p.id,kind="MOVE_IN",propertyName=p.name,address=p.address,owner=p.owner,tenant=p.tenant)
+        val slot=store.create(InspectionDetails(i,emptyList(),emptyList(),emptyList()),null,PhotoStore(ctx))
+        try{
+            store.open(slot).useClose{s->
+                s.prepare()
+                val owner=s.parties.first().id("id")
+                val tenant=s.parties.last().id("id")
+                s.sign(owner,ink,true);store.save(slot,s)
+                // A file can be structurally valid but still contradict the local reservation.
+                s.signed.single().put("participantId",tenant)
+                val incoming=ByteArrayOutputStream().also{Container.write(s,it)}.toByteArray()
+                assertThrows(IllegalStateException::class.java){store.import(incoming.inputStream())}
+                store.open(slot).useClose{saved->
+                    assertEquals(owner,saved.signed.single().id("participantId"))
+                    assertFalse(saved.canDecide(tenant))
+                }
+            }
+        }finally{store.saved(slot).delete()}
+    }
+    @Test fun v3RefusesUnknownSignedFieldsEvenWithValidContentHash(){
+        val s=fixture("v3-tenant-invitation.rentpdf")
+        try{
+            val inspection=s.document.getJSONObject("inspection")
+            val item=inspection.getJSONArray("rooms").getJSONObject(0).getJSONArray("items").getJSONObject(0)
+            item.put("futureObligation","Unrecognized signing term")
+            s.rehash()
+            assertEquals(s.hash,s.contentHash())
+            assertThrows(IllegalArgumentException::class.java){Container.validate(s)}
+            item.remove("futureObligation")
+            item.put("comment",10)
+            s.rehash()
+            assertThrows(IllegalArgumentException::class.java){Container.validate(s)}
+        }finally{s.close()}
+    }
     @Test fun leasePremiumCreationFreeSigningAndFinalPdf()=runBlocking{
         val store=ExchangeStore(ctx)
         val p=Property(name="Lease test",address="Example 12",owner="Ada",tenant="Bo")
@@ -115,7 +187,9 @@ class DeviceSigningTest{
                 assertEquals(terms,s.lease);assertTrue(s.canPrepare)
                 assertTrue(store.list().single{it.slot==slot}.isLease)
                 assertThrows(IllegalStateException::class.java){s.putLease(terms.copy(rent="800"),free)}
-                s.putLease(terms.copy(rent="800"),premium);s.prepare()
+                s.putLease(terms.copy(rent="800"),premium);store.save(slot,s)
+                // The paid term was saved before downgrade. Freeze and sign without a paid grant.
+                assertFalse(free.permits(Feature.LEASE_BUILDER));assertTrue(s.canPrepare);s.prepare()
                 assertThrows(IllegalStateException::class.java){s.putLease(terms,premium)}
                 s.sign(s.parties.first().id("id"),ink,true);store.save(slot,s)
                 val remote=clone(s).useDevice(testDevice("ios-simulation"))
@@ -128,6 +202,11 @@ class DeviceSigningTest{
             val reopened=store.open(slot)
             try{
                 assertEquals("800",reopened.lease!!.rent)
+                assertThrows(IllegalStateException::class.java){store.newRevision(slot,free)}
+                val revision=store.newRevision(slot,premium)
+                try{store.open(revision).useClose{next->assertEquals("800",next.lease!!.rent);assertTrue(next.signed.isEmpty())}}
+                finally{store.saved(revision).delete()}
+                assertTrue(reopened.allSigned)
                 val pdf=finalPdf(ctx,reopened,PdfOptions("ru","en"))
                 try{PdfRenderer(ParcelFileDescriptor.open(pdf,ParcelFileDescriptor.MODE_READ_ONLY)).use{assertTrue(it.pageCount>=2)}}
                 finally{pdf.parentFile?.deleteRecursively()}

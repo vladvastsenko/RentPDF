@@ -11,6 +11,7 @@ import fi.vladi.rentpdf.data.RentDatabase
 import fi.vladi.rentpdf.data.newId
 import fi.vladi.rentpdf.documents.DocumentNames
 import fi.vladi.rentpdf.exchange.Canonical
+import fi.vladi.rentpdf.exchange.Container
 import java.io.*
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
@@ -104,6 +105,24 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
         return total to digest.digest().joinToString(""){ "%02x".format(it.toInt() and 255) }
     }
     private fun record(name:String,size:Long,hash:String)=JSONObject().put("path",name).put("size",size).put("sha256",hash)
+    /** Validate without importing or reserving any signer/device identity. */
+    private fun validateNestedExchange(file:File,stage:File){
+        val nested=File(stage,"nested-"+newId()).apply{check(mkdir())}
+        try{file.inputStream().use{Container.extract(it,nested).close()}}
+        finally{nested.deleteRecursively()}
+    }
+    private fun copyBackupFile(name:String,out:OutputStream,stage:File):Pair<Long,String>{
+        val source=path(root,name)
+        if(!name.startsWith("exchange/"))return source.inputStream().use{copy(it,out,maxEntry)}
+        // Validate exactly the bytes to be archived, even if a concurrent
+        // atomic exchange save replaces the original path before backup ends.
+        val frozen=File.createTempFile("exchange-",".rentpdf",stage)
+        try{
+            source.inputStream().use{input->frozen.outputStream().use{copy(input,it,maxEntry)}}
+            validateNestedExchange(frozen,stage)
+            return frozen.inputStream().use{copy(it,out,maxEntry)}
+        }finally{frozen.delete()}
+    }
     private fun validateReferences(tables:JSONObject,entries:Map<String,Pair<Long,String>>){
         val photos=tables.getJSONArray("photos")
         for(i in 0 until photos.length()){
@@ -142,7 +161,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             require(bounds.outMimeType=="image/png"&&bounds.outWidth in 1..1200&&bounds.outHeight in 1..1200)
         }
     }
-    suspend fun export(output:OutputStream,password:String,presentation:BackupPresentation?=null)=withContext(Dispatchers.IO){
+    suspend fun export(output:OutputStream,password:String,presentation:BackupPresentation?=null)=withContext(Dispatchers.IO){MediaTransactions.snapshot{
         val stage=workDir()
         try{
             val data=db.withTransaction{snapshot(db.openHelper.writableDatabase)}
@@ -166,7 +185,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
                 out.putNextEntry(ZipEntry("data.json"));out.write(bytes);out.closeEntry()
                 files.forEach{name->
                     out.putNextEntry(ZipEntry("files/"+name))
-                    val result=path(root,name).inputStream().use{copy(it,out,maxEntry)}
+                    val result=copyBackupFile(name,out,stage)
                     total+=result.first;require(total<=BackupCipher.MAX_BYTES)
                     entries[name]=result;out.closeEntry()
                 }
@@ -179,6 +198,17 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             }
             zip.inputStream().buffered().use{BackupCipher.encrypt(it,output,password)}
         }finally{stage.deleteRecursively()}
+    }}
+    /** A cache-only encrypted staging file can survive a picker/activity recreation
+     * without retaining the password. Never publish a partial export. */
+    internal suspend fun stageExport(directory:File,password:String,presentation:BackupPresentation?=null):File=withContext(Dispatchers.IO){
+        check(directory.isDirectory||directory.mkdirs())
+        val file=File(directory,newId()+".rentbackup");check(file.createNewFile())
+        try{
+            file.outputStream().use{out->export(out,password,presentation);out.fd.sync()}
+            check(file.length()>0)
+            file
+        }catch(t:Throwable){file.delete();throw t}
     }
     private fun extract(zip:File,stage:File):BackupPayload{
         val entries=linkedMapOf<String,Pair<Long,String>>();val seen=mutableSetOf<String>();var total=0L
@@ -192,7 +222,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
                     "manifest.json"->File(stage,"manifest.json").also{manifest=it}
                     else->{require(e.name.startsWith("files/"));path(File(stage,"files"),e.name.removePrefix("files/"))}
                 }
-                check(target.parentFile!!.isDirectory||target.parentFile!!.mkdirs())
+                target.parentFile!!.mkdirs();check(target.parentFile!!.isDirectory)
                 val result=target.outputStream().use{copy(input,it,if(e.name.startsWith("files/pdf-profile/"))16L*1024*1024 else if(e.name.startsWith("files/"))maxEntry else maxJson)}
                 total+=result.first;require(total<=BackupCipher.MAX_BYTES)
                 if(e.name.startsWith("files/"))entries[e.name.removePrefix("files/")]=result
@@ -271,7 +301,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             col in BackupSchema.numbers->v.getAsLong(col)==c.getLong(i)
             else->v.getAsString(col)==c.getString(i)}
     }
-    suspend fun restore(input:InputStream,password:String):RestoreResult=withContext(Dispatchers.IO){
+    suspend fun restore(input:InputStream,password:String):RestoreResult=withContext(Dispatchers.IO){MediaTransactions.snapshot{
         val stage=workDir()
         val created=mutableListOf<File>()
         var committed=false
@@ -279,6 +309,11 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             val zip=File(stage,"payload.zip")
             zip.outputStream().buffered().use{BackupCipher.decrypt(input,it,password)}
             val (tables,entries,presentation)=extract(zip,stage)
+            // The outer checksum is not enough: a nested exchange package can have
+            // a valid backup hash and still be structurally invalid. Validate each
+            // without importing it or claiming a local signing role.
+            for(name in entries.keys.filter{it.startsWith("exchange/")})
+                validateNestedExchange(path(File(stage,"files"),name),stage)
             // Authenticate and validate the entire archive and existing file conflicts before any DB writes.
             entries.forEach{(name,v)->val dest=path(root,name);if(dest.exists()&&(!dest.isFile||dest.length()!=v.first||Canonical.hash(dest)!=v.second))throw BackupConflict()}
             val result=withContext(NonCancellable){val restored=db.withTransaction{
@@ -297,7 +332,7 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
                 entries.forEach{(name,v)->
                     val dest=path(root,name)
                     if(!dest.exists()){
-                        check(dest.parentFile!!.isDirectory||dest.parentFile!!.mkdirs())
+                        dest.parentFile!!.mkdirs();check(dest.parentFile!!.isDirectory)
                         val tmp=File.createTempFile("restore-",".tmp",dest.parentFile)
                         try{
                             path(File(stage,"files"),name).inputStream().use{source->tmp.outputStream().use{out->
@@ -316,5 +351,5 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             if(!committed)created.asReversed().forEach{it.delete()}
             stage.deleteRecursively()
         }
-    }
+    }}
 }

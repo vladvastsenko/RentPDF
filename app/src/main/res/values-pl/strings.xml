@@ -363,4 +363,24 @@
     <string name="lease_terms">Inne uzgodnione warunki</string>
     <string name="lease_invalid">Sprawdź daty, kwoty i kod waluty.</string>
     <string name="lease_required">Podaj datę rozpoczęcia i czynsz oraz dodaj wynajmującego i najemcę.</string>
+    <string name="exchange_review_title">Sprawdź przed podpisaniem</string>
+    <string name="exchange_review_attachments">Wszystkie załączniki zostały przeze mnie otwarte i sprawdzone.</string>
+    <string name="exchange_review_failed">Nie można wyświetlić dokumentu lub części materiałów. Podpisanie jest niedostępne.</string>
+    <string name="pdf_attachment_package_note">Tutaj wymieniono załączniki. Ich oryginalne pliki znajdują się w pakiecie .rentpdf.</string>
+    <string name="billing_restore">Przywróć zakupy</string>
+    <string name="billing_manage">Zarządzaj subskrypcją</string>
+    <string name="billing_subscribe">Subskrybuj</string>
+    <string name="billing_renewal">Automatyczne odnawianie. Anuluj w Google Play.</string>
+    <string name="billing_unavailable">Oferty Premium są niedostępne. Sprawdź Google Play i połączenie, a następnie przywróć zakupy.</string>
+    <string name="billing_pending">Płatność oczekuje na potwierdzenie. Premium aktywuje się po potwierdzeniu.</string>
+    <string name="billing_offline">Nie można zweryfikować zakupów. Połącz się z internetem i przywróć zakupy.</string>
+    <string name="billing_personal_planned">Jeszcze niedostępne.</string>
+    <string name="billing_offline_limit">Premium działa offline do %1$d dni od weryfikacji. Połącz się z internetem, aby zweryfikować dostęp.</string>
+    <string name="billing_test_mode">Tylko test płatności. Użyj konta testera licencji i testowej metody płatności w Google Play. Anuluj, jeśli pojawi się rzeczywista płatność.</string>
+    <string name="help_manual">Instrukcja użytkownika</string>
+    <string name="help_disclaimer">Ograniczenie odpowiedzialności</string>
+    <string name="help_disclaimer_heading">Ważne informacje i ograniczenie odpowiedzialności</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF to narzędzie do dokumentowania wynajmowanych nieruchomości, a nie porada prawna, profesjonalna inspekcja budynku ani kwalifikowana usługa zaufania. Raporty, porównania i ewentualne wzory umów najmu nie rozstrzygają odpowiedzialności, potrąceń z kaucji ani ważności prawnej umowy. Przed podpisaniem sprawdź dane, załączniki, strony i lokalne wymogi prawne; w razie potrzeby skorzystaj z porady specjalisty. Odręczne podpisy elektroniczne w RentPDF nie są kwalifikowanymi podpisami elektronicznymi; kontrola integralności nie potwierdza tożsamości ani uprawnień podpisującego. Przechowuj bezpieczne kopie ważnych dokumentów i udostępniaj je tylko uprawnionym odbiorcom. Niniejsza informacja nie wyłącza ani nie ogranicza praw lub odpowiedzialności, których zgodnie z prawem nie można wyłączyć ani ograniczyć.</string>
+    <string name="help_open_site">Przeczytaj na stronie</string>
+    <string name="help_link_failed">Nie można otworzyć strony.</string>
 </resources>

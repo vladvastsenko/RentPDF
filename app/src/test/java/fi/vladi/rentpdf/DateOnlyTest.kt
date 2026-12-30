@@ -1,6 +1,9 @@
 package fi.vladi.rentpdf
 
 import fi.vladi.rentpdf.data.DateOnly
+import fi.vladi.rentpdf.data.Inspection
+import fi.vladi.rentpdf.data.portableDate
+import java.time.Instant
 import org.junit.Assert.*
 import org.junit.Test
 import java.time.LocalDate
@@ -15,6 +18,18 @@ class DateOnlyTest{
             for(zone in listOf("Pacific/Kiritimati","America/Los_Angeles","Europe/Helsinki")){
                 TimeZone.setDefault(TimeZone.getTimeZone(zone))
                 assertEquals("2028-02-29",DateOnly.fromPickerMillis(DateOnly.toPickerMillis(date)))
+            }
+        }finally{TimeZone.setDefault(old)}
+    }
+    @Test fun oldPortableInspectionDateIsStableAcrossTimeZones(){
+        val value=Inspection(propertyId="property",kind="MOVE_IN",propertyName="Test",address="",owner="",tenant="",
+            createdAt=Instant.parse("2028-02-29T23:45:00Z").toEpochMilli())
+        val old=TimeZone.getDefault()
+        try{
+            for(zone in listOf("Pacific/Kiritimati","America/Los_Angeles","Europe/Helsinki")){
+                TimeZone.setDefault(TimeZone.getTimeZone(zone))
+                assertEquals("2028-02-29",value.portableDate())
+                assertEquals("2028-03-01",value.copy(observedDate="2028-03-01").portableDate())
             }
         }finally{TimeZone.setDefault(old)}
     }

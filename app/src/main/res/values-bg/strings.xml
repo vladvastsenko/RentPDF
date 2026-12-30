@@ -363,4 +363,24 @@
     <string name="lease_terms">Други договорени условия</string>
     <string name="lease_invalid">Проверете датите, сумите и валутния код.</string>
     <string name="lease_required">Посочете начална дата и наем, добавете наемодател и наемател.</string>
+    <string name="exchange_review_title">Преглед преди подписване</string>
+    <string name="exchange_review_attachments">Отворих и прегледах всички приложения.</string>
+    <string name="exchange_review_failed">Документът или част от материалите не могат да бъдат показани. Подписването е недостъпно.</string>
+    <string name="pdf_attachment_package_note">Приложенията са изброени тук. Оригиналните им файлове са включени в пакета .rentpdf.</string>
+    <string name="billing_restore">Възстановяване на покупки</string>
+    <string name="billing_manage">Управление на абонамента</string>
+    <string name="billing_subscribe">Абониране</string>
+    <string name="billing_renewal">Автоматично подновяване. Отказ в Google Play.</string>
+    <string name="billing_unavailable">Офертите за Premium не са налични. Проверете Google Play и връзката, след което възстановете покупките.</string>
+    <string name="billing_pending">Плащането очаква потвърждение. Premium се активира след потвърждение.</string>
+    <string name="billing_offline">Покупките не могат да бъдат проверени. Свържете се с интернет и възстановете покупките.</string>
+    <string name="billing_personal_planned">Все още не е налично.</string>
+    <string name="billing_offline_limit">Premium работи офлайн до %1$d дни след проверката. Свържете се с интернет за проверка на достъпа.</string>
+    <string name="billing_test_mode">Само за тестване на плащания. Използвайте акаунт за тестване на лицензи и тестов начин на плащане в Google Play. Отменете, ако се предлага реално плащане.</string>
+    <string name="help_manual">Ръководство за потребителя</string>
+    <string name="help_disclaimer">Ограничаване на отговорността</string>
+    <string name="help_disclaimer_heading">Важна информация и ограничаване на отговорността</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF е инструмент за документиране на наети жилища, а не правна консултация, професионален технически оглед или квалифицирана удостоверителна услуга. Докладите, сравненията и евентуалните образци на договори за наем не определят отговорност, удръжки от депозита или правната действителност на споразумение. Преди подписване проверете данните, приложенията, страните и местните законови изисквания; при необходимост потърсете специалист. Ръкописните електронни подписи в RentPDF не са квалифицирани електронни подписи; проверката на целостта не удостоверява самоличността или правомощията на подписващия. Съхранявайте сигурни копия на важни документи и ги споделяйте само с упълномощени получатели. Това предупреждение не изключва и не ограничава права или отговорност, които законът не позволява да бъдат изключени или ограничени.</string>
+    <string name="help_open_site">Прочетете на сайта</string>
+    <string name="help_link_failed">Сайтът не можа да бъде отворен.</string>
 </resources>

@@ -35,9 +35,17 @@ class BackupFolder(private val resolver:ContentResolver){
         check(hasWriteAccess(tree)&&source.isFile&&source.length()>0)
         val stamp=ZonedDateTime.now().format(DateTimeFormatter.ofPattern("uuuu-MM-dd_HH-mm-ss",Locale.ROOT))
         val target=requireNotNull(DocumentsContract.createDocument(resolver,document(tree),"application/octet-stream","RentPDF_${stamp}.rentbackup"))
+        var writing=false
         try{
-            requireNotNull(resolver.openOutputStream(target,"w")).use{out->source.inputStream().use{it.copyTo(out)}}
+            BackupDelivery.writeNew(source,{requireNotNull(resolver.openInputStream(target))},{
+                requireNotNull(resolver.openOutputStream(target,"w")).also{writing=true}
+            })
             return target
-        }catch(t:Throwable){runCatching{DocumentsContract.deleteDocument(resolver,target)};throw t}
+        }catch(t:Throwable){
+            // A provider that returned a nonempty or unreadable existing file
+            // was never opened for writing, so do not delete it either.
+            if(writing)runCatching{DocumentsContract.deleteDocument(resolver,target)}
+            throw t
+        }
     }
 }

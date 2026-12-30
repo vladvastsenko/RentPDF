@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -40,8 +41,10 @@ import kotlinx.coroutines.*
     val folderAvailable=folder?.let(folderStore::hasWriteAccess)==true
     var restoreUri by remember{mutableStateOf<Uri?>(null)}
     var pendingPresentation by remember{mutableStateOf<BackupPresentation?>(null)}
-    // Passwords remain only in memory and never enter saved state or settings.
-    var exportPassword by remember{mutableStateOf("")}
+    // Only the name of a complete encrypted cache file survives activity/process
+    // recreation while the system picker is open. Never persist the password.
+    val pendingDirectory=remember{File(ctx.cacheDir,"backup-pending")}
+    var pendingExport by rememberSaveable{mutableStateOf("")}
     fun runWork(block:suspend ()->Unit){
         if(busy)return
         busy=true;onBusyChange(true);failed=false;message=""
@@ -67,18 +70,26 @@ import kotlinx.coroutines.*
         }
     }
     val create=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")){uri->
-        val password=exportPassword;exportPassword=""
-        if(uri!=null&&password.isNotEmpty())runWork{
-            val presentation=BackupPresentation.from(settingsRepo.values.first())
-            withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openOutputStream(uri,"wt")).use{store.export(it,password,presentation)}}
-            message=l.s(R.string.backup_saved)
+        val file=BackupDelivery.pendingFile(pendingDirectory,pendingExport)
+        pendingExport=""
+        if(uri==null){file?.delete()}
+        else if(file==null||!file.isFile){failed=true;message=l.s(R.string.backup_error)}
+        else runWork{
+            try{
+                withContext(Dispatchers.IO){
+                    BackupDelivery.writeNew(file,
+                        {requireNotNull(ctx.contentResolver.openInputStream(uri))},
+                        {requireNotNull(ctx.contentResolver.openOutputStream(uri,"w"))})
+                }
+                message=l.s(R.string.backup_saved)
+            }finally{withContext(NonCancellable+Dispatchers.IO){file.delete()}}
         }
     }
     val open=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->restoreUri=uri}
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical=12.dp).testTag("backup-screen"),verticalArrangement=Arrangement.spacedBy(12.dp)){
         Text(l.s(R.string.backup_intro))
         Text(l.s(R.string.backup_cloud_note),style=MaterialTheme.typography.bodyMedium)
-        Button(enabled=!busy&&entitlement.permits(Feature.BACKUPS),onClick={exportMode="picker";exporting=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.backup_create))}
+        Button(enabled=!busy&&pendingExport.isEmpty()&&entitlement.permits(Feature.BACKUPS),onClick={exportMode="picker";exporting=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.backup_create))}
         if(entitlement.permits(Feature.DRIVE))OutlinedButton(enabled=!busy,onClick={exportMode="share";exporting=true},modifier=Modifier.fillMaxWidth().testTag("backup-share")){Text(l.s(R.string.share)+" / Google Drive")}
         if(entitlement.permits(Feature.DRIVE)){
             Text(l.s(R.string.backup_folder),style=MaterialTheme.typography.titleMedium)
@@ -94,22 +105,20 @@ import kotlinx.coroutines.*
             Text(l.s(R.string.backup_folder_note),style=MaterialTheme.typography.bodySmall)
         }
         if(!entitlement.permits(Feature.BACKUPS))Text(l.s(R.string.premium),color=MaterialTheme.colorScheme.primary)
-        OutlinedButton(enabled=!busy,onClick={open.launch(arrayOf("*/*"))},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.backup_restore))}
+        OutlinedButton(enabled=!busy&&pendingExport.isEmpty(),onClick={try{open.launch(arrayOf("*/*"))}catch(_:Exception){failed=true;message=l.s(R.string.backup_error)}},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.backup_restore))}
         Text(l.s(R.string.backup_merge_note),style=MaterialTheme.typography.bodyMedium)
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         if(message.isNotBlank())Text(message,color=if(failed)MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
     }
     if(exporting)BackupPasswordDialog(l,true,{exporting=false}){password->
         exporting=false
+        if(!entitlement.permits(Feature.BACKUPS)){failed=true;message=l.s(R.string.premium);return@BackupPasswordDialog}
         if(exportMode=="folder")runWork{
             val target=requireNotNull(folder)
             val presentation=BackupPresentation.from(settingsRepo.values.first())
             withContext(Dispatchers.IO){
-                val temp=File.createTempFile("rentpdf-folder-export-",".rentbackup",ctx.cacheDir)
-                try{
-                    temp.outputStream().use{store.export(it,password,presentation)}
-                    folderStore.save(target,temp)
-                }finally{temp.delete()}
+                val temp=store.stageExport(pendingDirectory,password,presentation)
+                try{folderStore.save(target,temp)}finally{temp.delete()}
             }
             message=l.s(R.string.backup_saved)
         }else if(exportMode=="share")runWork{
@@ -124,7 +133,13 @@ import kotlinx.coroutines.*
             ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{
                 type="application/octet-stream";putExtra(Intent.EXTRA_STREAM,uri);clipData=ClipData.newRawUri(file.name,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             },l.s(R.string.share)))
-        }else{exportPassword=password;create.launch("RentPDF_"+DateOnly.today()+".rentbackup")}
+        }else runWork{
+            val presentation=BackupPresentation.from(settingsRepo.values.first())
+            val file=store.stageExport(pendingDirectory,password,presentation)
+            pendingExport=file.name
+            try{create.launch("RentPDF_"+DateOnly.today()+".rentbackup")}
+            catch(t:Throwable){pendingExport="";withContext(NonCancellable+Dispatchers.IO){file.delete()};throw t}
+        }
     }
     restoreUri?.let{uri->BackupPasswordDialog(l,false,{restoreUri=null}){password->
         restoreUri=null;runWork{

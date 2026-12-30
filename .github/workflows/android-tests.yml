@@ -4,6 +4,16 @@ on:
     branches: [main]
     paths:
       - 'app/**'
+      - 'docs/fixtures/**'
+      - 'scripts/*pdf*.py'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/android-tests.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'docs/fixtures/**'
+      - 'scripts/*pdf*.py'
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/android-tests.yml'
@@ -35,6 +45,8 @@ jobs:
           manager="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"
           test -x "$manager"
           "$manager" "platforms;android-36" "build-tools;36.0.0"
+      - name: PDF text checker
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
       - name: Enable emulator acceleration
         run: |
           if [ -c /dev/kvm ]; then sudo chmod a+rw /dev/kvm; fi
@@ -52,6 +64,10 @@ jobs:
             adb logcat -G 8M || true
             ./gradlew --no-daemon :app:connectedDebugAndroidTest
             python3 scripts/extract-pdf-sample.py "$(find app/build/outputs/androidTest-results/connected -name '*PdfPresentationTest-renderAllLanguagesAndProfessionalComparisonSample.txt' -print -quit)" app/build/outputs/RentPDF-layout-sample.pdf || echo '::warning::Synthetic PDF sample could not be exported'
+            python3 scripts/extract-pdf-sample.py "$(find app/build/outputs/androidTest-results/connected -name '*SignedPdfIntegrityTest-renderSignedComparisonWithBothSnapshotsAndEvidence.txt' -print -quit)" app/build/outputs/RentPDF-signed-sample.pdf
+            python3 scripts/check-signed-pdf.py app/build/outputs/RentPDF-signed-sample.pdf
+            python3 scripts/extract-pdf-sample.py "$(find app/build/outputs/androidTest-results/connected -name '*MultiParticipantExchangeTest-leaseAcrossIndependentInstallationsPreservesAllTermsInFinalPdf.txt' -print -quit)" app/build/outputs/RentPDF-lease-sample.pdf
+            python3 scripts/check-lease-pdf.py app/build/outputs/RentPDF-lease-sample.pdf
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,4 +76,6 @@ jobs:
             app/build/outputs/androidTest-results/connected/**
             app/build/reports/androidTests/connected/**
             app/build/outputs/RentPDF-layout-sample.pdf
+            app/build/outputs/RentPDF-signed-sample.pdf
+            app/build/outputs/RentPDF-lease-sample.pdf
           if-no-files-found: warn

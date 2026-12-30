@@ -36,6 +36,28 @@ class ReportFilesTest {
         assertEquals(setOf(old,first,second),ReportFiles.list(root).toSet())
     }
 
+    @Test fun failedOrInterruptedWriteNeverPublishesPartialPdf(){
+        val root=temp.newFolder("interrupted")
+        val existing=ReportFiles.allocate(root,inspection)
+        ReportFiles.publish(existing){it.write("complete old report".toByteArray())}
+        val next=ReportFiles.allocate(root,inspection)
+        assertThrows(java.io.IOException::class.java){
+            ReportFiles.publish(next){out->
+                out.write("partial".toByteArray())
+                assertFalse(next.exists())
+                assertEquals(listOf(existing),ReportFiles.list(root))
+                throw java.io.IOException("Synthetic storage failure")
+            }
+        }
+        assertFalse(next.exists())
+        // A killed process may leave a temporary file; it must not appear as a report.
+        File(next.parentFile,"report-orphan.tmp").writeText("incomplete")
+        assertEquals(listOf(existing),ReportFiles.list(root))
+        ReportFiles.publish(next){it.write("complete new report".toByteArray())}
+        assertEquals("complete old report",existing.readText())
+        assertEquals("complete new report",next.readText())
+    }
+
     @Test fun importedReportKeepsReadableNameWithoutDuplicating(){
         val root=temp.newFolder("received")
         val asset=File(temp.newFolder("container"),Canonical.hash("signed pdf".toByteArray())+".pdf").apply{writeText("signed pdf")}

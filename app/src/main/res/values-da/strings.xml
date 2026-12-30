@@ -363,4 +363,24 @@
     <string name="lease_terms">Andre aftalte vilkår</string>
     <string name="lease_invalid">Kontrollér datoer, beløb og valutakode.</string>
     <string name="lease_required">Tilføj startdato, husleje, udlejer og lejer.</string>
+    <string name="exchange_review_title">Gennemgå før underskrift</string>
+    <string name="exchange_review_attachments">Jeg har åbnet og gennemgået alle bilag.</string>
+    <string name="exchange_review_failed">Dokumentet eller dele af dokumentationen kunne ikke vises. Underskrift er ikke mulig.</string>
+    <string name="pdf_attachment_package_note">Bilagene er angivet her. De originale filer er med i .rentpdf-pakken.</string>
+    <string name="billing_restore">Gendan køb</string>
+    <string name="billing_manage">Administrer abonnement</string>
+    <string name="billing_subscribe">Abonner</string>
+    <string name="billing_renewal">Fornys automatisk. Opsig i Google Play.</string>
+    <string name="billing_unavailable">Premium-tilbud er ikke tilgængelige. Kontrollér Google Play og forbindelsen, og gendan køb.</string>
+    <string name="billing_pending">Betalingen afventer bekræftelse. Premium aktiveres efter bekræftelse.</string>
+    <string name="billing_offline">Køb kunne ikke verificeres. Opret forbindelse, og gendan køb.</string>
+    <string name="billing_personal_planned">Ikke tilgængeligt endnu.</string>
+    <string name="billing_offline_limit">Premium fungerer offline i op til %1$d dage efter verificering. Opret forbindelse for at verificere adgangen.</string>
+    <string name="billing_test_mode">Kun betalingstest. Brug en licenstestkonto og en testbetalingsmetode i Google Play. Annuller, hvis der tilbydes en rigtig betaling.</string>
+    <string name="help_manual">Brugervejledning</string>
+    <string name="help_disclaimer">Ansvarsbegrænsning</string>
+    <string name="help_disclaimer_heading">Vigtig information og ansvarsbegrænsning</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF er et værktøj til dokumentation af lejeboliger, ikke juridisk rådgivning, en professionel bygningsinspektion eller en kvalificeret tillidstjeneste. Rapporter, sammenligninger og eventuelle lejekontraktskabeloner afgør ikke ansvar, fradrag i depositum eller en aftales juridiske gyldighed. Kontrollér oplysninger, bilag, parter og lokale lovkrav før underskrift; søg faglig rådgivning ved behov. Håndskrevne elektroniske underskrifter i RentPDF er ikke kvalificerede elektroniske underskrifter; integritetskontrol bekræfter ikke underskriverens identitet eller bemyndigelse. Opbevar sikre kopier af vigtige dokumenter og del dem kun med berettigede modtagere. Denne meddelelse udelukker eller begrænser ikke rettigheder eller ansvar, som ikke lovligt kan udelukkes eller begrænses.</string>
+    <string name="help_open_site">Læs på webstedet</string>
+    <string name="help_link_failed">Webstedet kunne ikke åbnes.</string>
 </resources>
