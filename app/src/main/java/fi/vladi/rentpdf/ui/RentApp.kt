@@ -212,7 +212,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                                 if(repo.removePhoto(p))store.discard(p)
                                 p.annotation?.let{if(repo.dao.annotationReferences(it)==0)store.discardAnnotation(it)}
                             }}},
-                            {p,marks->act{MediaTransactions.stageAndCommit(
+                            {p,marks->act{MediaTransactions.stageAndCommit<Photo,String?>(
                                 stage={store.withMarks(p,marks)},
                                 commit={updated->repo.savePhotoMarks(p,updated)},
                                 rollback={updated->updated.annotation?.takeIf{it!=p.annotation}?.let(store::discardAnnotation)},

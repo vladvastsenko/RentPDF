@@ -32,13 +32,12 @@ internal object MediaTransactions {
         commit:suspend (T)->R,
         rollback:(T)->Unit,
         afterCommit:(R)->Unit={}
-    ):R=mutate{
+    ):Unit=mutate{
         val value=stage()
         val saved=try{commit(value)}catch(t:Throwable){
             try{rollback(value)}catch(cleanup:Throwable){if(cleanup!==t)t.addSuppressed(cleanup)}
             throw t
         }
         afterCommit(saved)
-        saved
     }
 }

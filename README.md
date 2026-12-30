@@ -355,3 +355,7 @@ terms are generated, no schema or billing changes, no actual iOS device test.
 - Backup export/restore, report generation and the initial creation of a portable inspection coordinate with media mutations. Annotations are synced before their new paths are committed. The existing database and portable file schemas are unchanged.
 - PDF Save uses the same non-overwriting byte count and SHA-256 read-back verification used for portable signing files. The original local PDF is kept; a provider that fails verification produces an error. Generated inspection PDF paths and archive selections survive saved-state recreation when the local PDF/document still exists.
 - Date selection clears text focus and hides the keyboard; repair fields are separate lazy items so the date button is reachable in a short IME-resized viewport (API 36 regression). Instrumentation adds cancellation-after-commit, blocked snapshot, encrypted backup round-trip, and failed foreign-key rollback coverage with real Room databases and test files. This protects screen recreation, not an absolute guarantee against power loss or a faulty external storage provider.
+
+## 0.7.14 — Android compile correction
+
+The media staging helper now returns Unit to its UI callers, and photo annotation commits explicitly retain the nullable String identifying the old unreferenced annotation. This addresses the 0.7.13 Android Kotlin compiler failure without changing the commit/rollback policy or portable schemas.
