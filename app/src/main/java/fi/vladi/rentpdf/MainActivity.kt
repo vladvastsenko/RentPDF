@@ -74,7 +74,8 @@ class MainActivity:AppCompatActivity(){
                 withContext(Dispatchers.IO){
                     // Stale plaintext work directories from an interrupted backup are private and removed.
                     cacheDir.listFiles().orEmpty().filter{it.isDirectory&&it.name.startsWith("rentbackup-")&&System.currentTimeMillis()-it.lastModified()>24L*60*60*1000}.forEach{it.deleteRecursively()}
-                    // Shared encrypted copies are temporary; never remove a current share.
+                    // Expired encrypted staging files and shared copies are temporary.
+                    java.io.File(cacheDir,"backup-pending").listFiles().orEmpty().filter{it.isFile&&System.currentTimeMillis()-it.lastModified()>24L*60*60*1000}.forEach{it.delete()}
                     java.io.File(cacheDir,"backup-share").listFiles().orEmpty().filter{it.isDirectory&&System.currentTimeMillis()-it.lastModified()>24L*60*60*1000}.forEach{it.deleteRecursively()}
                     if(cacheCleanupStarted.compareAndSet(false,true)){
                         val cutoff=System.currentTimeMillis()-24L*60*60*1000

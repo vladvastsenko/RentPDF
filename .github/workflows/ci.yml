@@ -38,7 +38,7 @@ jobs:
           aapt="$ANDROID_HOME/build-tools/36.0.0/aapt"
           badging="$("$aapt" dump badging "$qa_apk")"
           grep -Fq "package: name='fi.vladi.rentpdf'" <<< "$badging"
-          grep -Fq "versionName='0.7.9-billing-qa'" <<< "$badging"
+          grep -Fq "versionName='0.7.10-billing-qa'" <<< "$badging"
           grep -Fq "application-label:'RentPDF Billing QA'" <<< "$badging"
           dev_badging="$("$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk)"
           grep -Fq "package: name='fi.vladi.rentpdf.dev'" <<< "$dev_badging"
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
-          name: RentPDF-0.7.9-dev
+          name: RentPDF-0.7.10-dev
           path: app/build/outputs/apk/debug/
           if-no-files-found: error
       - uses: actions/upload-artifact@v4

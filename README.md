@@ -293,3 +293,25 @@ but the local disclaimer has no network or Premium requirement.
 No account, inspection, or property information is included in these links.
 The website's manual still identifies Android 0.6.2; its editorial update
 is independent of the app settings changes.
+
+
+## 0.7.10 — verified backup delivery and migration regression
+
+Complete and validate a private encrypted archive before launching the
+system save picker or writing to a selected provider folder. Retain only
+the encrypted cache filename while the picker is active (including
+activity recreation), not the password. Refuse nonempty destinations,
+read back the new file and compare length plus SHA-256 before reporting
+success. Providers that do not allow read-back verification cannot report
+a verified save; a share target remains outside the application's control.
+Expired encrypted staging files are removed from the cache.
+
+Tests simulate silent truncation, changed bytes, appended data, inaccessible
+destination and attempted overwrite. The expanded restore regression
+transfers real images (including an annotation), a handover inventory photo,
+legacy signature data, completed inspection, calendar event and PDFs between
+isolated databases, checks file hashes, reopens a PDF, and checks repeated
+or conflicting imports. Signed exchange packages retain their original
+bytes in the separate nested-package regression. RENTBACK v1-v4 and
+RENTPDF v1-v3 are unchanged. Purchase grants, identity bindings, private
+security settings and provider permissions remain device-specific.

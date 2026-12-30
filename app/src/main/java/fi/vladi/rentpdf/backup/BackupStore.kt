@@ -199,6 +199,17 @@ class BackupStore(private val context:Context,private val db:RentDatabase,privat
             zip.inputStream().buffered().use{BackupCipher.encrypt(it,output,password)}
         }finally{stage.deleteRecursively()}
     }
+    /** A cache-only encrypted staging file can survive a picker/activity recreation
+     * without retaining the password. Never publish a partial export. */
+    internal suspend fun stageExport(directory:File,password:String,presentation:BackupPresentation?=null):File=withContext(Dispatchers.IO){
+        check(directory.isDirectory||directory.mkdirs())
+        val file=File(directory,newId()+".rentbackup");check(file.createNewFile())
+        try{
+            file.outputStream().use{out->export(out,password,presentation);out.fd.sync()}
+            check(file.length()>0)
+            file
+        }catch(t:Throwable){file.delete();throw t}
+    }
     private fun extract(zip:File,stage:File):BackupPayload{
         val entries=linkedMapOf<String,Pair<Long,String>>();val seen=mutableSetOf<String>();var total=0L
         var data:File?=null;var manifest:File?=null

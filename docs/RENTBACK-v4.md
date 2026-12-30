@@ -35,3 +35,16 @@ two authenticated nonempty frames and the mandatory authenticated final
 empty frame. Regenerate using python scripts/generate-backup-vector.py.
 The fixed salt and nonce are for this vector only. The Android restore test
 and independent Python tests verify it without exporting an Android database.
+
+
+## Verified Android delivery (0.7.10)
+
+This does not change the transport or payload. Android creates an encrypted
+cache file before opening a file picker, refuses nonempty destination files,
+then compares the saved file's byte count and SHA-256 with the encrypted
+source. A provider must support read-back to report a verified save. A
+failed picker save can leave an empty or partial new file; it is not reported
+as successful and existing files are not intentionally overwritten. Shared
+copies are complete before handing off to another application, but its final
+destination is not verified by RentPDF. Other platforms should implement
+equivalent staged publication and verification using native file APIs.
