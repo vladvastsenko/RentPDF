@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Pārskatiet pirms parakstīšanas</string>
     <string name="exchange_review_attachments">Esmu atvēris un pārskatījis visus pielikumus.</string>
     <string name="exchange_review_failed">Dokumentu vai daļu pierādījumu neizdevās parādīt. Parakstīšana nav pieejama.</string>
+    <string name="pdf_attachment_package_note">Šeit ir uzskaitīti pielikumi. To oriģinālie faili ir iekļauti .rentpdf pakotnē.</string>
 </resources>

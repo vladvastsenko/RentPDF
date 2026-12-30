@@ -149,12 +149,12 @@ private fun LazyListScope.snapshot(l:Labels,s:PortableSession,d:InspectionDetail
         InspectionReviewHeader(l,d.inspection)
     }
     d.rooms.forEach{r->
-        item{Text(l.room(r.room.kind,r.room.name),style=MaterialTheme.typography.titleMedium)}
+        item{Text(l.signedRoom(r.room.kind,r.room.name),style=MaterialTheme.typography.titleMedium)}
         r.items.forEach{entry->
             item{
                 val i=entry.item
                 Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-                    Text(l.element(i),style=MaterialTheme.typography.titleMedium)
+                    Text(l.signedElement(i),style=MaterialTheme.typography.titleMedium)
                     ReviewLine(l.s(R.string.condition),l.condition(i.condition))
                     ReviewLine(l.s(R.string.comment),i.comment)
                     ReviewLine(l.s(R.string.damage_size),i.damageSize)

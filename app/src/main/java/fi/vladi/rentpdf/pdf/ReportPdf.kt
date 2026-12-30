@@ -7,7 +7,6 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
-import android.util.AtomicFile
 import fi.vladi.rentpdf.R
 import fi.vladi.rentpdf.data.*
 import fi.vladi.rentpdf.data.Point
@@ -32,8 +31,8 @@ fun reportTitle(kind:ReportKind):Int=when(kind){
     ReportKind.CUSTOM->R.string.kind_custom
 }
 data class PdfParty(val role:String,val name:String,val signedAt:String?,val acknowledged:Boolean,val png:File?)
-data class SigningAppendix(val documentId:String,val revision:Int,val hash:String,val parties:List<PdfParty>,val attachments:List<String> = emptyList())
-private data class PhotoCell(val photo:Photo?,val title:String,val detail:String="")
+data class SigningAppendix(val documentId:String,val revision:Int,val hash:String,val parties:List<PdfParty>,val attachments:List<String> = emptyList(),val standaloneAnnotations:List<File> = emptyList())
+private data class PhotoCell(val photo:Photo?,val title:String,val detail:String="",val directFile:File?=null)
 object ReportPdf {
     suspend fun generate(context:Context, after:InspectionDetails,before:InspectionDetails?,options:PdfOptions,store:PhotoStore):File=generate(context,after,before,options,store::reportFile,null)
     suspend fun generate(context:Context,after:InspectionDetails,before:InspectionDetails?,options:PdfOptions,photoFile:(Photo)->File,appendix:SigningAppendix?,lease:LeaseTerms?=null):File=withContext(Dispatchers.IO){
@@ -66,6 +65,8 @@ object ReportPdf {
             if(lease!=null){
                 val signers=requireNotNull(appendix)
                 writer.paragraph("ID: "+signers.documentId+" · "+label(R.string.revision_number,signers.revision),10f)
+                listOf(label(R.string.owner) to inspection.owner,label(R.string.tenant) to inspection.tenant)
+                    .filter{it.second.isNotBlank()}.forEach{(field,value)->writer.paragraph("$field: $value")}
                 writer.section(label(R.string.exchange_participants))
                 signers.parties.forEach{p->writer.paragraph(p.role+": "+p.name)}
                 writer.section(label(R.string.lease_agreement))
@@ -76,13 +77,20 @@ object ReportPdf {
                 }
                 writer.paragraph(label(R.string.lease_neutral),9f)
             }else{
-            fun description(i:Inspection)=both{it.kind(i.kind)}+" · "+both{it.dateOnly(i.observedDate.ifBlank{DateOnly.fromTimestamp(i.createdAt)})}+" · "+label(R.string.revision_number,i.revision)+" · "+label(if(i.completedAt==null)R.string.draft else R.string.completed)
+            fun description(i:Inspection)=listOf(
+                both{it.kind(i.kind)},both{it.dateOnly(i.observedDate.ifBlank{DateOnly.fromTimestamp(i.createdAt)})},
+                if(appendix==null)label(R.string.revision_number,i.revision)else "",
+                if(appendix==null)label(if(i.completedAt==null)R.string.draft else R.string.completed)else ""
+            ).filter{it.isNotBlank()}.joinToString(" · ")
+            fun roomName(r:InspectionRoom)=both{if(appendix==null)it.room(r.kind,r.name)else it.signedRoom(r.kind,r.name)}
+            fun itemName(i:Item)=both{if(appendix==null)it.element(i)else it.signedElement(i)}
+            fun recordName(r:HandoverRecord)=both{it.recordKind(r.category)}+" · "+r.label
             fun partyFields(i:Inspection):String=listOf(label(R.string.owner) to i.owner,label(R.string.tenant) to i.tenant).filter{it.second.isNotBlank()}.joinToString("\n"){(k,v)->"$k: $v"}
             fun info(i:Inspection)=listOf(description(i),i.propertyName,i.address,partyFields(i),"ID: "+i.id).filter{it.isNotBlank()}.joinToString("\n")
             if(options.comparison){
                 val old=requireNotNull(before)
                 writer.pair(label(R.string.before),info(old.inspection),label(R.string.after),info(inspection))
-                if(old.inspection.completedAt==null||inspection.completedAt==null)writer.paragraph(label(R.string.comparison_draft_note),10f)
+                if(appendix==null&&(old.inspection.completedAt==null||inspection.completedAt==null))writer.paragraph(label(R.string.comparison_draft_note),10f)
                 writer.paragraph(label(R.string.comparison_matching_note),9f)
             }else{
                 writer.paragraph(description(inspection),11f)
@@ -92,10 +100,16 @@ object ReportPdf {
             if(profile.preparedBy.isNotBlank())writer.paragraph(label(R.string.pdf_prepared_by)+": "+profile.preparedBy)
             if(profile.contact.isNotBlank())writer.paragraph(label(R.string.contact)+": "+profile.contact)
             inspection.revisionOf?.let{writer.paragraph(label(R.string.new_revision)+": "+it,9f)}
-            inspection.completedAt?.let{writer.paragraph(label(R.string.completed)+": "+a.date(it),9f)}
+            inspection.completedAt?.let{
+                // Signed completion is derived from the exact UTC decision instant,
+                // never the viewing device's timezone.
+                val time=if(appendix!=null)java.time.Instant.ofEpochMilli(it).toString()else a.date(it)
+                writer.paragraph(label(R.string.completed)+": "+time,9f)
+            }
             writer.paragraph(label(R.string.neutral_note),9f)
             if(chosenKind==ReportKind.CUSTOM&&options.customNotes.isNotBlank())writer.paragraph(options.customNotes.trim().take(20000),11f)
             val cells=mutableListOf<PhotoCell>()
+            val originals=mutableListOf<PhotoCell>()
             var nextPhoto=1
             fun itemText(entry:ItemPhotos?):String {
                 val i=entry?.item?:return "—"
@@ -109,6 +123,11 @@ object ReportPdf {
             // Evidence metadata remains in the inspection/container, not in presentation captions.
             fun caption(p:Photo)=photoPresentationDetail(p,label(R.string.mark_annotated))
             fun photoReference(number:Int,p:Photo)=numberedPhotoReference(number,label(R.string.photos),caption(p))
+            fun addEvidence(p:Photo?,title:String){
+                cells+=PhotoCell(p,title,p?.let(::caption).orEmpty())
+                if(appendix!=null&&p?.annotation!=null)
+                    originals+=PhotoCell(p.copy(annotation=null,annotationSha256="",marks=""),title,label(R.string.mark_original))
+            }
             if(options.comparison){
                 val old=requireNotNull(before)
                 val changes=compare(old,after)
@@ -117,51 +136,66 @@ object ReportPdf {
                     val counts=changes.groupingBy{it.change}.eachCount()
                     writer.paragraph(Change.entries.filter{counts.containsKey(it)}.joinToString("  ·  "){both{l->l.change(it)}+": "+counts.getValue(it)},10f)
                 }
+                val beforeRooms=old.rooms.associate{it.room.id to it.room}
+                val afterRooms=after.rooms.associate{it.room.id to it.room}
+                if(appendix!=null){
+                    // The comparison algorithm has no rows for empty rooms; show the
+                    // complete room lists, including those without observations.
+                    writer.section(label(R.string.rooms))
+                    writer.pair(label(R.string.before),old.rooms.joinToString("\n"){roomName(it.room)},
+                        label(R.string.after),after.rooms.joinToString("\n"){roomName(it.room)})
+                }
                 var lastRoom=""
                 changes.forEach{r->
-                    if(r.room.id!=lastRoom){writer.section(both{it.room(r.room.kind,r.room.name)});lastRoom=r.room.id}
-                    val element=both{it.element((r.after?:r.before)!!.item)}
+                    if(r.room.id!=lastRoom){writer.section(roomName(r.room));lastRoom=r.room.id}
+                    val element=itemName((r.after?:r.before)!!.item)
                     writer.heading(element,13f)
                     writer.status(both{it.change(r.change)},when(r.change){Change.NEW_DAMAGE->Color.rgb(168,55,47);Change.RESOLVED->Color.rgb(36,114,82);else->Color.rgb(8,107,115)})
                     val left=r.before?.photos.orEmpty();val right=r.after?.photos.orEmpty()
                     val photoPairs=(0 until maxOf(left.size,right.size)).map{i->Triple(nextPhoto++,left.getOrNull(i),right.getOrNull(i))}
-                    fun sideText(item:ItemPhotos?,side:Int)=itemText(item)+photoPairs.mapNotNull{(n,l,r)->(if(side==0)l else r)?.let{"\n"+photoReference(n,it)}}.joinToString("")
+                    fun sideName(entry:ItemPhotos?,side:Int):String=entry?.item?.let{i->
+                        val room=(if(side==0)beforeRooms else afterRooms)[i.roomId]
+                        listOfNotNull(room?.let(::roomName),itemName(i)).joinToString(" · ")
+                    }.orEmpty()
+                    fun sideText(item:ItemPhotos?,side:Int)=listOf(sideName(item,side),itemText(item))
+                        .filter{it.isNotBlank()}.joinToString("\n")+photoPairs.mapNotNull{(n,l,r)->(if(side==0)l else r)?.let{"\n"+photoReference(n,it)}}.joinToString("")
                     writer.pair(label(R.string.before),sideText(r.before,0),label(R.string.after),sideText(r.after,1))
-                    val name=both{it.room(r.room.kind,r.room.name)}+" · "+element
                     photoPairs.forEach{(number,leftPhoto,rightPhoto)->
-                        cells+=PhotoCell(leftPhoto,"$number · "+label(R.string.before)+" · "+name,leftPhoto?.let(::caption).orEmpty())
-                        cells+=PhotoCell(rightPhoto,"$number · "+label(R.string.after)+" · "+name,rightPhoto?.let(::caption).orEmpty())
+                        addEvidence(leftPhoto,"$number · "+label(R.string.before)+" · "+sideName(r.before,0))
+                        addEvidence(rightPhoto,"$number · "+label(R.string.after)+" · "+sideName(r.after,1))
                     }
                 }
                 val recordPairs=compareRecords(old.records,after.records)
                 if(recordPairs.isNotEmpty())writer.section(label(R.string.handover))
                 recordPairs.forEach{pair->
                     val r=pair.after?:pair.before?:return@forEach
-                    writer.heading(both{it.recordKind(r.category)}+" · "+r.label,12f)
+                    writer.heading(recordName(r),12f)
                     if(r.category==RecordKind.INVENTORY.name)writer.status(both{it.change(recordChange(pair.before,pair.after))},Color.rgb(8,107,115))
                     val leftPhotos=pair.before?.let{old.photosFor(it.id)}.orEmpty();val rightPhotos=pair.after?.let{after.photosFor(it.id)}.orEmpty()
                     val photoPairs=(0 until maxOf(leftPhotos.size,rightPhotos.size)).map{i->Triple(nextPhoto++,leftPhotos.getOrNull(i),rightPhotos.getOrNull(i))}
-                    fun recordSide(entry:HandoverRecord?,side:Int)= (entry?.let{recordText(a,b,it)}?:"—")+photoPairs.mapNotNull{(n,l,r)->(if(side==0)l else r)?.let{"\n"+photoReference(n,it)}}.joinToString("")
+                    fun recordSide(entry:HandoverRecord?,side:Int)= (entry?.let{listOf(recordName(it),recordText(a,b,it)).filter(String::isNotBlank).joinToString("\n")}?:"—")+photoPairs.mapNotNull{(n,l,r)->(if(side==0)l else r)?.let{"\n"+photoReference(n,it)}}.joinToString("")
                     writer.pair(label(R.string.before),recordSide(pair.before,0),label(R.string.after),recordSide(pair.after,1))
-                    val recordName=both{it.recordKind(r.category)}+" · "+r.label
-                    photoPairs.forEach{(n,l,r)->cells+=PhotoCell(l,"$n · "+label(R.string.before)+" · "+recordName,l?.let(::caption).orEmpty());cells+=PhotoCell(r,"$n · "+label(R.string.after)+" · "+recordName,r?.let(::caption).orEmpty())}
+                    photoPairs.forEach{(n,l,r)->
+                        addEvidence(l,"$n · "+label(R.string.before)+" · "+pair.before?.let(::recordName).orEmpty())
+                        addEvidence(r,"$n · "+label(R.string.after)+" · "+pair.after?.let(::recordName).orEmpty())
+                    }
                     meterDifference(pair.before,pair.after)?.let{writer.paragraph(label(R.string.reading_difference)+": "+it+" "+r.unit)}
                 }
                 if(changes.isEmpty()&&recordPairs.isEmpty())writer.paragraph(label(R.string.comparison_empty))
             }else{
                 val rooms=reportRooms(after,chosenKind);val records=reportRecords(after,chosenKind)
-                rooms.filter{it.items.isNotEmpty()}.forEach{r->
-                    val room=both{it.room(r.room.kind,r.room.name)}
+                rooms.filter{appendix!=null||it.items.isNotEmpty()}.forEach{r->
+                    val room=roomName(r.room)
                     writer.section(room)
                     r.items.forEach{entry->
-                        val element=both{it.element(entry.item)}
+                        val element=itemName(entry.item)
                         writer.heading(element,13f)
                         writer.status(both{it.condition(entry.item.condition)},conditionColor(entry.item.condition))
                         writeItemNotes(writer,entry.item,a,b){id,args->label(id,*args)}
                         entry.photos.forEach{p->
                             val n=nextPhoto++
                             writer.paragraph(photoReference(n,p),8.5f)
-                            cells+=PhotoCell(p,"$n · $room · $element",caption(p))
+                            addEvidence(p,"$n · $room · $element")
                         }
                     }
                 }
@@ -173,7 +207,7 @@ object ReportPdf {
                             writer.heading(r.label,12f);val v=recordText(a,b,r);if(v.isNotBlank())writer.paragraph(v)
                             after.photosFor(r.id).forEach{p->
                                 val n=nextPhoto++;writer.paragraph(photoReference(n,p),8.5f)
-                                cells+=PhotoCell(p,"$n · "+both{it.recordKind(r.category)}+" · "+r.label,caption(p))
+                                addEvidence(p,"$n · "+recordName(r))
                             }
                         }
                     }
@@ -185,6 +219,19 @@ object ReportPdf {
                 cells.chunked(grid.capacity).forEachIndexed{i,group->
                     writer.photoPage(group,grid,label(R.string.photos)+" · "+(i+1),photoFile)
                 }
+            }
+            if(originals.isNotEmpty()){
+                val grid=PhotoGrid.forCount(options.photosPerPage)
+                originals.chunked(grid.capacity).forEachIndexed{i,group->
+                    writer.photoPage(group,grid,label(R.string.mark_original)+" · "+(i+1),photoFile)
+                }
+            }
+            appendix?.standaloneAnnotations?.takeIf{it.isNotEmpty()}?.let{files->
+                val grid=PhotoGrid.forCount(options.photosPerPage)
+                files.map{f->PhotoCell(null,"${nextPhoto++} · "+label(R.string.mark_annotated),directFile=f)}
+                    .chunked(grid.capacity).forEachIndexed{i,group->
+                        writer.photoPage(group,grid,label(R.string.mark_annotated)+" · "+(i+1),photoFile)
+                    }
             }
             val signatureGroups=if(options.comparison)listOf(label(R.string.before) to requireNotNull(before).signatures,label(R.string.after) to after.signatures)else listOf("" to after.signatures)
             if(signatureGroups.any{it.second.isNotEmpty()}){
@@ -207,6 +254,7 @@ object ReportPdf {
                 writer.paragraph(label(R.string.exchange_disclaimer),10f)
                 if(aData.attachments.isNotEmpty()){
                     writer.heading(label(R.string.documents),13f)
+                    writer.paragraph(label(R.string.pdf_attachment_package_note),9f)
                     aData.attachments.forEach{writer.paragraph(it,9f)}
                 }
                 aData.parties.forEach{p->
@@ -217,10 +265,7 @@ object ReportPdf {
                 }
             }
             writer.finish()
-            val atomic=AtomicFile(output)
-            val stream=atomic.startWrite()
-            try {document.writeTo(stream);stream.flush();stream.fd.sync();atomic.finishWrite(stream)}
-            catch(t:Throwable){atomic.failWrite(stream);throw t}
+            ReportFiles.publish(output){document.writeTo(it)}
             check(output.length()>0)
             output
         } catch(t:Throwable){output.parentFile?.deleteRecursively();throw t}
@@ -369,10 +414,10 @@ object ReportPdf {
                 val imageTop=captionEnd+(detailLayout?.height?:0)+5
                 val imageH=(top+cellH-imageTop-5).coerceAtLeast(1f)
                 paint.color=Color.WHITE;canvas.drawRect(x+4,imageTop,x+cellW-4,imageTop+imageH,paint)
-                if(cell.photo==null){val missing=layout("—",14f,false,(cellW-10).toInt());draw(missing,x+cellW/2-5,imageTop+imageH/2-7)}
+                if(cell.photo==null&&cell.directFile==null){val missing=layout("—",14f,false,(cellW-10).toInt());draw(missing,x+cellW/2-5,imageTop+imageH/2-7)}
                 else{
                     // A missing/unreadable evidence photo is an error, not a silently empty report.
-                    val bitmap=decodePhoto(photoFile(cell.photo))
+                    val bitmap=decodePhoto(cell.directFile?:photoFile(requireNotNull(cell.photo)))
                     try{
                         val scale=minOf((cellW-12)/bitmap.width,imageH/bitmap.height)
                         val w=bitmap.width*scale;val h=bitmap.height*scale

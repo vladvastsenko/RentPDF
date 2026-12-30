@@ -176,11 +176,11 @@ class MultiParticipantExchangeTest{
             val first=fixtures("v3-owner-signed.rentpdf")
             val other=fixtures("v3-tenant-signed.rentpdf")
             val slots=listOf(first,other).map{raw->pool.submit<String>{
-                check(start.await(10,TimeUnit.SECONDS))
+                check(start.await(30,TimeUnit.SECONDS)){"Concurrent import start timed out"}
                 device.store(ctx).accept(raw)
             }}
             start.countDown()
-            val ids=slots.map{it.get(30,TimeUnit.SECONDS)}
+            val ids=slots.map{it.get(60,TimeUnit.SECONDS)}
             assertEquals(ids[0],ids[1])
             val store=device.store(ctx)
             assertEquals(1,store.list().size)

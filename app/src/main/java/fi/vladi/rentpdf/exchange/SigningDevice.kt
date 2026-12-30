@@ -23,7 +23,7 @@ internal class SigningDevice(
 
 internal class DeviceBindings(context:Context){
     private val app=context.applicationContext
-    private val root=File(app.noBackupFilesDir,"signing-bindings").apply{check(isDirectory||mkdirs())}
+    private val root=File(app.noBackupFilesDir,"signing-bindings").apply{if(!isDirectory)mkdirs();check(isDirectory){"Storage directory unavailable"}}
     private fun read(file:File):String?{
         val atomic=AtomicFile(file)
         return try{atomic.openRead().use{it.readBytes().toString(Charsets.UTF_8)}.also{require(isUuid(it))}}

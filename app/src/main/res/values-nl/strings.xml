@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Controleren vóór ondertekening</string>
     <string name="exchange_review_attachments">Ik heb alle bijlagen geopend en bekeken.</string>
     <string name="exchange_review_failed">Het document of een deel van het bewijsmateriaal kon niet worden weergegeven. Ondertekenen is niet mogelijk.</string>
+    <string name="pdf_attachment_package_note">De bijlagen staan hier vermeld. De originele bestanden zijn opgenomen in het .rentpdf-pakket.</string>
 </resources>

@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Peržiūrėkite prieš pasirašydami</string>
     <string name="exchange_review_attachments">Atidariau ir peržiūrėjau visus priedus.</string>
     <string name="exchange_review_failed">Nepavyko parodyti dokumento arba dalies įrodymų. Pasirašyti negalima.</string>
+    <string name="pdf_attachment_package_note">Čia išvardyti priedai. Jų originalūs failai yra .rentpdf pakete.</string>
 </resources>

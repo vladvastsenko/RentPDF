@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Review before signing</string>
     <string name="exchange_review_attachments">I have opened and reviewed all attachments.</string>
     <string name="exchange_review_failed">The document or some evidence could not be displayed. Signing is unavailable.</string>
+    <string name="pdf_attachment_package_note">Attachments are listed here. Their original files are included in the .rentpdf package.</string>
 </resources>

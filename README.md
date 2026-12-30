@@ -188,3 +188,32 @@ New Android integration tests use three isolated stores and simulated
 installation bindings to exercise encrypted invitations, parallel and
 duplicate returns, refusal, final PDF generation, stale save rejection,
 concurrent imports, recipient conflicts and revision preservation.
+
+## 0.7.4 — signed PDF completeness and recovery checks
+
+Fixes a concurrent directory-initialization race identified by the API 26
+multi-participant test. Directory creation now tolerates another store
+creating the same directory first (and still fails if the directory does
+not exist). Android API 36 passed the entire 0.7.3 device suite.
+
+Signed comparative PDFs include both room/item/record labels, complete
+room lists including empty rooms, and the original plus annotated evidence
+under matching photo references. Historical unlinked annotated images
+are rendered on separate pages. A signed snapshot is not described as an
+unsigned draft. Completion uses the decision instant in UTC. Attachment
+names are listed, explicitly noting original files reside in the .rentpdf
+package. The lease summary includes the frozen owner/tenant fields as
+well as the signers. Signatures, original photo bytes, document hashes and
+wire formats are unchanged.
+
+New PDF output is written to a temporary file and synced before publishing
+the final filename; interrupted output is not listed as a report. Encrypted
+backup creation and restore independently validate nested .rentpdf packages
+without claiming any signing role; corrupt nested content fails before
+restore changes existing data. The backup format remains unchanged.
+These measures do not guarantee recovery from loss of the device or
+physical storage failure; keep an independent encrypted backup.
+
+CI extracts a synthetic signed comparison from Android instrumentation and
+checks actual PDF text for both sides, evidence sections, attachment and
+signer names. Physical device and future-platform app tests remain pending.

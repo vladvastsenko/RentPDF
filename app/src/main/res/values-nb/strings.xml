@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Gjennomgå før signering</string>
     <string name="exchange_review_attachments">Jeg har åpnet og gjennomgått alle vedlegg.</string>
     <string name="exchange_review_failed">Dokumentet eller deler av dokumentasjonen kunne ikke vises. Signering er ikke tilgjengelig.</string>
+    <string name="pdf_attachment_package_note">Vedleggene er oppført her. Originalfilene er inkludert i .rentpdf-pakken.</string>
 </resources>

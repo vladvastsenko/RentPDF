@@ -75,4 +75,7 @@ class Labels(val context:Context) {
     fun change(value:Change)=code("change_",value.name)
     fun room(kind:String,name:String)=name.ifBlank{code("room_",kind)}
     fun element(item:Item)=item.name.ifBlank{code("element_",item.kind)}
+    /** Signed presentations preserve both a user-defined label and its actual category. */
+    fun signedRoom(kind:String,name:String)=listOf(name,room(kind,"")).filter{it.isNotBlank()}.distinct().joinToString(" · ")
+    fun signedElement(item:Item)=listOf(item.name,code("element_",item.kind)).filter{it.isNotBlank()}.distinct().joinToString(" · ")
 }

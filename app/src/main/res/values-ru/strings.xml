@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Проверка перед подписанием</string>
     <string name="exchange_review_attachments">Я открыл и просмотрел все вложения.</string>
     <string name="exchange_review_failed">Не удалось отобразить документ или часть материалов. Подписание недоступно.</string>
+    <string name="pdf_attachment_package_note">Здесь перечислены вложения. Их исходные файлы находятся в пакете .rentpdf.</string>
 </resources>

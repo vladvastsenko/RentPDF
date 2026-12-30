@@ -19,9 +19,9 @@ sealed interface ImportResult{
 }
 class ExchangeStore internal constructor(context:Context,directory:File,private val deviceFor:(String)->SigningDevice){
     constructor(context:Context):this(context,File(context.filesDir,"exchange"),DeviceBindings(context)::forDocument)
-    private val dir=directory.apply{check(isDirectory||mkdirs())}
-    private val cache=File(context.cacheDir,"exchange-stage").apply{check(isDirectory||mkdirs())}
-    private val outgoing=File(context.cacheDir,"exchange-out").apply{check(isDirectory||mkdirs())}
+    private val dir=directory.apply{if(!isDirectory)mkdirs();check(isDirectory){"Storage directory unavailable"}}
+    private val cache=File(context.cacheDir,"exchange-stage").apply{if(!isDirectory)mkdirs();check(isDirectory){"Storage directory unavailable"}}
+    private val outgoing=File(context.cacheDir,"exchange-out").apply{if(!isDirectory)mkdirs();check(isDirectory){"Storage directory unavailable"}}
     // All stores in this app process serialize their import/commit operations.
     private companion object{val commitLock=Any()}
     // System choosers may read asynchronously. Share a frozen copy, not a mutable saved slot.

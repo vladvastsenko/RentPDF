@@ -83,6 +83,59 @@ class CalendarDocumentsBackupTest {
             assertEquals(e,dest.dao().events().first().single())
         }finally{source.close();dest.close();a.deleteRecursively();b.deleteRecursively()}
     }
+    @Test fun corruptedNestedExchangeFailsBeforeRestoreAndValidSignedCopyRemainsExact()=runBlocking{
+        val instrumentation=InstrumentationRegistry.getInstrumentation()
+        val ctx=instrumentation.targetContext
+        val source=Room.inMemoryDatabaseBuilder(ctx,RentDatabase::class.java).build()
+        val dest=Room.inMemoryDatabaseBuilder(ctx,RentDatabase::class.java).build()
+        val a=File(ctx.cacheDir,"test-nested-"+newId()).apply{mkdirs()}
+        val b=File(ctx.cacheDir,"test-nested-"+newId()).apply{mkdirs()}
+        try{
+            val p=Property(name="Synthetic apartment")
+            source.dao().saveProperty(p)
+            val slot=newId()
+            val nested=File(File(a,"exchange").apply{mkdirs()},"$slot.rentpdf")
+            val good=instrumentation.context.assets.open("v3-lease-signed.rentpdf").use{it.readBytes()}
+            nested.writeBytes(good.copyOf(good.size/2))
+            val broken=ByteArrayOutputStream()
+            assertTrue(runCatching{BackupStore(ctx,source,a).export(broken,"backup-password")}.isFailure)
+            assertEquals(0,broken.size())
+            nested.writeBytes(good)
+            val out=ByteArrayOutputStream()
+            BackupStore(ctx,source,a).export(out,"backup-password")
+            // Rebuild an authenticated synthetic older backup with an invalid
+            // nested document but matching outer size and digest.
+            val clear=ByteArrayOutputStream()
+            BackupCipher.decrypt(out.toByteArray().inputStream(),clear,"backup-password")
+            val files=linkedMapOf<String,ByteArray>()
+            java.util.zip.ZipInputStream(clear.toByteArray().inputStream()).use{zip->
+                while(true){val e=zip.nextEntry?:break;files[e.name]=zip.readBytes();zip.closeEntry()}
+            }
+            val corrupt=good.copyOf(good.size/2)
+            files["files/exchange/$slot.rentpdf"]=corrupt
+            val manifest=org.json.JSONObject(files.getValue("manifest.json").toString(Charsets.UTF_8))
+            val entries=manifest.getJSONArray("files")
+            for(i in 0 until entries.length())entries.getJSONObject(i).let{entry->
+                if(entry.getString("path")=="exchange/$slot.rentpdf")
+                    entry.put("size",corrupt.size).put("sha256",Canonical.hash(corrupt))
+            }
+            files["manifest.json"]=manifest.toString().toByteArray(Charsets.UTF_8)
+            val invalidZip=ByteArrayOutputStream()
+            java.util.zip.ZipOutputStream(invalidZip).use{zip->files.forEach{(n,v)->
+                zip.putNextEntry(java.util.zip.ZipEntry(n));zip.write(v);zip.closeEntry()
+            }}
+            BackupCipher.encrypt(invalidZip.toByteArray().inputStream(),broken,"backup-password")
+            val restore=BackupStore(ctx,dest,b)
+            assertTrue(runCatching{restore.restore(broken.toByteArray().inputStream(),"backup-password")}.isFailure)
+            assertTrue(dest.dao().properties().first().isEmpty())
+            assertFalse(File(b,"exchange/$slot.rentpdf").exists())
+            val result=restore.restore(out.toByteArray().inputStream(),"backup-password")
+            assertEquals(1,result.files)
+            assertEquals(p,dest.dao().property(p.id))
+            assertArrayEquals(good,File(b,"exchange/$slot.rentpdf").readBytes())
+            assertEquals(0,restore.restore(out.toByteArray().inputStream(),"backup-password").files)
+        }finally{source.close();dest.close();a.deleteRecursively();b.deleteRecursively()}
+    }
     @Test fun versionThreeIncludesOnlyReferencedLogoAndPresentation()=runBlocking{
         val ctx=InstrumentationRegistry.getInstrumentation().targetContext
         val source=Room.inMemoryDatabaseBuilder(ctx,RentDatabase::class.java).build()

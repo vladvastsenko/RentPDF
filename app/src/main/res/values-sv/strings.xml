@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Granska före underskrift</string>
     <string name="exchange_review_attachments">Jag har öppnat och granskat alla bilagor.</string>
     <string name="exchange_review_failed">Dokumentet eller vissa underlag kunde inte visas. Underskrift är inte möjlig.</string>
+    <string name="pdf_attachment_package_note">Bilagorna listas här. Deras originalfiler ingår i .rentpdf-paketet.</string>
 </resources>

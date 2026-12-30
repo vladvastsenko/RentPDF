@@ -78,7 +78,16 @@ foundation for later implementations.
    A bound installation retains its local role. Where multiple matching
    siblings exist, a directed reimport may select exactly one addressed
    sibling, but an ambiguous unaddressed return must not replace any of them.
-5. The final document is complete only after all parties sign. Corrections
+5. The final document is complete only after all parties sign. A derived
+   final PDF must render both signed inspection snapshots' labels and material
+   observations (including renamed/empty rooms and before/after record names).
+   Include original and annotated evidence, label unlinked legacy annotations,
+   and list attachments with a clear note that their original files reside in
+   the portable package. Use the same frozen dates and UTC decision instants,
+   not local time or local presentation profiles, to represent signed data.
+   Publish only completed, flushed PDF output; keep previously published PDFs.
+   Validate nested portable packages before accepting a backup; no local
+   device binding may be recreated merely by validating a backup. Corrections
    produce a new revision without deleting old signatures. A standard PDF
    can be exported independently of interface language.
 

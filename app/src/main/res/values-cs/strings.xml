@@ -366,4 +366,5 @@
     <string name="exchange_review_title">Zkontrolujte před podpisem</string>
     <string name="exchange_review_attachments">Otevřel(a) jsem a zkontroloval(a) všechny přílohy.</string>
     <string name="exchange_review_failed">Dokument nebo část podkladů nelze zobrazit. Podpis není možný.</string>
+    <string name="pdf_attachment_package_note">Přílohy jsou zde uvedeny. Jejich původní soubory jsou součástí balíčku .rentpdf.</string>
 </resources>
