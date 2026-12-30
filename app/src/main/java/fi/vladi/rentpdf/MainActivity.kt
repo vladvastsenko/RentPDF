@@ -2,11 +2,11 @@ package fi.vladi.rentpdf
 
 import android.os.Bundle
 import android.content.Intent
-import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.IntentFilter
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import fi.vladi.rentpdf.security.AppLock
 import androidx.activity.compose.setContent
@@ -29,19 +29,23 @@ class MainActivity:AppCompatActivity(){
     override fun onStart(){super.onStart();appLock.onStart()}
     override fun onStop(){appLock.onStop();super.onStop()}
     override fun onDestroy(){unregisterReceiver(offReceiver);appLock.cancelAuthentication();super.onDestroy()}
-    private var incoming by mutableStateOf<Uri?>(null)
+    private val incoming=IncomingExchangeQueue()
+    private var incomingError by mutableStateOf(false)
     private fun receive(intent:Intent?){
-        val uri=when(intent?.action){Intent.ACTION_VIEW->intent.data;Intent.ACTION_SEND->@Suppress("DEPRECATION") (intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM));else->null}
-        if(uri?.scheme=="content")incoming=uri
+        if(!incoming.receive(intent))incomingError=true
     }
     override fun onNewIntent(intent:Intent){super.onNewIntent(intent);setIntent(intent);receive(intent)}
     override fun onSaveInstanceState(outState:Bundle){
-        incoming?.let{outState.putString("pending_exchange_uri",it.toString())}
+        outState.putStringArrayList("pending_exchange_uris",incoming.save())
         super.onSaveInstanceState(outState)
     }
     override fun onCreate(savedInstanceState:Bundle?){
         super.onCreate(savedInstanceState)
-        if(savedInstanceState==null)receive(intent) else incoming=savedInstanceState.getString("pending_exchange_uri")?.let(Uri::parse)
+        if(savedInstanceState==null)receive(intent) else{
+            val saved=savedInstanceState.getStringArrayList("pending_exchange_uris")
+                ?:listOfNotNull(savedInstanceState.getString("pending_exchange_uri"))
+            if(!incoming.restore(saved))incomingError=true
+        }
         appLock=AppLock(this)
         ContextCompat.registerReceiver(this,offReceiver,IntentFilter(Intent.ACTION_SCREEN_OFF),ContextCompat.RECEIVER_NOT_EXPORTED)
         enableEdgeToEdge()
@@ -76,10 +80,16 @@ class MainActivity:AppCompatActivity(){
                 }
             }
             val labels=remember(settings.language){Labels(localizedContext(this,settings.language))}
+            LaunchedEffect(incomingError,appLock.locked){
+                if(incomingError&&!appLock.locked){
+                    Toast.makeText(this@MainActivity,labels.s(R.string.exchange_error),Toast.LENGTH_LONG).show()
+                    incomingError=false
+                }
+            }
             MaterialTheme(colorScheme=colors){
                 val showRegularWelcome=remember{!appLock.locked}
                 ProtectionGate(appLock.locked,labels,appLock.authenticating,appLock.available(),{done->appLock.unlock(labels,done)},welcomeName=settings.name){
-                    RentApp(repo,settingsRepo,settings,labels,store,if(appLock.locked)null else incoming,appLock=appLock,showInitialWelcome=showRegularWelcome){incoming=null}
+                    RentApp(repo,settingsRepo,settings,labels,store,if(appLock.locked)null else incoming.first,appLock=appLock,showInitialWelcome=showRegularWelcome,consumed=incoming::consume)
                 }
             }
         }

@@ -217,3 +217,20 @@ physical storage failure; keep an independent encrypted backup.
 CI extracts a synthetic signed comparison from Android instrumentation and
 checks actual PDF text for both sides, evidence sections, attachment and
 signer names. Physical device and future-platform app tests remain pending.
+
+## 0.7.5 — safe incoming document queue
+
+Android accepts content-URI invitations and signed returns through View,
+Send and Send Multiple, including share providers using ClipData. Up to
+32 distinct pending references are retained across Activity recreation;
+invalid or overflowing batches are rejected with an error. Consuming a
+reference never removes a different pending document, even during relock.
+An arrival while another document is open requires an explicit import or
+dismissal; the incoming file cannot automatically replace an active
+editor or signature review. Staged conflicts are re-imported after
+Activity recreation, without retaining passwords.
+
+These are temporary operating-system URI grants, not an inbox or durable
+copy; if the provider revokes access, reopen the original file. Only the
+specific RentPDF MIME type is registered; files with generic MIME types
+can still be picked manually. The package and backup format are unchanged.

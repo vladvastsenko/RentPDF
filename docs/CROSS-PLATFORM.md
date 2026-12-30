@@ -150,3 +150,14 @@ macOS and Linux. They check wire structure and bytes, not complete image
 decoding, semantic rendering or signature UI. Android instrumentation covers
 its production parser and independent fixture import. Synthetic fixture data
 is fictional. There are no real leases, signatures or accounts in the tests.
+
+### Incoming file delivery on each OS
+
+An OS open/share event is not the same as a successful import. Android
+queues up to 32 temporary content URI references; a future client should
+likewise queue or explicitly reject excess arrivals, retain the queue
+through ordinary screen recreation, and require explicit confirmation to
+replace an open document. Remove only the exact reference just processed
+or dismissed. Validate untrusted input using the portable container
+contract, never trust the file name or MIME type as proof of authenticity.
+If the operating system revokes access, request the original again.

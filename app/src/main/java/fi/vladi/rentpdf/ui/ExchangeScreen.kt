@@ -83,7 +83,7 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         documentCode,partyCode,"r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
     ).filter{it.isNotBlank()}.joinToString("_")+".rentpdf"
 }
-@Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:()->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},onBusyChange:(Boolean)->Unit={}){
+@Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:(Uri)->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},onBusyChange:(Boolean)->Unit={}){
     val ctx=LocalContext.current;val scope=rememberCoroutineScope()
     val store=remember{ExchangeStore(ctx.applicationContext)}
     var listing by remember{mutableStateOf(emptyList<StoredDocument>())}
@@ -98,11 +98,10 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
     var pdf by remember{mutableStateOf<File?>(null)}
     var incomingPdf by remember{mutableStateOf<File?>(null)}
     var passwordUri by rememberSaveable{mutableStateOf<Uri?>(null)}
-    var conflictUri by remember{mutableStateOf<Uri?>(null)}
-    val latestIncoming by rememberUpdatedState(incomingUri)
+    var conflictUri by rememberSaveable{mutableStateOf<Uri?>(null)}
     val latestConsumed by rememberUpdatedState(consumed)
     val latestBusyChange by rememberUpdatedState(onBusyChange)
-    fun consume(uri:Uri){if(latestIncoming==uri)latestConsumed()}
+    fun consume(uri:Uri){latestConsumed(uri)}
     var encryptDialog by remember{mutableStateOf(false)}
     var exportTarget by remember{mutableStateOf<String?>(null)}
     var exportChoice by remember{mutableStateOf<Pair<String,String?>?>(null)}
@@ -238,11 +237,24 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             }
         }
     }
-    LaunchedEffect(incomingUri,busy,passwordUri,conflict){if(incomingUri!=null&&!busy&&passwordUri==null&&conflict==null)importUri(incomingUri)}
+    val locked=LocalProtectionLocked.current
+    // Restore a staged conflict after Activity recreation. Never persist its password.
+    LaunchedEffect(conflictUri,conflict,busy,passwordUri,locked){
+        val retry=conflictUri
+        if(retry!=null&&conflict==null&&!busy&&passwordUri==null&&!locked){
+            conflictUri=null
+            importUri(retry)
+        }
+    }
+    // With an active document, retain new arrivals until the user explicitly imports them.
+    // In particular, a new intent must not discard a signature or editor modal.
+    LaunchedEffect(incomingUri,busy,passwordUri,conflict,conflictUri,session,locked,chooseProperty,newLeaseProperty){
+        if(incomingUri!=null&&!busy&&!locked&&session==null&&passwordUri==null&&conflict==null&&
+            conflictUri==null&&!chooseProperty&&newLeaseProperty==null)importUri(incomingUri)
+    }
     DisposableEffect(Unit){onDispose{session?.close();conflict?.incoming?.close()}}
     BackHandler(enabled=busy||session!=null){if(!busy)closeCurrent()}
     fun dismissConflict(){conflict?.incoming?.close();conflict=null;conflictUri?.let(::consume);conflictUri=null}
-    val locked=LocalProtectionLocked.current
     if(!locked)conflict?.let{c->
         AlertDialog(onDismissRequest={if(!busy)dismissConflict()},title={Text(l.s(R.string.exchange_conflict))},
             text={Text(l.s(R.string.exchange_conflict_note)+"\n"+c.existing.joinToString("\n"){l.s(R.string.revision_number,it.revision)+" · "+it.hash.take(12)})},
@@ -285,6 +297,17 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         if(error)Text(l.s(R.string.exchange_error),color=MaterialTheme.colorScheme.error)
         val s=session
+        if(!locked&&incomingUri!=null&&s!=null&&!busy&&passwordUri==null&&conflict==null&&conflictUri==null){
+            Card(Modifier.fillMaxWidth()){
+                Column(Modifier.padding(12.dp)){
+                    Text(l.s(R.string.exchange_open_received))
+                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                        TextButton(onClick={importUri(incomingUri)}){Text(l.s(R.string.exchange_import))}
+                        TextButton(onClick={consume(incomingUri)}){Text(l.s(R.string.cancel))}
+                    }
+                }
+            }
+        }
         if(s==null){
             if(leaseMode){
                 if(entitlement.permits(Feature.LEASE_BUILDER)){

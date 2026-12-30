@@ -54,7 +54,7 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:Labels,store:PhotoStore,incoming:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),appLock:fi.vladi.rentpdf.security.AppLock?=null,showInitialWelcome:Boolean=true,consumed:()->Unit={}){
+fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:Labels,store:PhotoStore,incoming:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),appLock:fi.vladi.rentpdf.security.AppLock?=null,showInitialWelcome:Boolean=true,consumed:(Uri)->Unit={}){
     val properties by repo.dao.properties().collectAsStateWithLifecycle(initialValue=emptyList())
     val inspections by repo.dao.inspections().collectAsStateWithLifecycle(initialValue=emptyList())
     val templates by repo.dao.inspectionTemplates().collectAsStateWithLifecycle(initialValue=emptyList())
@@ -130,10 +130,10 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
     BackHandler(enabled=!splash&&page!="home"){if(!busy)back()}
     if(splash&&showInitialWelcome){BrandWelcome(l,settings.name);return}
     if(incoming!=null&&!busy&&page!="home"&&page!="exchange"&&page!="lease")AlertDialog(
-        onDismissRequest=consumed,title={Text(l.s(R.string.exchange_import))},
+        onDismissRequest={consumed(incoming)},title={Text(l.s(R.string.exchange_import))},
         text={Text(l.s(R.string.exchange_open_received))},
         confirmButton={TextButton(onClick={itemDirty=false;templateDirty=false;discardDialog=false;exchangeSource=null;page="exchange"}){Text(l.s(R.string.exchange_import))}},
-        dismissButton={TextButton(onClick=consumed){Text(l.s(R.string.cancel))}})
+        dismissButton={TextButton(onClick={consumed(incoming)}){Text(l.s(R.string.cancel))}})
     if(discardDialog)Confirm(l,l.s(R.string.discard_changes)){yes->discardDialog=false;if(yes)back(true)}
     val property=properties.find{it.id==propertyId}
     val current=inspections.find{it.id==inspectionId}
