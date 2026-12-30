@@ -14,6 +14,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
@@ -59,8 +60,14 @@ class MainActivity:AppCompatActivity(){
         val repo=Repository(RentDatabase.get(this))
         val settingsRepo=SettingsRepository(applicationContext)
         val store=PhotoStore(applicationContext)
+        val connectivity=ConnectivityStatus(applicationContext)
         setContent{
-            val premiumState by premium.state.collectAsStateWithLifecycle()
+            val actualPremiumState by premium.state.collectAsStateWithLifecycle()
+            var previewFree by rememberSaveable{mutableStateOf(false)}
+            val premiumState=if(BuildConfig.DEVELOPER_PREMIUM&&previewFree)
+                actualPremiumState.copy(entitlement=Entitlement(Plan.FREE)) else actualPremiumState
+            val online by connectivity.changes.collectAsStateWithLifecycle(initialValue=connectivity.online())
+            LaunchedEffect(online){if(online)premium.refresh()}
             LaunchedEffect(Unit){
                 lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
                     var ticks=0
@@ -107,11 +114,16 @@ class MainActivity:AppCompatActivity(){
             MaterialTheme(colorScheme=colors){
                 val showRegularWelcome=remember{!appLock.locked}
                 ProtectionGate(appLock.locked,labels,appLock.authenticating,appLock.available(),{done->appLock.unlock(labels,done)},welcomeName=settings.name){
-                    RentApp(repo,settingsRepo,settings,labels,store,if(appLock.locked)null else incoming.first,
-                        entitlement=premiumState.entitlement,appLock=appLock,showInitialWelcome=showRegularWelcome,
-                        premiumState=premiumState,onRestorePremium=premium::restore,
-                        onBuyPremium={premium.buy(this@MainActivity,it)},onManagePremium={premium.manage(this@MainActivity)},
-                        consumed=incoming::consume)
+                    FreeOnlineGate(labels,!premiumState.entitlement.canWork(online),
+                        exitFreePreview=if(BuildConfig.DEVELOPER_PREMIUM&&previewFree){{previewFree=false}}else null){
+                        RentApp(repo,settingsRepo,settings,labels,store,if(appLock.locked)null else incoming.first,
+                            entitlement=premiumState.entitlement,appLock=appLock,showInitialWelcome=showRegularWelcome,
+                            premiumState=premiumState,onRestorePremium=premium::restore,
+                            onBuyPremium={premium.buy(this@MainActivity,it)},onManagePremium={premium.manage(this@MainActivity)},
+                            online=online,previewFree=previewFree,
+                            changeFreePreview=if(BuildConfig.DEVELOPER_PREMIUM){{value:Boolean->previewFree=value}}else null,
+                            consumed=incoming::consume)
+                    }
                 }
             }
         }

@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Inizia l’ispezione",
-    "body": "Seleziona Nuova ispezione, immobile, tipo e data, poi Avvia ispezione. All’uscita puoi collegare l’ispezione d’ingresso completata. I modelli Premium riutilizzano la struttura, non le osservazioni."
+    "body": "Seleziona Nuova ispezione, immobile, tipo e data, poi Avvia ispezione. All’uscita puoi collegare l’ispezione d’ingresso completata. I modelli Premium riutilizzano la struttura, non le osservazioni.\n\nPremium · Confronta condizioni"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Consegna",
+    "title": "4. Consegna · Premium",
     "body": "In Dati di consegna registra chiavi, quantità, contatori, date e inventario. Aggiungi foto, modello e numero di serie. Verifica codice a barre/OCR prima di salvare. Galleria e documenti dell’immobile sono separati."
   },
   {
     "id": "step-5",
     "title": "5. Completa e confronta",
-    "body": "Controlla e scegli Completa ispezione per bloccare. Correzioni con Crea revisione corretta richiedono nuove firme. All’uscita valuta nuovamente. In Confronta condizioni scegli due ispezioni dello stesso immobile. L’app non stabilisce responsabilità o trattenute sul deposito."
+    "body": "Controlla e scegli Completa ispezione per bloccare. Correzioni con Crea revisione corretta richiedono nuove firme. All’uscita valuta nuovamente. In Confronta condizioni scegli due ispezioni dello stesso immobile. L’app non stabilisce responsabilità o trattenute sul deposito.\n\nPremium · Confronta condizioni"
   },
   {
     "id": "step-6",
     "title": "6. Crea PDF",
-    "body": "Apri Rapporto PDF, scegli tipo, lingua, A4/A3, foto e layout. PDF avanzato/bilingue secondo piano. Crea PDF, anteprima, Condividi. Il PDF si legge senza app; .rentpdf serve per la firma."
+    "body": "Apri Rapporto PDF, scegli tipo, lingua, A4/A3, foto e layout. PDF avanzato/bilingue secondo piano. Crea PDF, anteprima, Condividi. Il PDF si legge senza app; .rentpdf serve per la firma.\n\nPremium · Verbale di consegna dell’immobile · Inventario · Confronta condizioni"
   },
   {
     "id": "step-7",
-    "title": "7. Invia per la firma",
+    "title": "7. Invia per la firma · Premium",
     "body": "Dall’ispezione apri Firma e scambio file, aggiungi nomi, ruoli e allegati. Pronto per la firma fissa la versione; modifiche richiedono nuova versione e firme. Invia Condividi .rentpdf a ciascuna parte. Per contenuti riservati, Condividi copia cifrata e password di almeno 8 caratteri a parte. Il file può contenere foto originali, metadati e allegati."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free e Premium",
-    "body": "Ricevere e firmare documenti è sempre gratuito.\n\nGratuito\n• Un immobile attivo\n• Ispezioni, foto e firme illimitate\n• PDF di base e confronto dello stato\n• Funziona offline\n\nPremium\n• Immobili illimitati\n• PDF comparativi avanzati e rapporti bilingui\n• Modelli di ispezione\n• Crea backup crittografato\n• Contratto di locazione\n\nApri Contratto di locazione dalla schermata iniziale. Seleziona l’immobile, aggiungi locatore e conduttore, inserisci canone, date e condizioni. Verifica e salva la bozza prima di inviarla per la firma. Inserisci le tue condizioni. Verifica i requisiti locali prima di firmare."
+    "body": "Ricevere e firmare documenti è sempre gratuito.\n\nGratuito\n• Un immobile attivo\n• Ispezioni, foto e firme illimitate\n• PDF di ispezione di base\n• Connessione internet necessaria\n• Pubblicità online (prevista)\n\nPremium\n• Immobili illimitati\n• Funziona offline\n• Senza pubblicità\n• Dati di consegna\n• Inventario\n• Confronta condizioni\n• PDF comparativi avanzati e rapporti bilingui\n• Modelli di ispezione\n• Crea backup crittografato\n• Contratto di locazione\n\nApri Contratto di locazione dalla schermata iniziale. Seleziona l’immobile, aggiungi locatore e conduttore, inserisci canone, date e condizioni. Verifica e salva la bozza prima di inviarla per la firma. Inserisci le tue condizioni. Verifica i requisiti locali prima di firmare.\n\nPremium funziona offline fino a 7 giorni dalla verifica. Riconnettiti per verificare l’accesso."
   }
 ]

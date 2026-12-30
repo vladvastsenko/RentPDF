@@ -224,7 +224,7 @@
     <string name="plan_one_property">Üks aktiivne objekt</string>
     <string name="plan_unlimited_properties">Piiramatult objekte</string>
     <string name="plan_core">Piiramatult ülevaatusi, fotosid ja allkirju</string>
-    <string name="plan_basic_reports">Põhilised PDF-id ja seisundi võrdlus</string>
+    <string name="plan_basic_reports">Kontrollide põhi-PDF-id</string>
     <string name="plan_advanced_reports">Täiustatud võrdlus-PDF-id ja kakskeelsed aruanded</string>
     <string name="plan_offline">Töötab võrguühenduseta</string>
     <string name="plan_no_ads">Reklaamideta</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Ainult arenduseks: Google’i testbännerid avalehel. Vajab internetti. Pärisreklaamid ja maksed on keelatud.</string>
     <string name="test_ads_unavailable">Testreklaam pole saadaval. Kontrolli ühendust ja reklaaminõusolekut.</string>
     <string name="test_ads_privacy">Reklaami privaatsusseaded</string>
+    <string name="plan_online">Vajalik internetiühendus</string>
+    <string name="free_offline_message">Free vajab internetiühendust. Jätkamiseks taasta ühendus; andmed säilivad. Juhend ja vastutuse piirang on võrguühenduseta saadaval.</string>
+    <string name="lease_add_clause">Lisa kokkulepitud tingimus</string>
+    <string name="lease_clause_instruction">Vali teema ja kirjuta ainult poolte kokkulepe.</string>
+    <string name="lease_clause_topics">Üüri muutmine|Tagatisraha tagastamine|Elanikud ja külalised|Lemmikloomad|Suitsetamine|Remont ja hooldus|Külastused ja ligipääs|Allüür|Kindlustus|Üleandmine ja tagastamine|Teated|Lisad</string>
+    <string name="dev_preview_free">Free eelvaade (ainult testimiseks)</string>
 </resources>

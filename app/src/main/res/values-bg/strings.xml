@@ -224,7 +224,7 @@
     <string name="plan_one_property">Един активен имот</string>
     <string name="plan_unlimited_properties">Неограничен брой имоти</string>
     <string name="plan_core">Неограничени проверки, снимки и подписи</string>
-    <string name="plan_basic_reports">Основни PDF и сравнение на състоянието</string>
+    <string name="plan_basic_reports">Основни PDF от проверки</string>
     <string name="plan_advanced_reports">Разширени сравнителни PDF и двуезични отчети</string>
     <string name="plan_offline">Работи офлайн</string>
     <string name="plan_no_ads">Без реклами</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Само за разработка: демонстрационни банери на Google на началния екран. Изисква интернет. Реални реклами и плащания са изключени.</string>
     <string name="test_ads_unavailable">Тестовата реклама е недостъпна. Проверете връзката и съгласието за реклами.</string>
     <string name="test_ads_privacy">Поверителност на рекламите</string>
+    <string name="plan_online">Необходима е интернет връзка</string>
+    <string name="free_offline_message">Free изисква интернет. Свържете се отново, за да продължите; данните се запазват. Ръководството и ограничението на отговорността са достъпни офлайн.</string>
+    <string name="lease_add_clause">Добавете договорено условие</string>
+    <string name="lease_clause_instruction">Изберете тема и въведете само договореното между страните.</string>
+    <string name="lease_clause_topics">Промяна на наема|Връщане на депозита|Обитатели и гости|Домашни любимци|Пушене|Ремонт и поддръжка|Посещения и достъп|Преотдаване|Застраховка|Предаване и връщане|Уведомления|Приложения</string>
+    <string name="dev_preview_free">Преглед на Free (само тест)</string>
 </resources>

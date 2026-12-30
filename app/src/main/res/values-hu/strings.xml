@@ -224,7 +224,7 @@
     <string name="plan_one_property">Egy aktív ingatlan</string>
     <string name="plan_unlimited_properties">Korlátlan számú ingatlan</string>
     <string name="plan_core">Korlátlan ellenőrzés, fotó és aláírás</string>
-    <string name="plan_basic_reports">Alap PDF és állapot-összehasonlítás</string>
+    <string name="plan_basic_reports">Alap ellenőrzési PDF-ek</string>
     <string name="plan_advanced_reports">Bővített összehasonlító PDF és kétnyelvű jelentések</string>
     <string name="plan_offline">Offline működés</string>
     <string name="plan_no_ads">Reklámmentes</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Csak fejlesztéshez: Google bemutató bannerek a kezdőképernyőn. Internet szükséges. A valódi hirdetések és fizetés ki vannak kapcsolva.</string>
     <string name="test_ads_unavailable">A teszt-hirdetés nem érhető el. Ellenőrizze a kapcsolatot és a hirdetési hozzájárulást.</string>
     <string name="test_ads_privacy">Hirdetési adatvédelmi beállítások</string>
+    <string name="plan_online">Internetkapcsolat szükséges</string>
+    <string name="free_offline_message">A Free internetkapcsolatot igényel. A folytatáshoz csatlakozzon újra; az adatai megmaradnak. Az útmutató és a felelősségi nyilatkozat offline is elérhető.</string>
+    <string name="lease_add_clause">Megállapodott feltétel hozzáadása</string>
+    <string name="lease_clause_instruction">Válasszon témát, és csak a felek megállapodását írja be.</string>
+    <string name="lease_clause_topics">Bérleti díj módosítása|Kaució visszaadása|Lakók és vendégek|Háziállatok|Dohányzás|Javítás és karbantartás|Látogatás és belépés|Albérletbe adás|Biztosítás|Átadás és visszaadás|Értesítések|Mellékletek</string>
+    <string name="dev_preview_free">Free előnézet (csak teszt)</string>
 </resources>

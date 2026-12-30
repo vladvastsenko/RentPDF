@@ -170,6 +170,32 @@ class RepositoryTest {
             assertNotNull(repo.dao.load(repo.start(first.id,CheckKind.PERIODIC,null,entitlement=personal)))
         }finally{db.close()}
     }
+    @Test fun rentalHandoverAndComparisonRequirePremiumWithoutDeletingHistory()=runBlocking{
+        val context=InstrumentationRegistry.getInstrumentation().targetContext
+        val db=Room.inMemoryDatabaseBuilder(context,RentDatabase::class.java).build()
+        try{
+            val repo=Repository(db)
+            val free=Entitlement(Plan.FREE);val premium=Entitlement(Plan.PREMIUM)
+            val p=Property(name="Apartment",address="Test address")
+            repo.createProperty(p,free,null)
+            val id=repo.start(p.id,CheckKind.MOVE_IN,null,entitlement=free)
+            val record=HandoverRecord(inspectionId=id,category=RecordKind.KEY.name,label="Door key",issued="2")
+            assertTrue(runCatching{repo.saveRecord(record,free)}.isFailure)
+            repo.saveRecord(record,premium)
+            assertTrue(runCatching{repo.removeRecord(record,free)}.isFailure)
+            assertEquals(1,repo.dao.load(id)!!.records.size)
+            assertTrue(runCatching{repo.start(p.id,CheckKind.KEYS,null,entitlement=free)}.isFailure)
+            repo.finish(id)
+            assertTrue(runCatching{repo.start(p.id,CheckKind.MOVE_OUT,id,entitlement=free)}.isFailure)
+            assertTrue(runCatching{repo.revise(id,free)}.isFailure)
+            val plain=repo.start(p.id,CheckKind.PERIODIC,null,entitlement=free)
+            assertNotNull(repo.dao.load(plain))
+            val exchange=fi.vladi.rentpdf.exchange.ExchangeStore(context)
+            val photos=fi.vladi.rentpdf.media.PhotoStore(context)
+            assertTrue(runCatching{exchange.create(repo.dao.load(id)!!,null,photos,free)}.isFailure)
+        }finally{db.close()}
+    }
+
     @Test fun premiumFreePremiumKeepsHistoryAndRestoresTemplateAccess()=runBlocking{
         val db=Room.inMemoryDatabaseBuilder(InstrumentationRegistry.getInstrumentation().targetContext,RentDatabase::class.java).build()
         try{

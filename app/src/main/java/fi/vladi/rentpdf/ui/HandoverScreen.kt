@@ -61,7 +61,7 @@ fun Labels.recordLines(r:HandoverRecord):List<Pair<String,String>> = listOf(
 
 @Composable
 fun HandoverScreen(l:Labels,d:InspectionDetails,busy:Boolean,store:PhotoStore,defaultCurrency:String,save:(HandoverRecord)->Unit,delete:(HandoverRecord)->Unit,openSigning:()->Unit,deleteSignature:(Signature)->Unit,
-    importPhoto:(String,Uri)->Unit,deletePhoto:(Photo)->Unit,error:()->Unit){
+    importPhoto:(String,Uri)->Unit,deletePhoto:(Photo)->Unit,error:()->Unit,canEdit:Boolean=true,onPlans:()->Unit={}){
     var targetId by rememberSaveable{mutableStateOf("")}
     var capturePath by rememberSaveable{mutableStateOf("")}
     var removePhoto by remember{mutableStateOf<Photo?>(null)}
@@ -73,11 +73,12 @@ fun HandoverScreen(l:Labels,d:InspectionDetails,busy:Boolean,store:PhotoStore,de
         }
         capturePath="";targetId=""
     }
-    val locked=d.inspection.completedAt!=null
+    val locked=d.inspection.completedAt!=null||!canEdit
     var editing by rememberSaveable(stateSaver=NullableRecordSaver){mutableStateOf<HandoverRecord?>(null)}
     var removing by remember{mutableStateOf<HandoverRecord?>(null)}
     var removeSign by remember{mutableStateOf<Signature?>(null)}
     LazyColumn(Modifier.testTag("handover-screen"),verticalArrangement=Arrangement.spacedBy(12.dp),contentPadding=PaddingValues(vertical=12.dp)){
+        if(!canEdit)item{OutlinedButton(onClick=onPlans,modifier=Modifier.fillMaxWidth().testTag("handover-premium")){Text(l.s(R.string.handover)+" · "+l.s(R.string.premium))}}
         RecordKind.entries.forEach{kind->
             item{Text(l.recordKind(kind.name),style=MaterialTheme.typography.titleLarge)}
             items(d.records.filter{it.category==kind.name},key={it.id}){r->
@@ -107,10 +108,10 @@ fun HandoverScreen(l:Labels,d:InspectionDetails,busy:Boolean,store:PhotoStore,de
         item{Text(l.s(R.string.exchange_sign_hint),style=MaterialTheme.typography.bodySmall);OutlinedButton(enabled=!busy,onClick=openSigning,modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_title))}}
         item{Text(l.s(R.string.neutral_note),style=MaterialTheme.typography.bodySmall)}
     }
-    editing?.let{original->RecordDialog(l,original,store,defaultCurrency,{editing=null}){save(it);editing=null}}
-    removePhoto?.let{p->AlertDialog(onDismissRequest={removePhoto=null},text={Text(l.s(R.string.delete_photo_warning))},confirmButton={TextButton(onClick={deletePhoto(p);removePhoto=null}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={removePhoto=null}){Text(l.s(R.string.cancel))}})}
-    removing?.let{r->AlertDialog(onDismissRequest={removing=null},text={Text(l.s(R.string.delete_record_warning))},confirmButton={TextButton(onClick={delete(r);removing=null}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={removing=null}){Text(l.s(R.string.cancel))}})}
-    removeSign?.let{r->AlertDialog(onDismissRequest={removeSign=null},text={Text(l.s(R.string.delete_record_warning))},confirmButton={TextButton(onClick={deleteSignature(r);removeSign=null}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={removeSign=null}){Text(l.s(R.string.cancel))}})}
+    if(canEdit)editing?.let{original->RecordDialog(l,original,store,defaultCurrency,{editing=null}){save(it);editing=null}}
+    if(canEdit)removePhoto?.let{p->AlertDialog(onDismissRequest={removePhoto=null},text={Text(l.s(R.string.delete_photo_warning))},confirmButton={TextButton(onClick={deletePhoto(p);removePhoto=null}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={removePhoto=null}){Text(l.s(R.string.cancel))}})}
+    if(canEdit)removing?.let{r->AlertDialog(onDismissRequest={removing=null},text={Text(l.s(R.string.delete_record_warning))},confirmButton={TextButton(onClick={delete(r);removing=null}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={removing=null}){Text(l.s(R.string.cancel))}})}
+    if(canEdit)removeSign?.let{r->AlertDialog(onDismissRequest={removeSign=null},text={Text(l.s(R.string.delete_record_warning))},confirmButton={TextButton(onClick={deleteSignature(r);removeSign=null}){Text(l.s(R.string.delete))}},dismissButton={TextButton(onClick={removeSign=null}){Text(l.s(R.string.cancel))}})}
 }
 @Composable internal fun RecordDialog(l:Labels,initial:HandoverRecord,store:PhotoStore,defaultCurrency:String,close:()->Unit,save:(HandoverRecord)->Unit){
     val ctx=LocalContext.current;val scope=rememberCoroutineScope()

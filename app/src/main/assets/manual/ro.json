@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Începe inspecția",
-    "body": "Alege Inspecție nouă, locuința, tipul și data, apoi Începe inspecția. La plecare poți asocia inspecția de intrare finalizată. Șabloanele Premium reutilizează structura, nu observațiile."
+    "body": "Alege Inspecție nouă, locuința, tipul și data, apoi Începe inspecția. La plecare poți asocia inspecția de intrare finalizată. Șabloanele Premium reutilizează structura, nu observațiile.\n\nPremium · Compararea stării"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Predare",
+    "title": "4. Predare · Premium",
     "body": "În Detalii de predare înregistrează chei, cantități, contoare, date și inventar. Adaugă foto, model și serie. Verifică codul de bare/OCR înainte de salvare. Galeria și documentele sunt separate."
   },
   {
     "id": "step-5",
     "title": "5. Finalizează și compară",
-    "body": "Verifică și alege Finalizează inspecția pentru blocare. Corectările cu Creează revizie corectată necesită semnături noi. La plecare reevaluează. În Compararea stării alege două inspecții ale aceleiași locuințe. Aplicația nu stabilește răspunderea sau rețineri din garanție."
+    "body": "Verifică și alege Finalizează inspecția pentru blocare. Corectările cu Creează revizie corectată necesită semnături noi. La plecare reevaluează. În Compararea stării alege două inspecții ale aceleiași locuințe. Aplicația nu stabilește răspunderea sau rețineri din garanție.\n\nPremium · Compararea stării"
   },
   {
     "id": "step-6",
     "title": "6. Creează PDF",
-    "body": "Deschide Raport PDF, alege tip, limbă, A4/A3, fotografii și aspect. PDF avansat/bilingv în funcție de plan. Generează PDF, previzualizare, Distribuie. PDF lizibil fără aplicație; .rentpdf pentru semnare."
+    "body": "Deschide Raport PDF, alege tip, limbă, A4/A3, fotografii și aspect. PDF avansat/bilingv în funcție de plan. Generează PDF, previzualizare, Distribuie. PDF lizibil fără aplicație; .rentpdf pentru semnare.\n\nPremium · Proces-verbal de predare-primire a imobilului · Inventar · Compararea stării"
   },
   {
     "id": "step-7",
-    "title": "7. Trimite pentru semnare",
+    "title": "7. Trimite pentru semnare · Premium",
     "body": "Din inspecție deschide Semnare și schimb de fișiere, adaugă numele, rolurile și anexele. Gata de semnare fixează versiunea; modificările necesită versiune și semnături noi. Trimite Distribuie .rentpdf fiecărei părți. Pentru conținut confidențial Distribuie copie criptată; parolă de minimum 8 caractere trimisă separat. Fișierul poate conține fotografii originale, metadate și anexe."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free și Premium",
-    "body": "Primirea și semnarea documentelor sunt întotdeauna gratuite.\n\nGratuit\n• O proprietate activă\n• Inspecții, fotografii și semnături nelimitate\n• PDF de bază și compararea stării\n• Funcționează offline\n\nPremium\n• Proprietăți nelimitate\n• PDF comparative avansate și rapoarte bilingve\n• Șabloane de inspecție\n• Creează copie criptată\n• Contract de închiriere\n\nDeschide Contract de închiriere de pe ecranul principal. Alege proprietatea, adaugă proprietarul și chiriașul, introdu chiria, datele și condițiile. Verifică și salvează proiectul înainte de trimiterea la semnat. Introdu propriile condiții. Verifică cerințele locale înainte de semnare."
+    "body": "Primirea și semnarea documentelor sunt întotdeauna gratuite.\n\nGratuit\n• O proprietate activă\n• Inspecții, fotografii și semnături nelimitate\n• PDF de inspecție de bază\n• Conexiune la internet necesară\n• Reclame online (planificate)\n\nPremium\n• Proprietăți nelimitate\n• Funcționează offline\n• Fără reclame\n• Detalii de predare\n• Inventar\n• Compararea stării\n• PDF comparative avansate și rapoarte bilingve\n• Șabloane de inspecție\n• Creează copie criptată\n• Contract de închiriere\n\nDeschide Contract de închiriere de pe ecranul principal. Alege proprietatea, adaugă proprietarul și chiriașul, introdu chiria, datele și condițiile. Verifică și salvează proiectul înainte de trimiterea la semnat. Introdu propriile condiții. Verifică cerințele locale înainte de semnare.\n\nPremium funcționează offline până la 7 zile după verificare. Conectează-te pentru a verifica accesul."
   }
 ]

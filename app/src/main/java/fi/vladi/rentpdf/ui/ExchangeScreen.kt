@@ -87,7 +87,7 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
 private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:String)=listOf(
     s(R.string.properties) to name,s(R.string.address) to address,s(R.string.owner) to owner,s(R.string.tenant) to tenant)
 
-@Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:(Uri)->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},onBusyChange:(Boolean)->Unit={}){
+@Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:(Uri)->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},accessAllowed:Boolean=true,onBusyChange:(Boolean)->Unit={}){
     val ctx=LocalContext.current;val scope=rememberCoroutineScope()
     val store=remember{ExchangeStore(ctx.applicationContext)}
     var listing by remember{mutableStateOf(emptyList<StoredDocument>())}
@@ -123,7 +123,7 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
         paper=settings.pdfProfile.paper,photosPerPage=settings.pdfProfile.photosPerPage,profile=settings.pdfProfile))}
     fun closeCurrent(){session?.close();session=null;slot=null;pdf=null;incomingPdf=null}
     fun runWork(block:suspend ()->Unit){
-        if(busy)return
+        if(busy||!accessAllowed)return
         busy=true;latestBusyChange(true);error=false
         scope.launch{
             try{block()}catch(e:CancellationException){throw e}catch(_:Exception){error=true}
@@ -144,7 +144,7 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
             // Work on a validated private copy. Publish only after successful atomic save.
             var next:PortableSession?=null
             try{
-                withContext(Dispatchers.IO){val s=store.open(id);next=s;check(!material||s.lease==null||grant.permits(Feature.LEASE_BUILDER));block(s);store.save(id,s)}
+                withContext(Dispatchers.IO){val s=store.open(id);next=s;check(!material||grant.permits(Feature.DOCUMENT_CREATION));block(s);store.save(id,s)}
                 old?.close();session=next;next=null;integrity=true;stamp++;pdf=null;incomingPdf=null;onSuccess();refresh()
             }catch(e:Exception){
                 // Reopen the current state if the review or saved copy went stale.
@@ -247,15 +247,16 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
             requireNotNull(ctx.contentResolver.openInputStream(uri)).use{s.addAttachment(name,mime,it)}
         }
     }
-    LaunchedEffect(Unit){
+    LaunchedEffect(accessAllowed){
+        if(!accessAllowed)return@LaunchedEffect
         runWork{
             refresh()
-            if(slot!=null){open(requireNotNull(slot))}
-            else if(sourceId!=null&&!createdSource){
+            if(slot!=null&&session==null){open(requireNotNull(slot))}
+            else if(sourceId!=null&&!createdSource&&session==null&&entitlement.permits(Feature.DOCUMENT_CREATION)){
                 val created=MediaTransactions.snapshot{
                     val after=requireNotNull(repo.dao.load(sourceId))
                     val before=after.inspection.baselineId?.let{repo.dao.load(it)}
-                    withContext(Dispatchers.IO){store.create(after,before,photos)}
+                    withContext(Dispatchers.IO){store.create(after,before,photos,entitlement)}
                 }
                 open(created);createdSource=true;refresh()
             }
@@ -264,9 +265,9 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
     val locked=LocalProtectionLocked.current
     // A result may arrive while Activity recreation is reopening the saved slot.
     // Wait for that work (and any biometric unlock) instead of dropping the result.
-    LaunchedEffect(pendingSaveUri,busy,locked){
+    LaunchedEffect(pendingSaveUri,busy,locked,accessAllowed){
         val destination=pendingSaveUri
-        if(destination!=null&&!busy&&!locked){
+        if(destination!=null&&!busy&&!locked&&accessAllowed){
             val file=pendingFile(pendingExport)
             val id=pendingExportSlot
             pendingSaveUri=null;pendingExport=null;pendingExportSlot=null
@@ -286,17 +287,17 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
         }
     }
     // Restore a staged conflict after Activity recreation. Never persist its password.
-    LaunchedEffect(conflictUri,conflict,busy,passwordUri,locked){
+    LaunchedEffect(conflictUri,conflict,busy,passwordUri,locked,accessAllowed){
         val retry=conflictUri
-        if(retry!=null&&conflict==null&&!busy&&passwordUri==null&&!locked){
+        if(retry!=null&&conflict==null&&!busy&&passwordUri==null&&!locked&&accessAllowed){
             conflictUri=null
             importUri(retry)
         }
     }
     // With an active document, retain new arrivals until the user explicitly imports them.
     // In particular, a new intent must not discard a signature or editor modal.
-    LaunchedEffect(incomingUri,busy,passwordUri,conflict,conflictUri,session,locked,chooseProperty,newLeaseProperty){
-        if(incomingUri!=null&&!busy&&!locked&&session==null&&passwordUri==null&&conflict==null&&
+    LaunchedEffect(incomingUri,busy,passwordUri,conflict,conflictUri,session,locked,chooseProperty,newLeaseProperty,accessAllowed){
+        if(accessAllowed&&incomingUri!=null&&!busy&&!locked&&session==null&&passwordUri==null&&conflict==null&&
             conflictUri==null&&!chooseProperty&&newLeaseProperty==null)importUri(incomingUri)
     }
     DisposableEffect(Unit){onDispose{session?.close();conflict?.incoming?.close()}}
@@ -421,7 +422,7 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
             var removal by remember{mutableStateOf<Pair<Int,(PortableSession)->Unit>?>(null)}
             val current=s.current
             val lease=s.lease
-            val mayEdit=s.editable&&(lease==null||entitlement.permits(Feature.LEASE_BUILDER))
+            val mayEdit=s.editable&&entitlement.permits(Feature.DOCUMENT_CREATION)
             val signedCount=s.signed.count{it.text("decision")=="SIGN"}
             val baseline=s.baseline
             val reports=remember{File(s.stage,"reports").listFiles().orEmpty().filter{it.extension=="pdf"}}
@@ -471,8 +472,8 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                     OutlinedButton(enabled=!busy,onClick={adding=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_add_party))}
                 }
                 if(s.editable)item{
-                    if(lease!=null&&!mayEdit)Text(l.s(R.string.premium),style=MaterialTheme.typography.bodySmall)
-                    Button(enabled=!busy&&s.canPrepare,onClick={confirmation="ready"},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_ready))}
+                    if(!mayEdit)Text(l.s(R.string.premium),style=MaterialTheme.typography.bodySmall)
+                    Button(enabled=!busy&&mayEdit&&s.canPrepare,onClick={confirmation="ready"},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_ready))}
                     if(lease!=null&&!s.canPrepare)Text(l.s(R.string.lease_required),style=MaterialTheme.typography.bodySmall)
                 }
                 item{
@@ -480,8 +481,8 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                     OutlinedButton(enabled=!busy,onClick={exportChoice="encrypted" to null},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_encrypted))}
                     OutlinedButton(enabled=!busy,onClick={exportChoice="save" to null},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.save)+" .rentpdf")}
                     OutlinedButton(enabled=!busy,onClick={importLauncher.launch(arrayOf("*/*"))},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_import))}
-                    if(!s.editable&&(lease==null||entitlement.permits(Feature.LEASE_BUILDER)))TextButton(enabled=!busy,onClick={confirmation="revision"}){Text(l.s(R.string.new_revision))}
-                    if(!s.closed)Row{
+                    if(!s.editable&&entitlement.permits(Feature.DOCUMENT_CREATION))TextButton(enabled=!busy,onClick={confirmation="revision"}){Text(l.s(R.string.new_revision))}
+                    if(!s.closed&&entitlement.permits(Feature.DOCUMENT_CREATION))Row{
                         TextButton(enabled=!busy,onClick={confirmation="ANNULLED"}){Text(l.s(R.string.exchange_annulled))}
                         TextButton(enabled=!busy,onClick={confirmation="ARCHIVED"}){Text(l.s(R.string.exchange_archived))}
                     }
@@ -529,14 +530,14 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                 if(lease==null){
                 item{Text(l.s(R.string.exchange_content),style=MaterialTheme.typography.titleLarge);Text(current.inspection.address);Text(l.kind(current.inspection.kind))
                     val date=current.inspection.portableDate()
-                    if(s.editable)DateField(l,R.string.inspection_date,date,enabled=!busy,allowClear=false){value->mutate{it.setInspectionDate(value)}}
+                    if(mayEdit)DateField(l,R.string.inspection_date,date,enabled=!busy,allowClear=false){value->mutate{it.setInspectionDate(value)}}
                     else Text(l.s(R.string.inspection_date)+": "+l.dateOnly(date))
                 }
-                if(s.editable)item{OutlinedButton(enabled=!busy,onClick={roomAction="add" to null},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.add_room))}}
+                if(mayEdit)item{OutlinedButton(enabled=!busy,onClick={roomAction="add" to null},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.add_room))}}
                 current.rooms.forEach{r->
                     item{
                         Text(l.room(r.room.kind,r.room.name),style=MaterialTheme.typography.titleMedium)
-                        if(s.editable){
+                        if(mayEdit){
                             Row{
                                 TextButton(enabled=!busy,onClick={roomAction="rename" to r.room},modifier=Modifier.weight(1f)){Text(l.s(R.string.edit))}
                                 TextButton(enabled=!busy,onClick={roomAction="copy" to r.room},modifier=Modifier.weight(1f)){Text(l.s(R.string.copy))}
@@ -546,16 +547,16 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                     }
                     items(r.items,key={it.item.id}){entry->
                         Card(Modifier.fillMaxWidth()){Column(Modifier.padding(12.dp)){
-                            Text(l.element(entry.item)+" · "+l.condition(entry.item.condition),modifier=if(s.editable)Modifier.fillMaxWidth().clickable(enabled=!busy){editing=entry.item}.padding(vertical=8.dp)else Modifier)
+                            Text(l.element(entry.item)+" · "+l.condition(entry.item.condition),modifier=if(mayEdit)Modifier.fillMaxWidth().clickable(enabled=!busy){editing=entry.item}.padding(vertical=8.dp)else Modifier)
                             listOf(entry.item.comment,entry.item.damageSize,entry.item.repairCost,l.dateOnly(entry.item.repairDue),entry.item.repairStatus).filter{it.isNotBlank()}.forEach{Text(it)}
                             if(entry.item.needsRepair)Text(l.s(R.string.repair_needed))
                             entry.photos.forEach{p->PortablePhoto(l,s,p,200)
-                                if(s.editable)Row{
+                                if(mayEdit)Row{
                                     TextButton(enabled=!busy,onClick={editingPhoto=p},modifier=Modifier.weight(1f)){Text(l.s(R.string.mark_edit))}
                                     TextButton(enabled=!busy,onClick={removal=R.string.delete_photo_warning to {draft:PortableSession->draft.removePhoto(entry.item.id,p.id)}},modifier=Modifier.weight(1f)){Text(l.s(R.string.delete_photo))}
                                 }
                             }
-                            if(s.editable){
+                            if(mayEdit){
                                 Row{
                                     TextButton(enabled=!busy,onClick={editing=entry.item},modifier=Modifier.weight(1f)){Text(l.s(R.string.edit))}
                                     TextButton(enabled=!busy,onClick={removal=R.string.delete_element to {draft:PortableSession->draft.removeItem(entry.item.id)}},modifier=Modifier.weight(1f)){Text(l.s(R.string.delete))}
@@ -564,21 +565,21 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                             }
                         }}
                     }
-                    if(s.editable)item{OutlinedButton(enabled=!busy,onClick={addingItem=r.room.id},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.add_element))}}
+                    if(mayEdit)item{OutlinedButton(enabled=!busy,onClick={addingItem=r.room.id},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.add_element))}}
                 }
                 item{Text(l.s(R.string.handover),style=MaterialTheme.typography.titleLarge)}
                 RecordKind.entries.forEach{category->
                 item{
                     Text(l.recordKind(category.name),style=MaterialTheme.typography.titleMedium)
-                    if(s.editable)OutlinedButton(enabled=!busy,onClick={editingRecord=HandoverRecord(inspectionId=current.inspection.id,category=category.name,label="",recordDate=DateOnly.today().toString())},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.add_record))}
+                    if(mayEdit)OutlinedButton(enabled=!busy,onClick={editingRecord=HandoverRecord(inspectionId=current.inspection.id,category=category.name,label="",recordDate=DateOnly.today().toString())},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.add_record))}
                 }
                 items(current.records.filter{it.category==category.name},key={it.id}){r->
                     Text(r.label,style=MaterialTheme.typography.titleMedium);l.recordLines(r).forEach{(k,v)->Text("$k: $v")}
                     current.photosFor(r.id).forEach{p->
                         PortablePhoto(l,s,p,200)
-                        if(s.editable)TextButton(enabled=!busy,onClick={removal=R.string.delete_photo_warning to {draft:PortableSession->draft.removePhoto(r.id,p.id,true)}}){Text(l.s(R.string.delete_photo))}
+                        if(mayEdit)TextButton(enabled=!busy,onClick={removal=R.string.delete_photo_warning to {draft:PortableSession->draft.removePhoto(r.id,p.id,true)}}){Text(l.s(R.string.delete_photo))}
                     }
-                    if(s.editable){
+                    if(mayEdit){
                         Row{
                             TextButton(enabled=!busy,onClick={editingRecord=r},modifier=Modifier.weight(1f)){Text(l.s(R.string.edit))}
                             TextButton(enabled=!busy,onClick={removal=R.string.delete_record_warning to {draft:PortableSession->draft.removeRecord(r.id)}},modifier=Modifier.weight(1f)){Text(l.s(R.string.delete))}
@@ -599,8 +600,8 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                 }
                 }
             }
-            editingRecord?.let{r->RecordDialog(l,r,photos,r.valueCurrency,{editingRecord=null}){value->editingRecord=null;mutate{it.putRecord(value)}}}
-            editingPhoto?.let{p->PhotoEditor(l,s.file(p.original),p.marks,{editingPhoto=null}){marks->editingPhoto=null;mutate{it.annotatePhoto(p.id,marks)}}}
+            if(mayEdit)editingRecord?.let{r->RecordDialog(l,r,photos,r.valueCurrency,{editingRecord=null}){value->editingRecord=null;mutate{it.putRecord(value)}}}
+            if(mayEdit)editingPhoto?.let{p->PhotoEditor(l,s.file(p.original),p.marks,{editingPhoto=null}){marks->editingPhoto=null;mutate{it.annotatePhoto(p.id,marks)}}}
             if(adding)PartyDialog(l,{adding=false},mayEdit){name,role,custom->adding=false;mutate{it.addParty(name,role,custom)}}
             if(!locked)reviewing?.let{id->SigningReviewDialog(l,s,id,{reviewing=null},openedAttachments,{a->openAttachment(s,a)}){stamp->
                 reviewing=null;signing=stamp
@@ -613,12 +614,12 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                 AlertDialog(onDismissRequest={rejecting=null},title={Text(l.s(R.string.exchange_reject))},text={OutlinedTextField(reason,{reason=it.take(10000)},label={Text(l.s(R.string.comment))})},
                     confirmButton={TextButton(enabled=reason.isNotBlank(),onClick={rejecting=null;mutate(material=false){it.requireReview(review);it.reject(review.participantId,reason)}}){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={rejecting=null}){Text(l.s(R.string.cancel))}})
             }
-            editing?.let{item->PortableItemDialog(l,item,{editing=null}){value->editing=null;mutate{it.editItem(value)}}}
-            roomAction?.let{(action,room)->DraftRoomDialog(l,action,room,{roomAction=null}){kind,name->
+            if(mayEdit)editing?.let{item->PortableItemDialog(l,item,{editing=null}){value->editing=null;mutate{it.editItem(value)}}}
+            if(mayEdit)roomAction?.let{(action,room)->DraftRoomDialog(l,action,room,{roomAction=null}){kind,name->
                 roomAction=null
                 mutate{session->when(action){"rename"->session.renameRoom(requireNotNull(room).id,name);"copy"->session.copyRoom(requireNotNull(room).id,name);else->session.addRoom(kind,name)}}
             }}
-            addingItem?.let{roomId->
+            if(mayEdit)addingItem?.let{roomId->
                 var kind by remember{mutableStateOf(ElementKind.OTHER.name)}
                 var name by remember{mutableStateOf("")}
                 AlertDialog(onDismissRequest={addingItem=null},title={Text(l.s(R.string.add_element))},text={Column{
@@ -627,14 +628,14 @@ private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:St
                 }},confirmButton={TextButton(enabled=kind!=ElementKind.OTHER.name||name.isNotBlank(),onClick={addingItem=null;mutate{it.addItem(roomId,ElementKind.valueOf(kind),name)}}){Text(l.s(R.string.save))}},
                     dismissButton={TextButton(onClick={addingItem=null}){Text(l.s(R.string.cancel))}})
             }
-            removal?.let{(msg,action)->AlertDialog(onDismissRequest={removal=null},text={Text(l.s(msg))},
+            if(mayEdit)removal?.let{(msg,action)->AlertDialog(onDismissRequest={removal=null},text={Text(l.s(msg))},
                 confirmButton={TextButton(enabled=mayEdit,onClick={removal=null;mutate(block=action)}){Text(l.s(R.string.delete))}},
                 dismissButton={TextButton(onClick={removal=null}){Text(l.s(R.string.cancel))}})}
             confirmation?.let{action->
                 AlertDialog(onDismissRequest={confirmation=null},text={Text(l.s(if(action=="ready")R.string.exchange_lock else if(action=="revision")R.string.revision_warning else R.string.exchange_confirm_status))},
-                    confirmButton={TextButton(enabled=action!="revision"||lease==null||entitlement.permits(Feature.LEASE_BUILDER),onClick={
+                    confirmButton={TextButton(enabled=entitlement.permits(Feature.DOCUMENT_CREATION),onClick={
                         confirmation=null
-                        when(action){"ready"->mutate(material=false){it.prepare()};"revision"->runWork{open(withContext(Dispatchers.IO){store.newRevision(requireNotNull(slot),entitlement)});refresh()};else->mutate(material=false){it.setLifecycle(action)}}
+                        when(action){"ready"->mutate{it.prepare()};"revision"->runWork{open(withContext(Dispatchers.IO){store.newRevision(requireNotNull(slot),entitlement)});refresh()};else->mutate{it.setLifecycle(action)}}
                     }){Text(l.s(R.string.confirm))}},dismissButton={TextButton(onClick={confirmation=null}){Text(l.s(R.string.cancel))}})
             }
         }

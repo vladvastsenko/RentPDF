@@ -224,7 +224,7 @@
     <string name="plan_one_property">O proprietate activă</string>
     <string name="plan_unlimited_properties">Proprietăți nelimitate</string>
     <string name="plan_core">Inspecții, fotografii și semnături nelimitate</string>
-    <string name="plan_basic_reports">PDF de bază și compararea stării</string>
+    <string name="plan_basic_reports">PDF de inspecție de bază</string>
     <string name="plan_advanced_reports">PDF comparative avansate și rapoarte bilingve</string>
     <string name="plan_offline">Funcționează offline</string>
     <string name="plan_no_ads">Fără reclame</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Doar dezvoltare: bannere demonstrative Google pe ecranul principal. Necesită internet. Reclamele reale și plățile sunt dezactivate.</string>
     <string name="test_ads_unavailable">Anunț de test indisponibil. Verifică legătura și consimțământul pentru reclame.</string>
     <string name="test_ads_privacy">Confidențialitatea reclamelor</string>
+    <string name="plan_online">Conexiune la internet necesară</string>
+    <string name="free_offline_message">Free necesită internet. Reconectează-te pentru a continua; datele sunt păstrate. Ghidul și limitarea răspunderii rămân disponibile offline.</string>
+    <string name="lease_add_clause">Adaugă condiția convenită</string>
+    <string name="lease_clause_instruction">Alege un subiect și introdu doar ce au convenit părțile.</string>
+    <string name="lease_clause_topics">Modificarea chiriei|Restituirea garanției|Ocupanți și oaspeți|Animale de companie|Fumat|Reparații și întreținere|Vizite și acces|Subînchiriere|Asigurare|Predare și returnare|Notificări|Anexe</string>
+    <string name="dev_preview_free">Previzualizare Free (doar test)</string>
 </resources>

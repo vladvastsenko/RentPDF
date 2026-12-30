@@ -37,6 +37,10 @@ private val LeaseTermsSaver=listSaver<LeaseTerms,String>(
 @Composable
 internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,saveAllowed:Boolean=true,busy:Boolean=false,summary:List<Pair<String,String>> = emptyList(),failed:Boolean=false,save:(LeaseTerms)->Unit){
     var t by rememberSaveable(stateSaver=LeaseTermsSaver){mutableStateOf(initial)}
+    var addingClause by rememberSaveable{mutableStateOf(false)}
+    // Headings are translated, user-authored clauses are preserved as literal text
+    // inside the existing portable terms field (no signature/schema change).
+    val topics=l.s(R.string.lease_clause_topics).split('|')
     @Composable fun field(label:String,value:String,limit:Int=1000,tag:String="",change:(String)->Unit){
         OutlinedTextField(value,{change(it.take(limit).let{v->if(v.lastOrNull()?.isHighSurrogate()==true)v.dropLast(1)else v})},label={Text(label)},modifier=Modifier.fillMaxWidth().then(if(tag.isNotEmpty())Modifier.testTag(tag) else Modifier),minLines=if(limit>1000)3 else 1)
     }
@@ -71,6 +75,9 @@ internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,saveAllowed:
                     field(l.s(R.string.lease_utilities),t.utilities,20000){t=t.copy(utilities=it)}
                     field(l.s(R.string.lease_termination),t.termination,20000){t=t.copy(termination=it)}
                     field(l.s(R.string.lease_terms),t.terms,20000,"lease-terms"){t=t.copy(terms=it)}
+                    OutlinedButton(enabled=saveAllowed&&!busy,onClick={addingClause=true},modifier=Modifier.fillMaxWidth().testTag("lease-add-clause")){
+                        Text(l.s(R.string.lease_add_clause))
+                    }
                     if(!t.valid())Text(l.s(R.string.lease_invalid),color=MaterialTheme.colorScheme.error)
                     if(compactHeight)actions()
                 }
@@ -78,7 +85,33 @@ internal fun LeaseEditor(l:Labels,initial:LeaseTerms,close:()->Unit,saveAllowed:
               }
             }
         }
+        if(addingClause&&saveAllowed)LeaseClauseDialog(l,topics,t.terms,{addingClause=false}){value->
+            t=t.copy(terms=value);addingClause=false
+        }
     }
+}
+
+/** Adds a clause only after the user enters an explicit agreement. No pre-selected
+ * permission, legal deadline, rent increase or penalty is ever inserted. */
+internal fun appendLeaseClause(existing:String,heading:String,value:String):String?{
+    if(heading.isBlank()||value.isBlank())return null
+    val next=listOf(existing.trimEnd(),heading.trim()+": "+value.trim()).filter{it.isNotBlank()}.joinToString("\n\n")
+    return next.takeIf{it.length<=20000}
+}
+@Composable
+private fun LeaseClauseDialog(l:Labels,topics:List<String>,existing:String,close:()->Unit,save:(String)->Unit){
+    var selected by rememberSaveable{mutableStateOf("0")}
+    var value by rememberSaveable{mutableStateOf("")}
+    val heading=topics.getOrNull(selected.toIntOrNull()?:-1).orEmpty()
+    val next=appendLeaseClause(existing,heading,value)
+    AlertDialog(onDismissRequest=close,title={Text(l.s(R.string.lease_add_clause))},text={
+        Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)){
+            Text(l.s(R.string.lease_clause_instruction))
+            Choice(l.s(R.string.lease_terms),topics.indices.map{it.toString()},selected,{topics[it.toInt()]},"lease-clause-topic"){selected=it}
+            OutlinedTextField(value,{value=it.take(20000).let{v->if(v.lastOrNull()?.isHighSurrogate()==true)v.dropLast(1)else v}},label={Text(heading)},modifier=Modifier.fillMaxWidth().testTag("lease-clause-value"),minLines=3)
+        }
+    },confirmButton={TextButton(enabled=next!=null,onClick={next?.let(save)},modifier=Modifier.testTag("lease-clause-confirm")){Text(l.s(R.string.save))}},
+        dismissButton={TextButton(onClick=close){Text(l.s(R.string.cancel))}})
 }
 
 @Composable

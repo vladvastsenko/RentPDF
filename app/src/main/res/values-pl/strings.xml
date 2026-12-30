@@ -224,7 +224,7 @@
     <string name="plan_one_property">Jeden aktywny obiekt</string>
     <string name="plan_unlimited_properties">Nieograniczona liczba obiektów</string>
     <string name="plan_core">Nieograniczone kontrole, zdjęcia i podpisy</string>
-    <string name="plan_basic_reports">Podstawowe PDF i porównanie stanu</string>
+    <string name="plan_basic_reports">Podstawowe PDF z kontroli</string>
     <string name="plan_advanced_reports">Rozszerzone PDF porównawcze i raporty dwujęzyczne</string>
     <string name="plan_offline">Działa offline</string>
     <string name="plan_no_ads">Bez reklam</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Tylko do testów: banery demonstracyjne Google na ekranie głównym. Wymaga internetu. Prawdziwe reklamy i płatności wyłączone.</string>
     <string name="test_ads_unavailable">Reklama testowa niedostępna. Sprawdź połączenie i zgodę na reklamy.</string>
     <string name="test_ads_privacy">Opcje prywatności reklam</string>
+    <string name="plan_online">Wymagane połączenie z internetem</string>
+    <string name="free_offline_message">Free wymaga internetu. Połącz się ponownie, aby kontynuować; dane zostaną zachowane. Instrukcja i ograniczenie odpowiedzialności są dostępne offline.</string>
+    <string name="lease_add_clause">Dodaj uzgodniony warunek</string>
+    <string name="lease_clause_instruction">Wybierz temat i wpisz wyłącznie uzgodnienia stron.</string>
+    <string name="lease_clause_topics">Zmiana czynszu|Zwrot kaucji|Mieszkańcy i goście|Zwierzęta|Palenie|Naprawy i konserwacja|Wizyty i dostęp|Podnajem|Ubezpieczenie|Przekazanie i zwrot|Powiadomienia|Załączniki</string>
+    <string name="dev_preview_free">Podgląd Free (tylko test)</string>
 </resources>

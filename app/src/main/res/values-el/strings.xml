@@ -224,7 +224,7 @@
     <string name="plan_one_property">Ένα ενεργό ακίνητο</string>
     <string name="plan_unlimited_properties">Απεριόριστα ακίνητα</string>
     <string name="plan_core">Απεριόριστοι έλεγχοι, φωτογραφίες και υπογραφές</string>
-    <string name="plan_basic_reports">Βασικά PDF και σύγκριση κατάστασης</string>
+    <string name="plan_basic_reports">Βασικά PDF επιθεώρησης</string>
     <string name="plan_advanced_reports">Προηγμένα συγκριτικά PDF και δίγλωσσες αναφορές</string>
     <string name="plan_offline">Λειτουργεί εκτός σύνδεσης</string>
     <string name="plan_no_ads">Χωρίς διαφημίσεις</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Μόνο για ανάπτυξη: δοκιμαστικά banner Google στην αρχική οθόνη. Απαιτείται διαδίκτυο. Πραγματικές διαφημίσεις και πληρωμές απενεργοποιημένες.</string>
     <string name="test_ads_unavailable">Η δοκιμαστική διαφήμιση δεν είναι διαθέσιμη. Ελέγξτε σύνδεση και συγκατάθεση.</string>
     <string name="test_ads_privacy">Απόρρητο διαφημίσεων</string>
+    <string name="plan_online">Απαιτείται σύνδεση στο διαδίκτυο</string>
+    <string name="free_offline_message">Το Free απαιτεί διαδίκτυο. Συνδεθείτε ξανά για να συνεχίσετε· τα δεδομένα διατηρούνται. Το εγχειρίδιο και η αποποίηση ευθύνης είναι διαθέσιμα εκτός σύνδεσης.</string>
+    <string name="lease_add_clause">Προσθήκη συμφωνημένου όρου</string>
+    <string name="lease_clause_instruction">Επιλέξτε θέμα και εισαγάγετε μόνο όσα συμφώνησαν τα μέρη.</string>
+    <string name="lease_clause_topics">Αναπροσαρμογή μισθώματος|Επιστροφή εγγύησης|Ένοικοι και επισκέπτες|Κατοικίδια|Κάπνισμα|Επισκευές και συντήρηση|Επισκέψεις και πρόσβαση|Υπεκμίσθωση|Ασφάλιση|Παράδοση και επιστροφή|Ειδοποιήσεις|Παραρτήματα</string>
+    <string name="dev_preview_free">Προεπισκόπηση Free (μόνο δοκιμή)</string>
 </resources>

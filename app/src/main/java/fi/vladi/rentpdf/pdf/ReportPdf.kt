@@ -18,7 +18,10 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 data class PdfOptions(val language:String="system",val second:String="",val paper:String="A4",val photosPerPage:Int=4,val comparison:Boolean=false,val kind:ReportKind=ReportKind.FULL,val profile:PdfProfile=PdfProfile(),val customTitle:String="",val customNotes:String="")
+fun allowedReportKinds(entitlement:Entitlement):List<ReportKind> =
+    if(entitlement.permits(Feature.HANDOVER))ReportKind.entries else listOf(ReportKind.CONDITION,ReportKind.DAMAGE)
 fun PdfOptions.forEntitlement(entitlement:Entitlement,propertyId:String,signed:Boolean=false)=copy(
+    kind=if(signed||kind in allowedReportKinds(entitlement))kind else ReportKind.CONDITION,
     second=second.takeIf{entitlement.permits(Feature.BILINGUAL_PDF,propertyId)}.orEmpty(),
     comparison=comparison&&(signed||entitlement.permits(Feature.EXTENDED_COMPARISON,propertyId))
 )

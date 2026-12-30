@@ -224,7 +224,7 @@
     <string name="plan_one_property">Один активний об’єкт</string>
     <string name="plan_unlimited_properties">Необмежена кількість об’єктів</string>
     <string name="plan_core">Необмежені перевірки, фото й підписи</string>
-    <string name="plan_basic_reports">Базові PDF та порівняння стану</string>
+    <string name="plan_basic_reports">Базові PDF оглядів</string>
     <string name="plan_advanced_reports">Розширені порівняльні PDF і двомовні звіти</string>
     <string name="plan_offline">Працює без інтернету</string>
     <string name="plan_no_ads">Без реклами</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Лише для розробки: демонстраційні банери Google на головному екрані. Потрібен інтернет. Справжню рекламу й платежі вимкнено.</string>
     <string name="test_ads_unavailable">Тестова реклама недоступна. Перевірте інтернет і згоду на рекламу.</string>
     <string name="test_ads_privacy">Конфіденційність реклами</string>
+    <string name="plan_online">Потрібне підключення до інтернету</string>
+    <string name="free_offline_message">Для Free потрібен інтернет. Підключіться знову, щоб продовжити; ваші дані збережено. Посібник і відмова від відповідальності доступні офлайн.</string>
+    <string name="lease_add_clause">Додати погоджену умову</string>
+    <string name="lease_clause_instruction">Виберіть тему й зазначте лише те, про що домовилися сторони.</string>
+    <string name="lease_clause_topics">Зміна орендної плати|Повернення застави|Мешканці та гості|Домашні тварини|Куріння|Ремонт і обслуговування|Відвідування й доступ|Суборенда|Страхування|Передача і повернення|Сповіщення|Додатки</string>
+    <string name="dev_preview_free">Режим Free (лише для перевірки)</string>
 </resources>

@@ -2,6 +2,8 @@ package fi.vladi.rentpdf
 
 import fi.vladi.rentpdf.data.*
 import fi.vladi.rentpdf.pdf.PdfOptions
+import fi.vladi.rentpdf.pdf.ReportKind
+import fi.vladi.rentpdf.pdf.allowedReportKinds
 import fi.vladi.rentpdf.pdf.forEntitlement
 import org.junit.Assert.*
 import org.junit.Test
@@ -38,11 +40,20 @@ class EntitlementsTest {
         assertTrue(premium.canCreateProperty(ids,""))
         assertTrue(Feature.entries.all{premium.permits(it,"b")})
     }
-    @Test fun coreAndSigningAreAlwaysFreeAndNoAdvertising(){
+    @Test fun onlineFreeKeepsBasicInspectionAndSigningWhilePremiumUnlocksRentalDocuments(){
         listOf(free,personal,premium).forEach { grant->
-            listOf(Feature.CORE,Feature.BASIC_PDF,Feature.BASIC_COMPARISON,Feature.SIGNING).forEach{assertTrue(grant.permits(it,"outside"))}
-            assertFalse(grant.adsEnabled)
+            listOf(Feature.CORE,Feature.BASIC_PDF,Feature.SIGNING).forEach{assertTrue(grant.permits(it,"outside"))}
+            assertTrue(grant.canWork(true))
         }
+        assertFalse(free.canWork(false))
+        assertTrue(premium.canWork(false))
+        assertTrue(free.adsEnabled)
+        assertFalse(premium.adsEnabled)
+        listOf(Feature.BASIC_COMPARISON,Feature.HANDOVER,Feature.DOCUMENT_CREATION,Feature.LEASE_BUILDER,Feature.TEMPLATES,Feature.BACKUPS).forEach{
+            assertFalse(free.permits(it));assertTrue(premium.permits(it))
+        }
+        assertEquals(listOf(ReportKind.CONDITION,ReportKind.DAMAGE),allowedReportKinds(free))
+        assertEquals(ReportKind.entries,allowedReportKinds(premium))
         assertFalse(free.permits(Feature.LEASE_BUILDER));assertFalse(personal.permits(Feature.LEASE_BUILDER));assertTrue(premium.permits(Feature.LEASE_BUILDER))
         assertEquals(499,BillingPlan.PROPERTY_UNLOCK_EUR_CENTS)
         assertEquals(299,BillingPlan.MONTHLY_EUR_CENTS)
@@ -57,10 +68,10 @@ class EntitlementsTest {
     }
     @Test fun storedPdfPreferencesCannotBypassPlanButSigningKeepsComparison(){
         val options=PdfOptions(language="fi",second="ru",comparison=true)
-        assertEquals(options.copy(second="",comparison=false),options.forEntitlement(free,"a"))
+        assertEquals(options.copy(second="",comparison=false,kind=ReportKind.CONDITION),options.forEntitlement(free,"a"))
         assertEquals(options.copy(second=""),options.forEntitlement(free,"a",signed=true))
-        assertEquals(options,options.forEntitlement(personal,"a"))
-        assertEquals(options.copy(second="",comparison=false),options.forEntitlement(personal,"b"))
+        assertEquals(options.copy(kind=ReportKind.CONDITION),options.forEntitlement(personal,"a"))
+        assertEquals(options.copy(second="",comparison=false,kind=ReportKind.CONDITION),options.forEntitlement(personal,"b"))
         assertEquals(options,options.forEntitlement(premium,"b"))
     }
 }

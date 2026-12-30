@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Začnite pregled",
-    "body": "Izberite Nov pregled, stanovanje, vrsto in datum, nato Začni pregled. Ob izselitvi lahko povežete zaključen pregled ob vselitvi. Predloge Premium prenesejo strukturo, ne opažanj."
+    "body": "Izberite Nov pregled, stanovanje, vrsto in datum, nato Začni pregled. Ob izselitvi lahko povežete zaključen pregled ob vselitvi. Predloge Premium prenesejo strukturo, ne opažanj.\n\nPremium · Primerjava stanja"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Predaja",
+    "title": "4. Predaja · Premium",
     "body": "V Podatki o predaji vnesite ključe, količine, odčitke števcev, datume in inventar. Dodajte fotografijo, model in serijsko številko. Pred shranjevanjem preverite črtno kodo/OCR. Galerija in dokumenti so ločeni."
   },
   {
     "id": "step-5",
     "title": "5. Zaključite in primerjajte",
-    "body": "Preverite in izberite Zaključi pregled za zaklep. Popravki prek Ustvari popravljeno revizijo zahtevajo nove podpise. Ob izselitvi znova ocenite stanje. V Primerjava stanja izberite dva pregleda istega stanovanja. Aplikacija ne določa odgovornosti ali odbitkov varščine."
+    "body": "Preverite in izberite Zaključi pregled za zaklep. Popravki prek Ustvari popravljeno revizijo zahtevajo nove podpise. Ob izselitvi znova ocenite stanje. V Primerjava stanja izberite dva pregleda istega stanovanja. Aplikacija ne določa odgovornosti ali odbitkov varščine.\n\nPremium · Primerjava stanja"
   },
   {
     "id": "step-6",
     "title": "6. Ustvarite PDF",
-    "body": "Odprite Poročilo PDF, izberite vrsto, jezik, A4/A3, fotografije in postavitev. Napredni/dvojezični PDF je odvisen od paketa. Ustvari PDF, predogled, Deli. PDF berljiv brez aplikacije; za podpis uporabite .rentpdf."
+    "body": "Odprite Poročilo PDF, izberite vrsto, jezik, A4/A3, fotografije in postavitev. Napredni/dvojezični PDF je odvisen od paketa. Ustvari PDF, predogled, Deli. PDF berljiv brez aplikacije; za podpis uporabite .rentpdf.\n\nPremium · Primopredajni zapisnik nepremičnine · Inventar · Primerjava stanja"
   },
   {
     "id": "step-7",
-    "title": "7. Pošljite v podpis",
+    "title": "7. Pošljite v podpis · Premium",
     "body": "Iz pregleda odprite Podpisovanje in izmenjava datotek, dodajte imena, vloge in priloge. Pripravljeno za podpis zaklene različico; spremembe zahtevajo novo različico in podpise. Pošljite Deli .rentpdf vsaki stranki. Za zaupne podatke Deli šifrirano kopijo; geslo vsaj 8 znakov pošljite ločeno. Datoteka lahko vsebuje izvirne fotografije, metapodatke in priloge."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free in Premium",
-    "body": "Prejemanje in podpisovanje dokumentov je vedno brezplačno.\n\nBrezplačni\n• Ena aktivna nepremičnina\n• Neomejeni pregledi, fotografije in podpisi\n• Osnovni PDF in primerjava stanja\n• Deluje brez povezave\n\nPremium\n• Neomejeno nepremičnin\n• Napredni primerjalni PDF in dvojezična poročila\n• Predloge pregledov\n• Ustvari šifrirano kopijo\n• Najemna pogodba\n\nNa začetnem zaslonu odprite Najemna pogodba. Izberite nepremičnino, dodajte najemodajalca in najemnika ter vnesite najemnino, datume in pogoje. Preglejte in shranite osnutek pred pošiljanjem v podpis. Vnesite svoje pogoje. Pred podpisom preverite lokalne zahteve."
+    "body": "Prejemanje in podpisovanje dokumentov je vedno brezplačno.\n\nBrezplačni\n• Ena aktivna nepremičnina\n• Neomejeni pregledi, fotografije in podpisi\n• Osnovni PDF pregledov\n• Potrebna je internetna povezava\n• Spletni oglasi (načrtovano)\n\nPremium\n• Neomejeno nepremičnin\n• Deluje brez povezave\n• Brez oglasov\n• Podatki o predaji\n• Inventar\n• Primerjava stanja\n• Napredni primerjalni PDF in dvojezična poročila\n• Predloge pregledov\n• Ustvari šifrirano kopijo\n• Najemna pogodba\n\nNa začetnem zaslonu odprite Najemna pogodba. Izberite nepremičnino, dodajte najemodajalca in najemnika ter vnesite najemnino, datume in pogoje. Preglejte in shranite osnutek pred pošiljanjem v podpis. Vnesite svoje pogoje. Pred podpisom preverite lokalne zahteve.\n\nPremium deluje brez povezave do 7 dni po preverjanju. Poveži se za preverjanje dostopa."
   }
 ]

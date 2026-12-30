@@ -224,7 +224,7 @@
     <string name="plan_one_property">Yksi aktiivinen kohde</string>
     <string name="plan_unlimited_properties">Rajattomasti kohteita</string>
     <string name="plan_core">Rajattomasti tarkastuksia, kuvia ja allekirjoituksia</string>
-    <string name="plan_basic_reports">Perus-PDF:t ja kunnon vertailu</string>
+    <string name="plan_basic_reports">Tarkastusten perus-PDF:t</string>
     <string name="plan_advanced_reports">Laajat vertailu-PDF:t ja kaksikieliset raportit</string>
     <string name="plan_offline">Toimii offline-tilassa</string>
     <string name="plan_no_ads">Ei mainoksia</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Vain kehitykseen: Googlen testibannerit aloitusnäytössä. Vaatii internetin. Oikeat mainokset ja maksut eivät ole käytössä.</string>
     <string name="test_ads_unavailable">Testimainos ei ole käytettävissä. Tarkista yhteys ja mainossuostumus.</string>
     <string name="test_ads_privacy">Mainosten tietosuoja-asetukset</string>
+    <string name="plan_online">Internet-yhteys vaaditaan</string>
+    <string name="free_offline_message">Free vaatii internet-yhteyden. Yhdistä uudelleen jatkaaksesi; tietosi säilyvät. Ohje ja vastuuvapauslauseke ovat käytettävissä offline-tilassa.</string>
+    <string name="lease_add_clause">Lisää sovittu ehto</string>
+    <string name="lease_clause_instruction">Valitse aihe ja kirjaa vain osapuolten sopima ehto.</string>
+    <string name="lease_clause_topics">Vuokrankorotukset|Vakuuden palautus|Asukkaat ja vieraat|Lemmikit|Tupakointi|Korjaukset ja kunnossapito|Käynnit ja pääsy|Alivuokraus|Vakuutukset|Luovutus ja palautus|Ilmoitukset|Liitteet</string>
+    <string name="dev_preview_free">Free-esikatselu (vain testaus)</string>
 </resources>

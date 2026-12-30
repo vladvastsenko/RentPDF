@@ -121,7 +121,10 @@ class ExchangeStore internal constructor(context:Context,directory:File,private 
             s.savedCopyVersion=SavedCopyVersion(slot,newHash)
         }finally{tmp.delete()}
     }
-    fun create(after:InspectionDetails,before:InspectionDetails?,photos:PhotoStore):String=createDocument(after,before,photos,null)
+    fun create(after:InspectionDetails,before:InspectionDetails?,photos:PhotoStore,entitlement:Entitlement=PrototypeEntitlements.current()):String{
+        check(entitlement.permits(Feature.DOCUMENT_CREATION))
+        return createDocument(after,before,photos,null)
+    }
     fun createLease(property:Property,terms:LeaseTerms,entitlement:Entitlement,photos:PhotoStore):String{
         check(entitlement.permits(Feature.LEASE_BUILDER));require(terms.valid()&&property.address.isNotBlank())
         val i=Inspection(propertyId=property.id,kind=CheckKind.CUSTOM.name,propertyName=property.name,address=property.address,owner=property.owner,tenant=property.tenant,observedDate=DateOnly.today().toString())
@@ -177,7 +180,7 @@ class ExchangeStore internal constructor(context:Context,directory:File,private 
     fun newRevision(slot:String,entitlement:Entitlement=PrototypeEntitlements.current()):String{
         val s=open(slot)
         try{
-            check(s.lease==null||entitlement.permits(Feature.LEASE_BUILDER))
+            check(entitlement.permits(Feature.DOCUMENT_CREATION))
             s.revise();return keep(s)
         }finally{s.close()}
     }

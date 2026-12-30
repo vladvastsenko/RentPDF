@@ -224,7 +224,7 @@
     <string name="plan_one_property">Un immobile attivo</string>
     <string name="plan_unlimited_properties">Immobili illimitati</string>
     <string name="plan_core">Ispezioni, foto e firme illimitate</string>
-    <string name="plan_basic_reports">PDF di base e confronto dello stato</string>
+    <string name="plan_basic_reports">PDF di ispezione di base</string>
     <string name="plan_advanced_reports">PDF comparativi avanzati e rapporti bilingui</string>
     <string name="plan_offline">Funziona offline</string>
     <string name="plan_no_ads">Senza pubblicità</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Solo sviluppo: banner dimostrativi Google nella schermata iniziale. Richiede internet. Annunci reali e pagamenti disattivati.</string>
     <string name="test_ads_unavailable">Annuncio di prova non disponibile. Controlla connessione e consenso.</string>
     <string name="test_ads_privacy">Opzioni privacy annunci</string>
+    <string name="plan_online">Connessione internet necessaria</string>
+    <string name="free_offline_message">Free richiede internet. Riconnettiti per continuare; i dati rimangono salvati. Guida e limitazione di responsabilità sono disponibili offline.</string>
+    <string name="lease_add_clause">Aggiungi condizione concordata</string>
+    <string name="lease_clause_instruction">Scegli un argomento e inserisci solo quanto concordato dalle parti.</string>
+    <string name="lease_clause_topics">Adeguamento del canone|Restituzione del deposito|Occupanti e ospiti|Animali domestici|Fumo|Riparazioni e manutenzione|Visite e accesso|Sublocazione|Assicurazione|Consegna e riconsegna|Comunicazioni|Allegati</string>
+    <string name="dev_preview_free">Anteprima Free (solo test)</string>
 </resources>

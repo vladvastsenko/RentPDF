@@ -20,6 +20,18 @@ import java.util.concurrent.atomic.AtomicReference
 @RunWith(AndroidJUnit4::class)
 class LeaseEditorStateTest{
     @get:Rule val ui=createComposeRule()
+    @Test fun guidedClauseAddsOnlyUserAgreedText(){
+        val l=Labels(localizedContext(InstrumentationRegistry.getInstrumentation().targetContext,"en"))
+        val saved=AtomicReference<LeaseTerms?>()
+        ui.setContent { MaterialTheme { LeaseEditor(l,LeaseTerms(start="2027-01-01",rent="750",terms="Existing"),{}){saved.set(it)} } }
+        ui.onNodeWithTag("lease-add-clause").performScrollTo().performClick()
+        ui.onNodeWithTag("lease-clause-confirm").assertIsNotEnabled()
+        ui.onNodeWithTag("lease-clause-value").performTextInput("As agreed separately")
+        ui.onNodeWithTag("lease-clause-confirm").assertIsEnabled().performClick()
+        ui.onNodeWithTag("lease-terms").performScrollTo().assertTextContains("Existing",substring=true)
+        ui.onNodeWithTag("lease-terms").assertTextContains("Rent adjustments: As agreed separately",substring=true)
+    }
+
     @Test fun restoredEditorKeepsInvalidAndUnsavedTermsUntilGrantReturns(){
         val tester=StateRestorationTester(ui)
         val l=Labels(localizedContext(InstrumentationRegistry.getInstrumentation().targetContext,"en"))

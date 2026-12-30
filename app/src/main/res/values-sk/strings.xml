@@ -224,7 +224,7 @@
     <string name="plan_one_property">Jedna aktívna nehnuteľnosť</string>
     <string name="plan_unlimited_properties">Neobmedzený počet nehnuteľností</string>
     <string name="plan_core">Neobmedzené kontroly, fotografie a podpisy</string>
-    <string name="plan_basic_reports">Základné PDF a porovnanie stavu</string>
+    <string name="plan_basic_reports">Základné PDF kontrol</string>
     <string name="plan_advanced_reports">Rozšírené porovnávacie PDF a dvojjazyčné správy</string>
     <string name="plan_offline">Funguje offline</string>
     <string name="plan_no_ads">Bez reklám</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Len na vývoj: ukážkové bannery Google na úvodnej obrazovke. Vyžaduje internet. Skutočné reklamy a platby sú vypnuté.</string>
     <string name="test_ads_unavailable">Testovacia reklama nie je dostupná. Skontrolujte pripojenie a súhlas s reklamami.</string>
     <string name="test_ads_privacy">Ochrana súkromia reklám</string>
+    <string name="plan_online">Vyžaduje sa pripojenie na internet</string>
+    <string name="free_offline_message">Free vyžaduje internet. Znova sa pripojte a pokračujte; údaje zostanú zachované. Príručka a obmedzenie zodpovednosti sú dostupné offline.</string>
+    <string name="lease_add_clause">Pridať dohodnutú podmienku</string>
+    <string name="lease_clause_instruction">Vyberte tému a zadajte len dohodu strán.</string>
+    <string name="lease_clause_topics">Zmena nájomného|Vrátenie zábezpeky|Obyvatelia a hostia|Domáce zvieratá|Fajčenie|Opravy a údržba|Návštevy a prístup|Podnájom|Poistenie|Odovzdanie a vrátenie|Oznámenia|Prílohy</string>
+    <string name="dev_preview_free">Náhľad Free (len test)</string>
 </resources>

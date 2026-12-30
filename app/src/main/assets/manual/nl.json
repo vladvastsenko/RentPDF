@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Start inspectie",
-    "body": "Kies Nieuwe inspectie, woning, type en datum, daarna Inspectie starten. Bij vertrek kan de afgeronde intrekinspectie worden gekoppeld. Premium-sjablonen hergebruiken alleen de structuur."
+    "body": "Kies Nieuwe inspectie, woning, type en datum, daarna Inspectie starten. Bij vertrek kan de afgeronde intrekinspectie worden gekoppeld. Premium-sjablonen hergebruiken alleen de structuur.\n\nPremium · Staat vergelijken"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Overdracht",
+    "title": "4. Overdracht · Premium",
     "body": "In Overdrachtsgegevens: sleutels, aantallen, meterstanden, datums en inventaris. Voeg foto, model en serienummer toe. Controleer barcode/OCR vóór opslaan. Galerij en documenten staan apart."
   },
   {
     "id": "step-5",
     "title": "5. Afronden en vergelijken",
-    "body": "Controleer en kies Inspectie afronden om te vergrendelen. Correcties via Gecorrigeerde revisie maken vragen nieuwe handtekeningen. Beoordeel bij vertrek opnieuw. Kies in Staat vergelijken twee inspecties van dezelfde woning. De app bepaalt geen aansprakelijkheid of borginhouding."
+    "body": "Controleer en kies Inspectie afronden om te vergrendelen. Correcties via Gecorrigeerde revisie maken vragen nieuwe handtekeningen. Beoordeel bij vertrek opnieuw. Kies in Staat vergelijken twee inspecties van dezelfde woning. De app bepaalt geen aansprakelijkheid of borginhouding.\n\nPremium · Staat vergelijken"
   },
   {
     "id": "step-6",
     "title": "6. PDF maken",
-    "body": "Open PDF-rapport, kies type, taal, A4/A3, foto’s en layout. Uitgebreide/tweetalige PDF is planaf­hankelijk. PDF maken, voorbeeld, Delen. PDF leesbaar zonder app; .rentpdf voor ondertekening."
+    "body": "Open PDF-rapport, kies type, taal, A4/A3, foto’s en layout. Uitgebreide/tweetalige PDF is planaf­hankelijk. PDF maken, voorbeeld, Delen. PDF leesbaar zonder app; .rentpdf voor ondertekening.\n\nPremium · Overdrachtsrapport van het pand · Inventaris · Staat vergelijken"
   },
   {
     "id": "step-7",
-    "title": "7. Stuur ter ondertekening",
+    "title": "7. Stuur ter ondertekening · Premium",
     "body": "Open vanuit de inspectie Ondertekenen en bestanden uitwisselen, voeg namen, rollen en bijlagen toe. Klaar voor ondertekening zet de versie vast. Wijzigingen vragen nieuwe versie en handtekeningen. Stuur .rentpdf delen naar elke partij. Voor vertrouwelijke inhoud Versleutelde kopie delen, wachtwoord van minimaal 8 tekens apart. Het bestand kan originele foto’s, metadata en bijlagen bevatten."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free en Premium",
-    "body": "Documenten ontvangen en ondertekenen is altijd gratis.\n\nGratis\n• Eén actief object\n• Onbeperkte inspecties, foto's en handtekeningen\n• Basis-PDF's en conditievergelijking\n• Werkt offline\n\nPremium\n• Onbeperkt aantal objecten\n• Uitgebreide vergelijkings-PDF's en tweetalige rapporten\n• Inspectiesjablonen\n• Versleutelde back-up maken\n• Huurovereenkomst\n\nOpen Huurovereenkomst op het startscherm. Selecteer de woning, voeg verhuurder en huurder toe en vul huur, datums en voorwaarden in. Controleer en bewaar het concept vóór verzending ter ondertekening. Voer uw eigen voorwaarden in. Controleer de lokale vereisten voordat u ondertekent."
+    "body": "Documenten ontvangen en ondertekenen is altijd gratis.\n\nGratis\n• Eén actief object\n• Onbeperkte inspecties, foto's en handtekeningen\n• Basisinspectie-PDF’s\n• Internetverbinding vereist\n• Advertenties online (gepland)\n\nPremium\n• Onbeperkt aantal objecten\n• Werkt offline\n• Geen advertenties\n• Overdrachtsgegevens\n• Inventaris\n• Staat vergelijken\n• Uitgebreide vergelijkings-PDF's en tweetalige rapporten\n• Inspectiesjablonen\n• Versleutelde back-up maken\n• Huurovereenkomst\n\nOpen Huurovereenkomst op het startscherm. Selecteer de woning, voeg verhuurder en huurder toe en vul huur, datums en voorwaarden in. Controleer en bewaar het concept vóór verzending ter ondertekening. Voer uw eigen voorwaarden in. Controleer de lokale vereisten voordat u ondertekent.\n\nPremium werkt tot 7 dagen na verificatie offline. Maak verbinding om toegang te verifiëren."
   }
 ]

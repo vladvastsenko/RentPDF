@@ -31,11 +31,12 @@ fun PlansScreen(l: Labels, state: PremiumUiState, restore: () -> Unit, buy: (Str
         if(BuildConfig.BILLING_QA)Text(l.s(R.string.billing_test_mode),style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.error)
         Text(l.s(R.string.plan_sign_free),style=MaterialTheme.typography.bodyMedium)
         PlanCard(l,l.s(R.string.plan_free),entitlement.plan==Plan.FREE,
-            listOf(R.string.plan_one_property,R.string.plan_core,R.string.plan_basic_reports,R.string.plan_offline,R.string.plan_no_ads))
+            listOf(R.string.plan_one_property,R.string.plan_core,R.string.plan_basic_reports,R.string.plan_online,R.string.plan_ads))
         PlanCard(l,l.s(R.string.premium),entitlement.premium,
-            listOf(R.string.plan_unlimited_properties,R.string.plan_core,R.string.plan_advanced_reports,
-                R.string.plan_no_ads,R.string.templates_title,R.string.backup_create,R.string.lease_agreement)) {
-            if (BuildConfig.DEVELOPER_PREMIUM) Text(l.s(R.string.dev_mode),style=MaterialTheme.typography.bodySmall)
+            listOf(R.string.plan_unlimited_properties,R.string.plan_core,R.string.plan_offline,R.string.plan_no_ads,
+                R.string.handover,R.string.inventory,R.string.comparison,R.string.plan_advanced_reports,
+                R.string.lease_agreement,R.string.templates_title,R.string.backup_create)) {
+            if (BuildConfig.DEVELOPER_PREMIUM&&entitlement.premium) Text(l.s(R.string.dev_mode),style=MaterialTheme.typography.bodySmall)
             if (state.enabled) {
                 Text(l.s(R.string.billing_offline_limit,PremiumPolicy.OFFLINE_DAYS),style=MaterialTheme.typography.bodySmall)
                 if (state.refreshing || state.purchasing) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -64,10 +65,7 @@ fun PlansScreen(l: Labels, state: PremiumUiState, restore: () -> Unit, buy: (Str
                 Text(l.s(R.string.plan_payments_disabled),style=MaterialTheme.typography.bodySmall)
             }
         }
-        PlanCard(l,l.s(R.string.plan_personal),entitlement.plan==Plan.PERSONAL,
-            listOf(R.string.plan_one_property,R.string.plan_advanced_reports)) {
-            Text(l.s(R.string.billing_personal_planned),style=MaterialTheme.typography.bodySmall)
-        }
+        // The unlaunched Personal purchase is intentionally not offered in the new two-plan model.
     }
 }
 

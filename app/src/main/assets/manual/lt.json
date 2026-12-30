@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Pradėkite apžiūrą",
-    "body": "Pasirinkite Nauja apžiūra, būstą, tipą ir datą, tada Pradėti apžiūrą. Išsikeliant galima susieti užbaigtą įsikėlimo apžiūrą. Premium šablonai perima struktūrą, ne pastabas."
+    "body": "Pasirinkite Nauja apžiūra, būstą, tipą ir datą, tada Pradėti apžiūrą. Išsikeliant galima susieti užbaigtą įsikėlimo apžiūrą. Premium šablonai perima struktūrą, ne pastabas.\n\nPremium · Palyginti būklę"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Perdavimo duomenys",
+    "title": "4. Perdavimo duomenys · Premium",
     "body": "Perdavimo duomenys įrašykite raktus, kiekius, skaitiklių rodmenis, datas ir inventorių. Pridėkite nuotrauką, modelį ir serijos numerį. Patikrinkite brūkšninį kodą/OCR prieš išsaugodami. Būsto galerija ir dokumentai atskirai."
   },
   {
     "id": "step-5",
     "title": "5. Užbaikite ir palyginkite",
-    "body": "Patikrinkite ir pasirinkite Užbaigti apžiūrą, kad užrakintumėte. Taisymas per Sukurti pataisytą redakciją reikalauja naujų parašų. Išsikeliant įvertinkite iš naujo. Palyginti būklę pasirinkite dvi to paties būsto apžiūras. Programėlė nenustato atsakomybės ar išskaitų iš užstato."
+    "body": "Patikrinkite ir pasirinkite Užbaigti apžiūrą, kad užrakintumėte. Taisymas per Sukurti pataisytą redakciją reikalauja naujų parašų. Išsikeliant įvertinkite iš naujo. Palyginti būklę pasirinkite dvi to paties būsto apžiūras. Programėlė nenustato atsakomybės ar išskaitų iš užstato.\n\nPremium · Palyginti būklę"
   },
   {
     "id": "step-6",
     "title": "6. Sukurkite PDF",
-    "body": "Atverkite PDF ataskaita, pasirinkite tipą, kalbą, A4/A3, nuotraukas ir maketą. Išplėstas/dvikalbis PDF priklauso nuo plano. Kurti PDF, peržiūra, Bendrinti. PDF skaitomas be programėlės; .rentpdf skirtas pasirašymui."
+    "body": "Atverkite PDF ataskaita, pasirinkite tipą, kalbą, A4/A3, nuotraukas ir maketą. Išplėstas/dvikalbis PDF priklauso nuo plano. Kurti PDF, peržiūra, Bendrinti. PDF skaitomas be programėlės; .rentpdf skirtas pasirašymui.\n\nPremium · Nekilnojamojo turto priėmimo-perdavimo aktas · Inventorius · Palyginti būklę"
   },
   {
     "id": "step-7",
-    "title": "7. Siųskite pasirašyti",
+    "title": "7. Siųskite pasirašyti · Premium",
     "body": "Iš apžiūros atidarykite Pasirašymas ir failų mainai, pridėkite šalių vardus, vaidmenis ir priedus. Paruošta pasirašyti užfiksuoja versiją; pakeitimams reikia naujos versijos ir parašų. Siųskite Bendrinti .rentpdf kiekvienai šaliai. Konfidencialiam turiniui Bendrinti užšifruotą kopiją; bent 8 simbolių slaptažodį perduokite atskirai. Faile gali būti originalių nuotraukų, metaduomenų ir priedų."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free ir Premium",
-    "body": "Dokumentų gavimas ir pasirašymas visada nemokamas.\n\nNemokamas\n• Vienas aktyvus objektas\n• Neribotos apžiūros, nuotraukos ir parašai\n• Pagrindiniai PDF ir būklės palyginimas\n• Veikia be interneto\n\nPremium\n• Neribotas objektų skaičius\n• Išplėstiniai palyginimo PDF ir dvikalbės ataskaitos\n• Patikrų šablonai\n• Sukurti šifruotą kopiją\n• Nuomos sutartis\n\nPradiniame ekrane atidarykite Nuomos sutartis. Pasirinkite objektą, pridėkite nuomotoją ir nuomininką, įveskite nuomos mokestį, datas ir sąlygas. Patikrinkite ir išsaugokite projektą prieš siųsdami pasirašyti. Įrašykite savo sąlygas. Prieš pasirašydami patikrinkite vietos reikalavimus."
+    "body": "Dokumentų gavimas ir pasirašymas visada nemokamas.\n\nNemokamas\n• Vienas aktyvus objektas\n• Neribotos apžiūros, nuotraukos ir parašai\n• Pagrindiniai apžiūros PDF\n• Reikalingas interneto ryšys\n• Reklamos prisijungus (planuojama)\n\nPremium\n• Neribotas objektų skaičius\n• Veikia be interneto\n• Be reklamų\n• Perdavimo duomenys\n• Inventorius\n• Palyginti būklę\n• Išplėstiniai palyginimo PDF ir dvikalbės ataskaitos\n• Patikrų šablonai\n• Sukurti šifruotą kopiją\n• Nuomos sutartis\n\nPradiniame ekrane atidarykite Nuomos sutartis. Pasirinkite objektą, pridėkite nuomotoją ir nuomininką, įveskite nuomos mokestį, datas ir sąlygas. Patikrinkite ir išsaugokite projektą prieš siųsdami pasirašyti. Įrašykite savo sąlygas. Prieš pasirašydami patikrinkite vietos reikalavimus.\n\nPremium veikia neprisijungus iki 7 dienų po patikrinimo. Prisijunkite, kad patikrintumėte prieigą."
   }
 ]

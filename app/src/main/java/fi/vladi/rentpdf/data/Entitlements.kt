@@ -3,7 +3,7 @@ package fi.vladi.rentpdf.data
 import fi.vladi.rentpdf.BuildConfig
 
 enum class Plan { FREE, PERSONAL, PREMIUM }
-enum class Feature { CORE, BASIC_PDF, BASIC_COMPARISON, SIGNING, EXTENDED_COMPARISON, BILINGUAL_PDF, TEMPLATES, DRIVE, BACKUPS, LEASE_BUILDER }
+enum class Feature { CORE, BASIC_PDF, BASIC_COMPARISON, SIGNING, EXTENDED_COMPARISON, BILINGUAL_PDF, TEMPLATES, DRIVE, BACKUPS, LEASE_BUILDER, HANDOVER, DOCUMENT_CREATION }
 
 /** A grant is supplied by the billing boundary, never by editable app preferences.
  * The platform billing adapter injects verified grants at runtime. */
@@ -11,7 +11,8 @@ data class Entitlement internal constructor(val plan: Plan, val unlockedProperty
     init { require((plan == Plan.PERSONAL) == !unlockedPropertyId.isNullOrBlank()) }
     val premium: Boolean get() = plan == Plan.PREMIUM
     fun permits(feature: Feature, propertyId: String? = null): Boolean = when(feature) {
-        Feature.CORE, Feature.BASIC_PDF, Feature.BASIC_COMPARISON, Feature.SIGNING -> true
+        Feature.CORE, Feature.BASIC_PDF, Feature.SIGNING -> true
+        Feature.BASIC_COMPARISON, Feature.HANDOVER, Feature.DOCUMENT_CREATION -> premium
         Feature.EXTENDED_COMPARISON, Feature.BILINGUAL_PDF -> premium || (plan == Plan.PERSONAL && propertyId == unlockedPropertyId)
         Feature.TEMPLATES, Feature.DRIVE, Feature.BACKUPS, Feature.LEASE_BUILDER -> premium
     }
@@ -30,7 +31,9 @@ data class Entitlement internal constructor(val plan: Plan, val unlockedProperty
         premium || (plan == Plan.FREE && activeIds(propertyIds, selection).isEmpty())
     fun canStart(propertyId:String, propertyIds:List<String>, selection:String?):Boolean =
         propertyId in activeIds(propertyIds, selection)
-    val adsEnabled: Boolean get() = false // Ads SDK and actual advertising remain disabled.
+    /** Eligibility only: live advertising remains disabled, and demo ads are debug-only. */
+    val adsEnabled: Boolean get() = plan == Plan.FREE
+    fun canWork(online:Boolean):Boolean = premium || online
 }
 
 /** Default for isolated tests and non-UI callers; production UI injects the store grant.

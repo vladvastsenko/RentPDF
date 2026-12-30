@@ -224,7 +224,7 @@
     <string name="plan_one_property">Ein aktives Objekt</string>
     <string name="plan_unlimited_properties">Unbegrenzte Objekte</string>
     <string name="plan_core">Unbegrenzte Prüfungen, Fotos und Unterschriften</string>
-    <string name="plan_basic_reports">Basis-PDFs und Zustandsvergleich</string>
+    <string name="plan_basic_reports">Einfache Prüf-PDFs</string>
     <string name="plan_advanced_reports">Erweiterte Vergleichs-PDFs und zweisprachige Berichte</string>
     <string name="plan_offline">Offline nutzbar</string>
     <string name="plan_no_ads">Keine Werbung</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Nur zur Entwicklung: Google-Testbanner auf der Startseite. Internet erforderlich. Echte Anzeigen und Zahlungen sind deaktiviert.</string>
     <string name="test_ads_unavailable">Testanzeige nicht verfügbar. Verbindung und Werbeeinwilligung prüfen.</string>
     <string name="test_ads_privacy">Datenschutzoptionen für Anzeigen</string>
+    <string name="plan_online">Internetverbindung erforderlich</string>
+    <string name="free_offline_message">Free benötigt Internet. Verbinden Sie sich erneut, um fortzufahren; Ihre Daten bleiben erhalten. Anleitung und Haftungshinweis sind offline verfügbar.</string>
+    <string name="lease_add_clause">Vereinbarte Bedingung hinzufügen</string>
+    <string name="lease_clause_instruction">Wählen Sie ein Thema und tragen Sie nur die Vereinbarung der Parteien ein.</string>
+    <string name="lease_clause_topics">Mietanpassung|Kautionsrückzahlung|Bewohner und Gäste|Haustiere|Rauchen|Reparaturen und Instandhaltung|Besuche und Zutritt|Untervermietung|Versicherung|Übergabe und Rückgabe|Mitteilungen|Anlagen</string>
+    <string name="dev_preview_free">Free-Vorschau (nur Test)</string>
 </resources>

@@ -11,6 +11,7 @@ def catalog(lang):
     assert len(result) == len(entries), f'{lang}: duplicate keys'
     assert all(value.strip() for value in result.values()), f'{lang}: empty values'
     assert result['app_name'] == 'RentPDF', f'{lang}: outdated brand'
+    assert len(result['lease_clause_topics'].split('|')) == 12, f'{lang}: lease clause topics'
     return result
 base = catalog('en')
 for lang in languages:

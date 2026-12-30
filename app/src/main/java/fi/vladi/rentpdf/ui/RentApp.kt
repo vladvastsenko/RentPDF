@@ -57,7 +57,8 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:Labels,store:PhotoStore,incoming:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),appLock:fi.vladi.rentpdf.security.AppLock?=null,showInitialWelcome:Boolean=true,premiumState:PremiumUiState=PremiumUiState(entitlement),onRestorePremium:()->Unit={},onBuyPremium:(String)->Unit={},onManagePremium:()->Unit={},consumed:(Uri)->Unit={}){
+fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:Labels,store:PhotoStore,incoming:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),appLock:fi.vladi.rentpdf.security.AppLock?=null,showInitialWelcome:Boolean=true,premiumState:PremiumUiState=PremiumUiState(entitlement),onRestorePremium:()->Unit={},onBuyPremium:(String)->Unit={},onManagePremium:()->Unit={},online:Boolean=true,previewFree:Boolean=false,changeFreePreview:((Boolean)->Unit)?=null,consumed:(Uri)->Unit={}){
+    val workAllowed=entitlement.canWork(online)
     val properties by repo.dao.properties().collectAsStateWithLifecycle(initialValue=emptyList())
     val inspections by repo.dao.inspections().collectAsStateWithLifecycle(initialValue=emptyList())
     val templates by repo.dao.inspectionTemplates().collectAsStateWithLifecycle(initialValue=emptyList())
@@ -90,11 +91,11 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
     var busy by remember{mutableStateOf(false)}
     var itemDirty by remember{mutableStateOf(false)}
     var discardDialog by remember{mutableStateOf(false)}
-    LaunchedEffect(incoming,busy,page){if(incoming!=null&&!busy&&page=="home"){exchangeSource=null;page="exchange"}}
+    LaunchedEffect(incoming,busy,page,workAllowed){if(workAllowed&&incoming!=null&&!busy&&page=="home"){exchangeSource=null;page="exchange"}}
     val scope=rememberCoroutineScope()
     val snackbar=remember{SnackbarHostState()}
     fun act(block:suspend ()->Unit){
-        if(busy)return
+        if(busy||!workAllowed)return
         busy=true
         scope.launch{try{block()}catch(e:CancellationException){throw e}catch(e:Exception){if(BuildConfig.DEBUG)Log.e("RentPDF","Operation failed",e);scope.launch{snackbar.showSnackbar(l.s(if(e is PropertyLimitException)R.string.plan_limit else R.string.failed))}}finally{busy=false}}
     }
@@ -111,6 +112,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
         settingsRepo.setActiveProperty(id)
     }}
     fun openComparison(after:Inspection?=null,returnTo:String="home"){
+        if(!entitlement.permits(Feature.BASIC_COMPARISON)){showPlans();return}
         compareProperty=after?.propertyId.orEmpty()
         compareBefore=after?.baselineId.orEmpty()
         compareAfter=after?.id.orEmpty()
@@ -132,7 +134,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
     LaunchedEffect(Unit){if(splash){if(showInitialWelcome)delay(2000);splash=false}}
     BackHandler(enabled=!splash&&page!="home"){if(!busy)back()}
     if(splash&&showInitialWelcome){BrandWelcome(l,settings.name);return}
-    if(incoming!=null&&!busy&&page!="home"&&page!="exchange"&&page!="lease")AlertDialog(
+    if(workAllowed&&incoming!=null&&!busy&&page!="home"&&page!="exchange"&&page!="lease")AlertDialog(
         onDismissRequest={consumed(incoming)},title={Text(l.s(R.string.exchange_import))},
         text={Text(l.s(R.string.exchange_open_received))},
         confirmButton={TextButton(onClick={itemDirty=false;templateDirty=false;discardDialog=false;exchangeSource=null;page="exchange"}){Text(l.s(R.string.exchange_import))}},
@@ -158,7 +160,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                 }
             }else if(entitlement.premium)Row(verticalAlignment=Alignment.CenterVertically,modifier=Modifier.padding(end=16.dp)){PremiumCrown();Text(l.s(R.string.premium),color=premiumGold())}
         })
-    },bottomBar={if(page=="home")TestAdBanner(l)},snackbarHost={SnackbarHost(snackbar)}){padding->
+    },bottomBar={if(page=="home"&&online&&entitlement.adsEnabled)TestAdBanner(l)},snackbarHost={SnackbarHost(snackbar)}){padding->
         Box(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),contentAlignment=Alignment.TopCenter){
             Column(Modifier.widthIn(max=760.dp).fillMaxWidth().padding(horizontal=16.dp)){
                 if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -167,11 +169,11 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                     else Box(Modifier.fillMaxWidth().padding(24.dp),contentAlignment=Alignment.Center){CircularProgressIndicator()}
                 }
                 when(page){
-                    "home"->Home(l,settings,properties.size,inspections.size){exchangeSource=null;documentsProperty=null;if(it=="compare")openComparison()else page=it}
+                    "home"->Home(l,settings,properties.size,inspections.size,entitlement.premium){exchangeSource=null;documentsProperty=null;if(it=="compare")openComparison()else page=it}
                     "properties"->Properties(l,properties,entitlement,activeIds,canCreate,busy,::createProperty,{propertyId=it;page="property"},::selectActive,::showPlans)
                     "property"->if(property!=null)PropertyScreen(l,repo,property,inspections.filter{it.propertyId==property.id},property.id in activeIds,::act,{page="new"},{inspectionId=it;page="inspection"},{documentsProperty=property.id;page="documents"},{page="property_photos"})
                     "property_photos"->property?.let{PropertyPhotosScreen(l,repo,it,store,it.id in activeIds){busy=it}}
-                    "new"->NewCheck(l,activeProperties,properties.isNotEmpty(),canCreate,inspections,propertyId,busy,if(entitlement.permits(Feature.TEMPLATES))templates else emptyList(),entitlement.permits(Feature.TEMPLATES),::createProperty,{page="properties"}){p,k,b,date,t->act{inspectionId=repo.start(p,k,b,date,entitlement,settingsRepo.values.first().activePropertyId,t);propertyId=p;page="inspection"}}
+                    "new"->NewCheck(l,activeProperties,properties.isNotEmpty(),canCreate,inspections,propertyId,busy,if(entitlement.permits(Feature.TEMPLATES))templates else emptyList(),entitlement.permits(Feature.TEMPLATES),::createProperty,{page="properties"},premiumFeatures=entitlement.premium){p,k,b,date,t->act{inspectionId=repo.start(p,k,b,date,entitlement,settingsRepo.values.first().activePropertyId,t);propertyId=p;page="inspection"}}
                     "history"->History(l,inspections){inspectionId=it;page="inspection"}
                     "templates"->TemplatesList(l,templates,entitlement.permits(Feature.TEMPLATES),busy,
                         {editTemplate(InspectionTemplate(name="",layout="[]"))},
@@ -183,7 +185,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                             repo.saveTemplate(value,entitlement);templateDirty=false;templateRoomId="";page=templateReturn
                         }}
                     }else Text(l.s(R.string.template_premium))
-                    "inspection"->details?.let{d->InspectionScreen(l,d,busy,{roomId=it;page="room"},{act{MediaTransactions.mutate{repo.finish(d.inspection.id)}}},{openComparison(d.inspection,"inspection")},{page="handover"},{act{inspectionId=MediaTransactions.mutate{repo.revise(d.inspection.id)};page="inspection"}},{page="pdf"},{exchangeSource=d.inspection.id;page="exchange"},{kind,name->act{roomId=repo.addInspectionRoom(d.inspection.id,kind,name);page="room"}},{date->act{repo.setInspectionDate(d.inspection.id,date)}},
+                    "inspection"->details?.let{d->InspectionScreen(l,d,busy,{roomId=it;page="room"},{act{MediaTransactions.mutate{repo.finish(d.inspection.id)}}},{openComparison(d.inspection,"inspection")},{page="handover"},{if(!entitlement.premium&&(d.records.isNotEmpty()||d.inspection.kind==CheckKind.KEYS.name||d.inspection.baselineId!=null))showPlans()else act{inspectionId=MediaTransactions.mutate{repo.revise(d.inspection.id,entitlement)};page="inspection"}},{page="pdf"},{if(entitlement.permits(Feature.DOCUMENT_CREATION)){exchangeSource=d.inspection.id;page="exchange"}else showPlans()},{kind,name->act{roomId=repo.addInspectionRoom(d.inspection.id,kind,name);page="room"}},{date->act{repo.setInspectionDate(d.inspection.id,date)}},
                         {id,name->act{repo.renameInspectionRoom(id,name)}},
                         {id,name->act{roomId=repo.copyInspectionRoom(id,name);page="room"}},
                         {id->act{MediaTransactions.mutate{val (originals,annotations)=repo.removeInspectionRoom(id);originals.forEach(store::discard);annotations.forEach(store::discardAnnotation)}}},
@@ -191,7 +193,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                             val layout=TemplateCodec.encode(TemplateCodec.fromInspection(d))
                             TemplateCodec.decode(layout)
                             editTemplate(InspectionTemplate(name="",layout=layout),"inspection")
-                        }}}else null)}
+                        }}}else null,entitlement.premium)}
                     "room"->details?.let{d->
                         val r=d.rooms.find{it.room.id==roomId}
                         if(r==null)Box(Modifier.fillMaxWidth().padding(24.dp),contentAlignment=Alignment.Center){CircularProgressIndicator()}
@@ -221,22 +223,23 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                         )
                     }}
                     "handover"->details?.takeIf{it.inspection.id==inspectionId}?.let{d->HandoverScreen(l,d,busy,store,properties.find{it.id==d.inspection.propertyId}?.currency.orEmpty(),
-                        {v->act{repo.saveRecord(v)}},{v->act{MediaTransactions.mutate{repo.removeRecord(v).forEach(store::discard)}}},
-                        {exchangeSource=d.inspection.id;page="exchange"},{v->act{repo.removeSignature(v)}},
-                        {id,uri->act{MediaTransactions.stageAndCommit({store.importPhoto(id,uri)},repo::addRecordPhoto,store::discard)}},
-                        {p->act{MediaTransactions.mutate{if(repo.removeRecordPhoto(p))store.discard(p)}}},{scope.launch{snackbar.showSnackbar(l.s(R.string.failed))}})}
+                        {v->act{repo.saveRecord(v,entitlement)}},{v->act{MediaTransactions.mutate{repo.removeRecord(v,entitlement).forEach(store::discard)}}},
+                        {if(entitlement.permits(Feature.DOCUMENT_CREATION)){exchangeSource=d.inspection.id;page="exchange"}else showPlans()},{v->act{repo.removeSignature(v,entitlement)}},
+                        {id,uri->act{MediaTransactions.stageAndCommit({store.importPhoto(id,uri)},{photo->repo.addRecordPhoto(photo,entitlement)},store::discard)}},
+                        {p->act{MediaTransactions.mutate{if(repo.removeRecordPhoto(p,entitlement))store.discard(p)}}},{scope.launch{snackbar.showSnackbar(l.s(R.string.failed))}},
+                        canEdit=entitlement.permits(Feature.HANDOVER),onPlans=::showPlans)}
                     "pdf"->details?.takeIf{it.inspection.id==inspectionId}?.let{d->PdfScreen(l,settings,d,repo,store,entitlement){busy=it}}
-                    "compare"->ComparisonPicker(l,properties,inspections,compareProperty,compareBefore,compareAfter,
+                    "compare"->if(!entitlement.permits(Feature.BASIC_COMPARISON))PremiumRequired(l,::showPlans) else ComparisonPicker(l,properties,inspections,compareProperty,compareBefore,compareAfter,
                         {pid,before,after->compareProperty=pid;compareBefore=before;compareAfter=after;page="compare_detail"},
                         {pid->propertyId=pid;page="new"})
-                    "compare_detail","compare_pdf"->ComparisonPair(l,repo,compareBefore,compareAfter){
+                    "compare_detail","compare_pdf"->if(!entitlement.permits(Feature.BASIC_COMPARISON))PremiumRequired(l,::showPlans) else ComparisonPair(l,repo,compareBefore,compareAfter){
                         before,after->
                         if(page=="compare_pdf")PdfScreen(l,settings,after,repo,store,entitlement,before){busy=it}
                         else CompareScreen(l,before,after,store,entitlement.permits(Feature.EXTENDED_COMPARISON,after.inspection.propertyId)){page="compare_pdf"}
                     }
-                    "settings"->SettingsScreen(l,settings,entitlement,appLock,{page="backup"},{page="pdf_profile"}){value->act{settingsRepo.save(value)}}
+                    "settings"->SettingsScreen(l,settings,entitlement,appLock,{page="backup"},{page="pdf_profile"},previewFree,changeFreePreview){value->act{settingsRepo.save(value)}}
                     "plans"->PlansScreen(l,premiumState,onRestorePremium,onBuyPremium,onManagePremium)
-                    "exchange","lease"->key(page){ExchangeScreen(l,repo,store,settings,if(page=="lease")null else exchangeSource,incoming,entitlement,consumed,leaseMode=page=="lease",properties=properties,onPlans={showPlans()}){busy=it}}
+                    "exchange","lease"->key(page){ExchangeScreen(l,repo,store,settings,if(page=="lease")null else exchangeSource,incoming,entitlement,consumed,leaseMode=page=="lease",properties=properties,onPlans={showPlans()},accessAllowed=workAllowed){busy=it}}
                     "documents"->DocumentsScreen(l,repo,properties,documentsProperty){busy=it}
                     "calendar"->CalendarScreen(l,repo,settingsRepo,settings,properties,inspections){inspectionId=it;page="inspection"}
                     "backup"->BackupScreen(l,entitlement,settingsRepo) { busy=it }
@@ -278,7 +281,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
 }
 
 private data class InspectionLoad(val id:String,val details:InspectionDetails?)
-@Composable private fun Home(l:Labels,settings:Settings,propertyCount:Int,checkCount:Int,open:(String)->Unit){
+@Composable private fun Home(l:Labels,settings:Settings,propertyCount:Int,checkCount:Int,premium:Boolean,open:(String)->Unit){
     LazyColumn(Modifier.testTag("home-screen"),verticalArrangement=Arrangement.spacedBy(12.dp),contentPadding=PaddingValues(vertical=12.dp)){
         item {
             Text(if(settings.name.isNotBlank())l.s(R.string.welcome_name,settings.name)else l.s(R.string.home_intro),style=MaterialTheme.typography.headlineSmall)
@@ -288,7 +291,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
         item{HomeCard(l.s(R.string.properties),Icons.Default.Home,MaterialTheme.colorScheme.secondary,"home-properties"){open("properties")}}
         item{HomeCard(l.s(R.string.templates_title),Icons.Default.Checklist,MaterialTheme.colorScheme.primary,"home-templates"){open("templates")}}
         item{HomeCard(l.s(R.string.history),Icons.AutoMirrored.Filled.List,Color(0xFF4168A3)){open("history")}}
-        item{HomeCard(l.s(R.string.comparison),Icons.AutoMirrored.Filled.CompareArrows,Color(0xFF8A5EAE),"home-compare"){open("compare")}}
+        item{HomeCard(l.s(R.string.comparison)+(if(premium)"" else " · "+l.s(R.string.premium)),Icons.AutoMirrored.Filled.CompareArrows,Color(0xFF8A5EAE),"home-compare"){open("compare")}}
         item{HomeCard(l.s(R.string.exchange_title),Icons.Default.Edit,MaterialTheme.colorScheme.primary){open("exchange")}}
         item{HomeCard(l.s(R.string.lease_agreement)+" · "+l.s(R.string.premium),Icons.Default.Description,Color(0xFFB88A28)){open("lease")}}
         item{HomeCard(l.s(R.string.documents),Icons.Default.Description,Color(0xFFB36B25),"home-documents"){open("documents")}}
@@ -382,7 +385,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
     var expanded by remember{mutableStateOf(false)}
     Column{Text(label,style=MaterialTheme.typography.labelMedium);Box{OutlinedButton(onClick={expanded=true},modifier=Modifier.fillMaxWidth().then(if(tag.isNotEmpty())Modifier.testTag(tag) else Modifier)){Text(display(selected),Modifier.weight(1f));Icon(Icons.Default.ArrowDropDown,null)};DropdownMenu(expanded,{expanded=false}){values.forEach{v->DropdownMenuItem(text={Text(display(v))},modifier=if(tag.isNotEmpty())Modifier.testTag("$tag-$v") else Modifier,onClick={choose(v);expanded=false})}}}}
 }
-@Composable internal fun NewCheck(l:Labels,properties:List<Property>,hasAnyProperty:Boolean,canCreate:Boolean,history:List<Inspection>,initial:String,busy:Boolean,templates:List<InspectionTemplate>,templatesAllowed:Boolean,saveProperty:(Property)->Unit,openProperties:()->Unit,create:(String,CheckKind,String?,String,String?)->Unit){
+@Composable internal fun NewCheck(l:Labels,properties:List<Property>,hasAnyProperty:Boolean,canCreate:Boolean,history:List<Inspection>,initial:String,busy:Boolean,templates:List<InspectionTemplate>,templatesAllowed:Boolean,saveProperty:(Property)->Unit,openProperties:()->Unit,premiumFeatures:Boolean=templatesAllowed,create:(String,CheckKind,String?,String,String?)->Unit){
     var selected by rememberSaveable{mutableStateOf(initial)}
     var kind by rememberSaveable{mutableStateOf(CheckKind.MOVE_IN.name)}
     var baseline by rememberSaveable{mutableStateOf("")}
@@ -400,12 +403,12 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
         }else{
             Choice(l.s(R.string.properties),properties.map{it.id},selected,{id->properties.find{it.id==id}?.name?:l.s(R.string.exchange_archived)},"select-property"){selected=it;baseline=""}
             if(properties.none{it.id==selected})Text(l.s(R.string.plan_archived_note),style=MaterialTheme.typography.bodySmall)
-            Choice(l.s(R.string.check_kind),CheckKind.entries.map{it.name},kind,l::kind,"select-kind"){kind=it;baseline=""}
-            if(kind==CheckKind.MOVE_OUT.name){
+            Choice(l.s(R.string.check_kind),CheckKind.entries.filter{premiumFeatures||it!=CheckKind.KEYS}.map{it.name},kind,l::kind,"select-kind"){kind=it;baseline=""}
+            if(premiumFeatures&&kind==CheckKind.MOVE_OUT.name){
                 Choice(l.s(R.string.baseline),listOf("")+choices.map{it.id},baseline,{id->choices.find{it.id==id}?.let{l.inspectionChoice(it)}?:l.s(R.string.no_baseline)}){baseline=it}
                 Text(l.s(R.string.baseline_note),style=MaterialTheme.typography.bodySmall)
             }
-            val linked=kind==CheckKind.MOVE_OUT.name&&baseline.isNotBlank()
+            val linked=premiumFeatures&&kind==CheckKind.MOVE_OUT.name&&baseline.isNotBlank()
             val templateAvailable=linked||selectedTemplate.isBlank()||templates.any{it.id==selectedTemplate}
             if(!linked&&templates.isNotEmpty()){
                 Choice(l.s(R.string.templates_title),listOf("")+templates.map{it.id},selectedTemplate,
@@ -417,7 +420,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
                 TextButton(onClick={selectedTemplate=""},modifier=Modifier.testTag("reset-template")){Text(l.s(R.string.template_property_layout))}
             }
             DateField(l,R.string.inspection_date,date,Modifier.testTag("new-inspection-date"),enabled=!busy,allowClear=false){date=it}
-            Button(enabled=!busy&&templateAvailable&&properties.any{it.id==selected},onClick={create(selected,CheckKind.valueOf(kind),baseline.takeIf{linked},date,selectedTemplate.takeIf{!linked&&it.isNotBlank()&&templates.any{t->t.id==it}})},modifier=Modifier.fillMaxWidth().testTag("start-inspection")){Text(l.s(R.string.start))}
+            Button(enabled=!busy&&templateAvailable&&(premiumFeatures||kind!=CheckKind.KEYS.name)&&properties.any{it.id==selected},onClick={create(selected,CheckKind.valueOf(kind),baseline.takeIf{linked},date,selectedTemplate.takeIf{!linked&&it.isNotBlank()&&templates.any{t->t.id==it}})},modifier=Modifier.fillMaxWidth().testTag("start-inspection")){Text(l.s(R.string.start))}
             Text(l.s(R.string.rooms_required),style=MaterialTheme.typography.bodySmall)
         }
     }
@@ -430,7 +433,7 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
 @Composable private fun History(l:Labels,inspections:List<Inspection>,open:(String)->Unit){
     LazyColumn(verticalArrangement=Arrangement.spacedBy(10.dp),contentPadding=PaddingValues(vertical=12.dp)){if(inspections.isEmpty())item{Text(l.s(R.string.no_checks))};items(inspections,key={it.id}){v->CheckCard(l,v){open(v.id)}}}
 }
-@Composable private fun InspectionScreen(l:Labels,d:InspectionDetails,busy:Boolean,open:(String)->Unit,finish:()->Unit,compare:()->Unit,handover:()->Unit,revise:()->Unit,pdf:()->Unit,exchange:()->Unit,addRoom:(RoomKind,String)->Unit,setDate:(String)->Unit,renameRoom:(String,String)->Unit,copyRoom:(String,String)->Unit,removeRoom:(String)->Unit,saveTemplate:(()->Unit)?){
+@Composable private fun InspectionScreen(l:Labels,d:InspectionDetails,busy:Boolean,open:(String)->Unit,finish:()->Unit,compare:()->Unit,handover:()->Unit,revise:()->Unit,pdf:()->Unit,exchange:()->Unit,addRoom:(RoomKind,String)->Unit,setDate:(String)->Unit,renameRoom:(String,String)->Unit,copyRoom:(String,String)->Unit,removeRoom:(String)->Unit,saveTemplate:(()->Unit)?,premium:Boolean){
     var addingRoom by rememberSaveable(d.inspection.id){mutableStateOf(false)}
     var roomAction by remember{mutableStateOf<Pair<String,InspectionRoom>?>(null)}
     var deletingRoom by remember{mutableStateOf<InspectionRoom?>(null)}
@@ -463,11 +466,11 @@ private data class InspectionLoad(val id:String,val details:InspectionDetails?)
             Button(enabled=!busy,onClick={addingRoom=true},modifier=Modifier.fillMaxWidth().testTag("add-inspection-room")){Text(l.s(R.string.add_room))}
         }
         if(saveTemplate!=null&&all.isNotEmpty())item{OutlinedButton(onClick=saveTemplate,enabled=!busy,modifier=Modifier.fillMaxWidth().testTag("save-as-template")){Text(l.s(R.string.template_from_inspection))}}
-        item{OutlinedButton(onClick=handover,modifier=Modifier.fillMaxWidth().testTag("inspection-handover")){Text(l.s(R.string.handover))}}
+        item{OutlinedButton(onClick=handover,modifier=Modifier.fillMaxWidth().testTag("inspection-handover")){Text(l.s(R.string.handover)+(if(premium)"" else " · "+l.s(R.string.premium)))}}
         item{Button(onClick=exchange,modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.exchange_title))}}
         item{OutlinedButton(onClick=pdf,modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.pdf_report))}}
         if(d.inspection.revision>1)item{Text(l.s(R.string.revision_number,d.inspection.revision))}
-        item{OutlinedButton(onClick=compare,modifier=Modifier.fillMaxWidth().testTag("compare-inspection")){Text(l.s(R.string.comparison))}}
+        item{OutlinedButton(onClick=compare,modifier=Modifier.fillMaxWidth().testTag("compare-inspection")){Text(l.s(R.string.comparison)+(if(premium)"" else " · "+l.s(R.string.premium)))}}
         if(d.inspection.completedAt==null)item{Button(onClick={confirm=true},modifier=Modifier.fillMaxWidth(),enabled=!busy&&(all.isNotEmpty()||d.records.isNotEmpty())){Text(l.s(R.string.finish))}}else item{Text(l.s(R.string.completed));OutlinedButton(onClick={revisionConfirm=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.new_revision))}}
     }
     if(addingRoom){
@@ -575,7 +578,7 @@ private val ItemSaver=androidx.compose.runtime.saveable.listSaver<Item,String>(s
     if(photo.annotation!=null)Text(l.s(R.string.mark_annotated),style=MaterialTheme.typography.labelSmall)
     if(zoom)PhotoZoom(l,store.file(photo.original),photo.annotation?.let(store::file)){zoom=false}
 }
-@Composable internal fun SettingsScreen(l:Labels,settings:Settings,entitlement:Entitlement,appLock:fi.vladi.rentpdf.security.AppLock?,backup:()->Unit,pdfProfile:()->Unit,save:(Settings)->Unit){
+@Composable internal fun SettingsScreen(l:Labels,settings:Settings,entitlement:Entitlement,appLock:fi.vladi.rentpdf.security.AppLock?,backup:()->Unit,pdfProfile:()->Unit,previewFree:Boolean=false,changeFreePreview:((Boolean)->Unit)?=null,save:(Settings)->Unit){
     // Nullable overrides distinguish untouched values from intentionally cleared values.
     // They survive recreation and do not replace unrelated settings loaded asynchronously.
     var name by rememberSaveable{mutableStateOf<String?>(null)}
@@ -596,7 +599,13 @@ private val ItemSaver=androidx.compose.runtime.saveable.listSaver<Item,String>(s
         val browser=LocalUriHandler.current
         SettingsHelp(l,browser::openUri)
         TestAdsSettings(l)
-        if(BuildConfig.DEVELOPER_PREMIUM)Text(l.s(R.string.dev_mode),color=MaterialTheme.colorScheme.primary)
+        if(BuildConfig.DEVELOPER_PREMIUM&&changeFreePreview!=null){
+            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+                Text(l.s(R.string.dev_preview_free),modifier=Modifier.weight(1f))
+                Switch(checked=previewFree,onCheckedChange=changeFreePreview,modifier=Modifier.testTag("dev-free-preview"))
+            }
+        }
+        if(BuildConfig.DEVELOPER_PREMIUM&&!previewFree)Text(l.s(R.string.dev_mode),color=MaterialTheme.colorScheme.primary)
         Text("RentPDF ${BuildConfig.VERSION_NAME}");Text("VLADI Mobile Tools & Vision · vladi.fi")
     }
 }
@@ -613,5 +622,12 @@ private val ItemSaver=androidx.compose.runtime.saveable.listSaver<Item,String>(s
             lineTo(w*.22f,h*.73f);close()
         },gold)
         drawRect(gold,topLeft=androidx.compose.ui.geometry.Offset(w*.22f,h*.80f),size=androidx.compose.ui.geometry.Size(w*.56f,h*.12f))
+    }
+}
+
+@Composable private fun PremiumRequired(l:Labels,plans:()->Unit){
+    Column(Modifier.fillMaxWidth().padding(vertical=24.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+        Text(l.s(R.string.premium),style=MaterialTheme.typography.titleLarge)
+        Button(onClick=plans,modifier=Modifier.fillMaxWidth().testTag("premium-required")){Text(l.s(R.string.plan_title))}
     }
 }

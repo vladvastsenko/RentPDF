@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Aloita tarkastus",
-    "body": "Valitse Uusi tarkastus, kohde, tarkastuksen tyyppi ja päivämäärä. Ensimmäiseksi valitse sisäänmuutto ja Aloita tarkastus. Poismuutossa voit valita valmiin sisäänmuuttotarkastuksen vertailupohjaksi. Premium-mallipohjat kopioivat huone- ja tarkastuskohtien rakenteen, eivät havaintoja."
+    "body": "Valitse Uusi tarkastus, kohde, tarkastuksen tyyppi ja päivämäärä. Ensimmäiseksi valitse sisäänmuutto ja Aloita tarkastus. Poismuutossa voit valita valmiin sisäänmuuttotarkastuksen vertailupohjaksi. Premium-mallipohjat kopioivat huone- ja tarkastuskohtien rakenteen, eivät havaintoja.\n\nPremium · Kunnon vertailu"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Luovutustiedot",
+    "title": "4. Luovutustiedot · Premium",
     "body": "Avaa Luovutuksen tiedot. Kirjaa avaimet, kulkutunnisteet, luovutettu ja palautettu määrä, mittarilukemat, päivät ja irtaimisto. Lisää tarvittaessa malli, sarjanumero ja kuvat. Tarkista viivakoodi- ja OCR-tunnistuksen tulokset ennen tallennusta. Asunnon valokuvat ja asiakirjat voi lisätä myös erikseen."
   },
   {
     "id": "step-5",
     "title": "5. Viimeistele ja vertaa",
-    "body": "Tarkista tiedot ja valitse Viimeistele tarkastus; tarkastus lukitaan. Korjaa vain luomalla Luo korjattu versio, jolloin alkuperäinen säilyy ja uudet allekirjoitukset tarvitaan. Poismuutossa yhdistä aiempaan tarkastukseen ja arvioi kaikki kohteet uudelleen. Valitse Kunnon vertailu ja kaksi saman asunnon tarkastusta. Sovellus ei määritä vastuuta tai vakuuden pidätystä."
+    "body": "Tarkista tiedot ja valitse Viimeistele tarkastus; tarkastus lukitaan. Korjaa vain luomalla Luo korjattu versio, jolloin alkuperäinen säilyy ja uudet allekirjoitukset tarvitaan. Poismuutossa yhdistä aiempaan tarkastukseen ja arvioi kaikki kohteet uudelleen. Valitse Kunnon vertailu ja kaksi saman asunnon tarkastusta. Sovellus ei määritä vastuuta tai vakuuden pidätystä.\n\nPremium · Kunnon vertailu"
   },
   {
     "id": "step-6",
     "title": "6. Luo PDF",
-    "body": "Avaa PDF-raportti tarkastuksesta tai vertailusta. Valitse raporttityyppi, kieli, A4/A3, kuvamäärä ja asettelu. Laajennettu vertailu ja kaksikielinen PDF riippuvat käyttöoikeudesta. Valitse Luo PDF, esikatsele ja tallenna tai lähetä Jaa-toiminnolla. PDF voidaan lukea ilman RentPDF:ää; allekirjoituksia varten tarvitaan .rentpdf-tiedosto."
+    "body": "Avaa PDF-raportti tarkastuksesta tai vertailusta. Valitse raporttityyppi, kieli, A4/A3, kuvamäärä ja asettelu. Laajennettu vertailu ja kaksikielinen PDF riippuvat käyttöoikeudesta. Valitse Luo PDF, esikatsele ja tallenna tai lähetä Jaa-toiminnolla. PDF voidaan lukea ilman RentPDF:ää; allekirjoituksia varten tarvitaan .rentpdf-tiedosto.\n\nPremium · Kiinteistön vastaanotto- ja luovutuspöytäkirja · Irtaimisto · Kunnon vertailu"
   },
   {
     "id": "step-7",
-    "title": "7. Lähetä allekirjoitettavaksi",
+    "title": "7. Lähetä allekirjoitettavaksi · Premium",
     "body": "Avaa tarkastuksesta Allekirjoitus ja tiedostojen vaihto. Lisää kaikkien osapuolten nimet ja roolit sekä tarvittavat liitteet. Valitse Valmis allekirjoitettavaksi, jolloin versio lukitaan. Muutoksiin tarvitaan uusi versio ja uudet allekirjoitukset. Jaa Jaa .rentpdf jokaiselle osapuolelle. Luottamukselliseen aineistoon käytä Jaa salattu kopio; valitse vähintään 8 merkin salasana ja toimita se erikseen. Tiedosto voi sisältää alkuperäisiä kuvia, metatietoja ja liitteitä. Jaa vain tarvittavat tiedot."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free ja Premium",
-    "body": "Asiakirjojen vastaanottaminen ja allekirjoittaminen ovat aina ilmaisia.\n\nIlmainen\n• Yksi aktiivinen kohde\n• Rajattomasti tarkastuksia, kuvia ja allekirjoituksia\n• Perus-PDF:t ja kunnon vertailu\n• Toimii offline-tilassa\n\nPremium\n• Rajattomasti kohteita\n• Laajat vertailu-PDF:t ja kaksikieliset raportit\n• Tarkastuspohjat\n• Luo salattu varmuuskopio\n• Vuokrasopimus\n\nAvaa aloitusnäytöstä Vuokrasopimus. Valitse kohde, lisää vuokranantaja ja vuokralainen, syötä vuokra, päivät ja ehdot. Tarkista ja tallenna luonnos ennen allekirjoitettavaksi lähettämistä. Kirjoita omat ehdot. Tarkista paikalliset vaatimukset ennen allekirjoittamista."
+    "body": "Asiakirjojen vastaanottaminen ja allekirjoittaminen ovat aina ilmaisia.\n\nIlmainen\n• Yksi aktiivinen kohde\n• Rajattomasti tarkastuksia, kuvia ja allekirjoituksia\n• Tarkastusten perus-PDF:t\n• Internet-yhteys vaaditaan\n• Mainoksia verkossa (suunnitteilla)\n\nPremium\n• Rajattomasti kohteita\n• Toimii offline-tilassa\n• Ei mainoksia\n• Luovutuksen tiedot\n• Irtaimisto\n• Kunnon vertailu\n• Laajat vertailu-PDF:t ja kaksikieliset raportit\n• Tarkastuspohjat\n• Luo salattu varmuuskopio\n• Vuokrasopimus\n\nAvaa aloitusnäytöstä Vuokrasopimus. Valitse kohde, lisää vuokranantaja ja vuokralainen, syötä vuokra, päivät ja ehdot. Tarkista ja tallenna luonnos ennen allekirjoitettavaksi lähettämistä. Kirjoita omat ehdot. Tarkista paikalliset vaatimukset ennen allekirjoittamista.\n\nPremium toimii offline-tilassa enintään 7 päivää tarkistuksen jälkeen. Tarkista käyttöoikeus verkossa."
   }
 ]

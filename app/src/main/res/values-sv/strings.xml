@@ -224,7 +224,7 @@
     <string name="plan_one_property">Ett aktivt objekt</string>
     <string name="plan_unlimited_properties">Obegränsat antal objekt</string>
     <string name="plan_core">Obegränsade kontroller, foton och underskrifter</string>
-    <string name="plan_basic_reports">Grundläggande PDF och jämförelse av skick</string>
+    <string name="plan_basic_reports">Grundläggande inspektions-PDF</string>
     <string name="plan_advanced_reports">Utökade jämförelse-PDF och tvåspråkiga rapporter</string>
     <string name="plan_offline">Fungerar offline</string>
     <string name="plan_no_ads">Utan reklam</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Endast för utveckling: Googles testbanner på startsidan. Kräver internet. Riktiga annonser och betalningar är avstängda.</string>
     <string name="test_ads_unavailable">Testannonsen är inte tillgänglig. Kontrollera anslutning och annonssamtycke.</string>
     <string name="test_ads_privacy">Integritetsinställningar för annonser</string>
+    <string name="plan_online">Internetanslutning krävs</string>
+    <string name="free_offline_message">Free kräver internet. Anslut igen för att fortsätta; dina data sparas. Handboken och ansvarsfriskrivningen är tillgängliga offline.</string>
+    <string name="lease_add_clause">Lägg till avtalat villkor</string>
+    <string name="lease_clause_instruction">Välj ämne och ange endast vad parterna har avtalat.</string>
+    <string name="lease_clause_topics">Hyresändringar|Återbetalning av deposition|Boende och gäster|Husdjur|Rökning|Reparationer och underhåll|Besök och tillträde|Andrahandsuthyrning|Försäkring|Överlämning och återlämning|Meddelanden|Bilagor</string>
+    <string name="dev_preview_free">Free-förhandsvisning (endast test)</string>
 </resources>

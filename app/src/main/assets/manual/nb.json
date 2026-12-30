@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Start inspeksjon",
-    "body": "Velg Ny inspeksjon, bolig, type og dato, deretter Start inspeksjon. Ved utflytting velges eventuelt avsluttet innflyttingsinspeksjon. Premium-maler gjenbruker strukturen, ikke observasjonene."
+    "body": "Velg Ny inspeksjon, bolig, type og dato, deretter Start inspeksjon. Ved utflytting velges eventuelt avsluttet innflyttingsinspeksjon. Premium-maler gjenbruker strukturen, ikke observasjonene.\n\nPremium · Sammenlign tilstand"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Overtakelse",
+    "title": "4. Overtakelse · Premium",
     "body": "I Overleveringsopplysninger registreres nøkler, antall, måleravlesninger, datoer og inventar. Legg til foto, modell og serienummer. Kontrollér strekkode/OCR før lagring. Boliggalleri og dokumenter er separate."
   },
   {
     "id": "step-5",
     "title": "5. Fullfør og sammenlign",
-    "body": "Kontrollér og velg Fullfør inspeksjon for å låse. Rettelser krever Opprett korrigert revisjon og nye signaturer. Ved utflytting vurderes tilstanden på nytt. I Sammenlign tilstand velg to inspeksjoner av samme bolig. Appen bestemmer ikke ansvar eller trekk fra depositum."
+    "body": "Kontrollér og velg Fullfør inspeksjon for å låse. Rettelser krever Opprett korrigert revisjon og nye signaturer. Ved utflytting vurderes tilstanden på nytt. I Sammenlign tilstand velg to inspeksjoner av samme bolig. Appen bestemmer ikke ansvar eller trekk fra depositum.\n\nPremium · Sammenlign tilstand"
   },
   {
     "id": "step-6",
     "title": "6. Lag PDF",
-    "body": "Åpne PDF-rapport, velg type, språk, A4/A3, bilder og oppsett. Avansert/tospråklig PDF avhenger av plan. Opprett PDF, forhåndsvisning, Del. PDF kan leses uten app; .rentpdf brukes til signering."
+    "body": "Åpne PDF-rapport, velg type, språk, A4/A3, bilder og oppsett. Avansert/tospråklig PDF avhenger av plan. Opprett PDF, forhåndsvisning, Del. PDF kan leses uten app; .rentpdf brukes til signering.\n\nPremium · Overleveringsprotokoll for eiendom · Inventarliste · Sammenlign tilstand"
   },
   {
     "id": "step-7",
-    "title": "7. Send til signering",
+    "title": "7. Send til signering · Premium",
     "body": "Åpne Signering og filutveksling fra inspeksjonen, legg til navn, roller og vedlegg. Klar til signering låser versjonen. Endringer krever ny versjon og signaturer. Send Del .rentpdf til hver part. Ved sensitivt innhold velg Del kryptert kopi, passord minst 8 tegn gitt separat. Filen kan ha originale bilder, metadata og vedlegg."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free og Premium",
-    "body": "Mottak og signering av dokumenter er alltid gratis.\n\nGratis\n• Én aktiv eiendom\n• Ubegrensede kontroller, bilder og signaturer\n• Grunnleggende PDF og tilstandssammenligning\n• Fungerer frakoblet\n\nPremium\n• Ubegrenset antall eiendommer\n• Utvidede sammenlignings-PDF-er og tospråklige rapporter\n• Inspeksjonsmaler\n• Opprett kryptert sikkerhetskopi\n• Leieavtale\n\nÅpne Leieavtale fra startsiden. Velg eiendommen, legg til utleier og leietaker, fyll inn leie, datoer og vilkår. Kontroller og lagre utkastet før det sendes til signering. Skriv inn egne vilkår. Kontroller lokale krav før signering."
+    "body": "Mottak og signering av dokumenter er alltid gratis.\n\nGratis\n• Én aktiv eiendom\n• Ubegrensede kontroller, bilder og signaturer\n• Grunnleggende inspeksjons-PDF\n• Internettforbindelse kreves\n• Reklame ved nettilgang (planlagt)\n\nPremium\n• Ubegrenset antall eiendommer\n• Fungerer frakoblet\n• Ingen reklame\n• Overleveringsopplysninger\n• Inventarliste\n• Sammenlign tilstand\n• Utvidede sammenlignings-PDF-er og tospråklige rapporter\n• Inspeksjonsmaler\n• Opprett kryptert sikkerhetskopi\n• Leieavtale\n\nÅpne Leieavtale fra startsiden. Velg eiendommen, legg til utleier og leietaker, fyll inn leie, datoer og vilkår. Kontroller og lagre utkastet før det sendes til signering. Skriv inn egne vilkår. Kontroller lokale krav før signering.\n\nPremium fungerer frakoblet i opptil 7 dager etter verifisering. Koble til nettet for å verifisere tilgang."
   }
 ]

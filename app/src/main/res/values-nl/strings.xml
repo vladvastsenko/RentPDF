@@ -224,7 +224,7 @@
     <string name="plan_one_property">Eén actief object</string>
     <string name="plan_unlimited_properties">Onbeperkt aantal objecten</string>
     <string name="plan_core">Onbeperkte inspecties, foto\'s en handtekeningen</string>
-    <string name="plan_basic_reports">Basis-PDF\'s en conditievergelijking</string>
+    <string name="plan_basic_reports">Basisinspectie-PDF’s</string>
     <string name="plan_advanced_reports">Uitgebreide vergelijkings-PDF\'s en tweetalige rapporten</string>
     <string name="plan_offline">Werkt offline</string>
     <string name="plan_no_ads">Geen advertenties</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Alleen voor ontwikkeling: Google-demobanners op het startscherm. Internet vereist. Echte advertenties en betalingen uitgeschakeld.</string>
     <string name="test_ads_unavailable">Testadvertentie niet beschikbaar. Controleer verbinding en advertentietoestemming.</string>
     <string name="test_ads_privacy">Privacyopties voor advertenties</string>
+    <string name="plan_online">Internetverbinding vereist</string>
+    <string name="free_offline_message">Free vereist internet. Maak opnieuw verbinding om door te gaan; uw gegevens blijven bewaard. Handleiding en aansprakelijkheidsbeperking zijn offline beschikbaar.</string>
+    <string name="lease_add_clause">Afgesproken voorwaarde toevoegen</string>
+    <string name="lease_clause_instruction">Kies een onderwerp en vul alleen de afspraak van de partijen in.</string>
+    <string name="lease_clause_topics">Huuraanpassing|Terugbetaling borg|Bewoners en gasten|Huisdieren|Roken|Reparaties en onderhoud|Bezoeken en toegang|Onderverhuur|Verzekering|Overdracht en teruggave|Kennisgevingen|Bijlagen</string>
+    <string name="dev_preview_free">Free-voorbeeld (alleen testen)</string>
 </resources>

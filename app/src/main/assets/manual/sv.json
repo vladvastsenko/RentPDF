@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Starta inspektion",
-    "body": "Välj Ny besiktning, bostad, typ och datum, sedan Starta besiktning. Vid utflyttning kan en avslutad inflyttningsinspektion användas. Premium-mallar återanvänder strukturen utan gamla observationer."
+    "body": "Välj Ny besiktning, bostad, typ och datum, sedan Starta besiktning. Vid utflyttning kan en avslutad inflyttningsinspektion användas. Premium-mallar återanvänder strukturen utan gamla observationer.\n\nPremium · Jämför skick"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Överlämning",
+    "title": "4. Överlämning · Premium",
     "body": "I Överlämningsuppgifter registreras nycklar, antal, mätarställningar, datum och inventarier. Lägg till foton, modell och serienummer. Kontrollera streckkod/OCR innan du sparar. Bostadens galleri och dokument finns separat."
   },
   {
     "id": "step-5",
     "title": "5. Avsluta och jämför",
-    "body": "Kontrollera och välj Slutför besiktning för att låsa. Ändringar via Skapa korrigerad revision kräver nya underskrifter. Vid utflyttning bedöms skicket på nytt. I Jämför skick välj två inspektioner av samma bostad. Appen avgör inte ansvar eller avdrag från deposition."
+    "body": "Kontrollera och välj Slutför besiktning för att låsa. Ändringar via Skapa korrigerad revision kräver nya underskrifter. Vid utflyttning bedöms skicket på nytt. I Jämför skick välj två inspektioner av samma bostad. Appen avgör inte ansvar eller avdrag från deposition.\n\nPremium · Jämför skick"
   },
   {
     "id": "step-6",
     "title": "6. Skapa PDF",
-    "body": "Öppna PDF-rapport, välj typ, språk, A4/A3, foton och layout. Avancerad och tvåspråkig PDF beror på plan. Välj Skapa PDF, förhandsgranska och Dela. PDF kan läsas utan appen; .rentpdf används för signering."
+    "body": "Öppna PDF-rapport, välj typ, språk, A4/A3, foton och layout. Avancerad och tvåspråkig PDF beror på plan. Välj Skapa PDF, förhandsgranska och Dela. PDF kan läsas utan appen; .rentpdf används för signering.\n\nPremium · Överlämningsprotokoll för fastighet · Inventarieförteckning · Jämför skick"
   },
   {
     "id": "step-7",
-    "title": "7. Skicka för signering",
+    "title": "7. Skicka för signering · Premium",
     "body": "Från inspektionen öppna Signering och filutbyte, lägg till varje parts namn, roll och bilagor. Välj Klar för signering för att låsa versionen. Ändringar kräver ny version och signaturer. Dela Dela .rentpdf. För känsligt material välj Dela krypterad kopia, lösenord minst 8 tecken separat. Filen kan innehålla originalfoton, metadata och bilagor."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free och Premium",
-    "body": "Att ta emot och underteckna dokument är alltid gratis.\n\nGratis\n• Ett aktivt objekt\n• Obegränsade kontroller, foton och underskrifter\n• Grundläggande PDF och jämförelse av skick\n• Fungerar offline\n\nPremium\n• Obegränsat antal objekt\n• Utökade jämförelse-PDF och tvåspråkiga rapporter\n• Inspektionsmallar\n• Skapa krypterad säkerhetskopia\n• Hyresavtal\n\nÖppna Hyresavtal från startsidan. Välj objekt, lägg till hyresvärd och hyresgäst, fyll i hyra, datum och villkor. Granska och spara utkastet innan det skickas för underskrift. Ange egna villkor. Kontrollera lokala krav före underskrift."
+    "body": "Att ta emot och underteckna dokument är alltid gratis.\n\nGratis\n• Ett aktivt objekt\n• Obegränsade kontroller, foton och underskrifter\n• Grundläggande inspektions-PDF\n• Internetanslutning krävs\n• Reklam vid internetanslutning (planerat)\n\nPremium\n• Obegränsat antal objekt\n• Fungerar offline\n• Utan reklam\n• Överlämningsuppgifter\n• Inventarieförteckning\n• Jämför skick\n• Utökade jämförelse-PDF och tvåspråkiga rapporter\n• Inspektionsmallar\n• Skapa krypterad säkerhetskopia\n• Hyresavtal\n\nÖppna Hyresavtal från startsidan. Välj objekt, lägg till hyresvärd och hyresgäst, fyll i hyra, datum och villkor. Granska och spara utkastet innan det skickas för underskrift. Ange egna villkor. Kontrollera lokala krav före underskrift.\n\nPremium fungerar offline i upp till 7 dagar efter verifiering. Anslut för att verifiera åtkomsten."
   }
 ]

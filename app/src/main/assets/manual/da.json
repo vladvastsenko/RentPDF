@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Start inspektion",
-    "body": "Vælg Ny inspektion, bolig, type og dato, derefter Start inspektion. Ved fraflytning kan en afsluttet indflytningsinspektion vælges. Premium-skabeloner genbruger struktur, ikke observationer."
+    "body": "Vælg Ny inspektion, bolig, type og dato, derefter Start inspektion. Ved fraflytning kan en afsluttet indflytningsinspektion vælges. Premium-skabeloner genbruger struktur, ikke observationer.\n\nPremium · Sammenlign stand"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Overdragelse",
+    "title": "4. Overdragelse · Premium",
     "body": "I Overdragelsesoplysninger registreres nøgler, antal, måleraflæsninger, datoer og inventar. Tilføj foto, model og serienummer. Kontrollér stregkode/OCR før lagring. Boliggalleri og dokumenter findes separat."
   },
   {
     "id": "step-5",
     "title": "5. Afslut og sammenlign",
-    "body": "Kontrollér og vælg Afslut inspektion for at låse. Rettelser via Opret korrigeret revision kræver nye underskrifter. Ved fraflytning vurderes standen igen. I Sammenlign stand vælg to inspektioner af boligen. Appen afgør ikke ansvar eller fradrag i depositum."
+    "body": "Kontrollér og vælg Afslut inspektion for at låse. Rettelser via Opret korrigeret revision kræver nye underskrifter. Ved fraflytning vurderes standen igen. I Sammenlign stand vælg to inspektioner af boligen. Appen afgør ikke ansvar eller fradrag i depositum.\n\nPremium · Sammenlign stand"
   },
   {
     "id": "step-6",
     "title": "6. Opret PDF",
-    "body": "Åbn PDF-rapport, vælg type, sprog, A4/A3, fotos og layout. Avanceret og tosproget PDF afhænger af plan. Opret PDF, forhåndsvis og Del. PDF kan læses uden app; .rentpdf anvendes til underskrift."
+    "body": "Åbn PDF-rapport, vælg type, sprog, A4/A3, fotos og layout. Avanceret og tosproget PDF afhænger af plan. Opret PDF, forhåndsvis og Del. PDF kan læses uden app; .rentpdf anvendes til underskrift.\n\nPremium · Overdragelsesprotokol for ejendom · Inventarliste · Sammenlign stand"
   },
   {
     "id": "step-7",
-    "title": "7. Send til underskrift",
+    "title": "7. Send til underskrift · Premium",
     "body": "Åbn Underskrift og filudveksling fra inspektionen, tilføj parternes navne, roller og bilag. Klar til underskrift låser versionen. Ændringer kræver ny version og underskrifter. Send Del .rentpdf til hver part. Ved fortroligt indhold vælg Del krypteret kopi, adgangskode på mindst 8 tegn sendes separat. Filen kan indeholde originalfotos, metadata og bilag."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free og Premium",
-    "body": "Modtagelse og underskrift af dokumenter er altid gratis.\n\nGratis\n• Én aktiv ejendom\n• Ubegrænsede inspektioner, fotos og underskrifter\n• Grundlæggende PDF og sammenligning af tilstand\n• Virker offline\n\nPremium\n• Ubegrænset antal ejendomme\n• Udvidede sammenlignings-PDF'er og tosprogede rapporter\n• Inspektionsskabeloner\n• Opret krypteret sikkerhedskopi\n• Lejeaftale\n\nÅbn Lejeaftale fra startsiden. Vælg ejendom, tilføj udlejer og lejer, angiv leje, datoer og vilkår. Gennemgå og gem kladden før afsendelse til underskrift. Indtast egne vilkår. Kontrollér lokale krav før underskrift."
+    "body": "Modtagelse og underskrift af dokumenter er altid gratis.\n\nGratis\n• Én aktiv ejendom\n• Ubegrænsede inspektioner, fotos og underskrifter\n• Grundlæggende kontrol-PDF\n• Internetforbindelse kræves\n• Reklamer ved internetforbindelse (planlagt)\n\nPremium\n• Ubegrænset antal ejendomme\n• Virker offline\n• Ingen reklamer\n• Overdragelsesoplysninger\n• Inventarliste\n• Sammenlign stand\n• Udvidede sammenlignings-PDF'er og tosprogede rapporter\n• Inspektionsskabeloner\n• Opret krypteret sikkerhedskopi\n• Lejeaftale\n\nÅbn Lejeaftale fra startsiden. Vælg ejendom, tilføj udlejer og lejer, angiv leje, datoer og vilkår. Gennemgå og gem kladden før afsendelse til underskrift. Indtast egne vilkår. Kontrollér lokale krav før underskrift.\n\nPremium fungerer offline i op til 7 dage efter verificering. Opret forbindelse for at verificere adgangen."
   }
 ]

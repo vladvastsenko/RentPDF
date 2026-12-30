@@ -224,7 +224,7 @@
     <string name="plan_one_property">Én aktiv ejendom</string>
     <string name="plan_unlimited_properties">Ubegrænset antal ejendomme</string>
     <string name="plan_core">Ubegrænsede inspektioner, fotos og underskrifter</string>
-    <string name="plan_basic_reports">Grundlæggende PDF og sammenligning af tilstand</string>
+    <string name="plan_basic_reports">Grundlæggende kontrol-PDF</string>
     <string name="plan_advanced_reports">Udvidede sammenlignings-PDF\'er og tosprogede rapporter</string>
     <string name="plan_offline">Virker offline</string>
     <string name="plan_no_ads">Ingen reklamer</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Kun til udvikling: Googles testbanner på startsiden. Kræver internet. Rigtige annoncer og betalinger er deaktiveret.</string>
     <string name="test_ads_unavailable">Testannoncen er ikke tilgængelig. Kontrollér forbindelse og annoncesamtykke.</string>
     <string name="test_ads_privacy">Privatlivsindstillinger for annoncer</string>
+    <string name="plan_online">Internetforbindelse kræves</string>
+    <string name="free_offline_message">Free kræver internet. Tilslut igen for at fortsætte; dine data bevares. Vejledningen og ansvarsfraskrivelsen er tilgængelige offline.</string>
+    <string name="lease_add_clause">Tilføj aftalt vilkår</string>
+    <string name="lease_clause_instruction">Vælg emne og angiv kun det, parterne har aftalt.</string>
+    <string name="lease_clause_topics">Lejeregulering|Tilbagebetaling af depositum|Beboere og gæster|Kæledyr|Rygning|Reparation og vedligehold|Besøg og adgang|Fremleje|Forsikring|Overdragelse og tilbagelevering|Meddelelser|Bilag</string>
+    <string name="dev_preview_free">Free-forhåndsvisning (kun test)</string>
 </resources>

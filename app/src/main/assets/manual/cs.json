@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Zahajte prohlídku",
-    "body": "Zvolte Nová kontrola, byt, typ a datum, potom Zahájit kontrolu. Při vystěhování lze připojit dokončenou prohlídku při nastěhování. Šablony Premium přebírají strukturu, ne pozorování."
+    "body": "Zvolte Nová kontrola, byt, typ a datum, potom Zahájit kontrolu. Při vystěhování lze připojit dokončenou prohlídku při nastěhování. Šablony Premium přebírají strukturu, ne pozorování.\n\nPremium · Porovnat stav"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Předání",
+    "title": "4. Předání · Premium",
     "body": "V Údaje o předání zapište klíče, množství, odečty měřidel, data a inventář. Přidejte foto, model a sériové číslo. Zkontrolujte čárový kód/OCR před uložením. Galerie a dokumenty jsou zvlášť."
   },
   {
     "id": "step-5",
     "title": "5. Dokončete a porovnejte",
-    "body": "Zkontrolujte a zvolte Dokončit kontrolu pro uzamčení. Opravy přes Vytvořit opravenou revizi vyžadují nové podpisy. Při vystěhování znovu posuďte stav. V Porovnat stav zvolte dvě prohlídky stejného bytu. Aplikace neurčuje odpovědnost ani srážky z kauce."
+    "body": "Zkontrolujte a zvolte Dokončit kontrolu pro uzamčení. Opravy přes Vytvořit opravenou revizi vyžadují nové podpisy. Při vystěhování znovu posuďte stav. V Porovnat stav zvolte dvě prohlídky stejného bytu. Aplikace neurčuje odpovědnost ani srážky z kauce.\n\nPremium · Porovnat stav"
   },
   {
     "id": "step-6",
     "title": "6. Vytvořte PDF",
-    "body": "Otevřete Zpráva PDF, zvolte typ, jazyk, A4/A3, fotografie a rozvržení. Rozšířený/dvojjazyčný PDF závisí na tarifu. Vytvořit PDF, náhled, Sdílet. PDF čitelný bez aplikace; .rentpdf slouží k podpisu."
+    "body": "Otevřete Zpráva PDF, zvolte typ, jazyk, A4/A3, fotografie a rozvržení. Rozšířený/dvojjazyčný PDF závisí na tarifu. Vytvořit PDF, náhled, Sdílet. PDF čitelný bez aplikace; .rentpdf slouží k podpisu.\n\nPremium · Předávací protokol nemovitosti · Inventář · Porovnat stav"
   },
   {
     "id": "step-7",
-    "title": "7. Odešlete k podpisu",
+    "title": "7. Odešlete k podpisu · Premium",
     "body": "Z prohlídky otevřete Podepisování a výměna souborů, přidejte jména, role a přílohy. Připraven k podpisu uzamkne verzi. Změny vyžadují novou verzi a podpisy. Každé straně odešlete Sdílet .rentpdf. Pro důvěrné údaje Sdílet šifrovanou kopii; heslo nejméně 8 znaků předejte zvlášť. Soubor může obsahovat originální fotky, metadata a přílohy."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free a Premium",
-    "body": "Přijímání a podepisování dokumentů je vždy zdarma.\n\nZdarma\n• Jedna aktivní nemovitost\n• Neomezené kontroly, fotografie a podpisy\n• Základní PDF a porovnání stavu\n• Funguje offline\n\nPremium\n• Neomezený počet nemovitostí\n• Rozšířené srovnávací PDF a dvojjazyčné zprávy\n• Šablony kontrol\n• Vytvořit šifrovanou zálohu\n• Nájemní smlouva\n\nNa úvodní obrazovce otevřete Nájemní smlouva. Vyberte nemovitost, přidejte pronajímatele a nájemce, zadejte nájemné, data a podmínky. Před odesláním k podpisu návrh zkontrolujte a uložte. Zadejte vlastní podmínky. Před podpisem ověřte místní požadavky."
+    "body": "Přijímání a podepisování dokumentů je vždy zdarma.\n\nZdarma\n• Jedna aktivní nemovitost\n• Neomezené kontroly, fotografie a podpisy\n• Základní PDF kontrol\n• Vyžadováno připojení k internetu\n• Reklamy online (plánováno)\n\nPremium\n• Neomezený počet nemovitostí\n• Funguje offline\n• Bez reklam\n• Údaje o předání\n• Inventář\n• Porovnat stav\n• Rozšířené srovnávací PDF a dvojjazyčné zprávy\n• Šablony kontrol\n• Vytvořit šifrovanou zálohu\n• Nájemní smlouva\n\nNa úvodní obrazovce otevřete Nájemní smlouva. Vyberte nemovitost, přidejte pronajímatele a nájemce, zadejte nájemné, data a podmínky. Před odesláním k podpisu návrh zkontrolujte a uložte. Zadejte vlastní podmínky. Před podpisem ověřte místní požadavky.\n\nPremium funguje offline až 7 dní po ověření. Připojte se k internetu a ověřte přístup."
   }
 ]

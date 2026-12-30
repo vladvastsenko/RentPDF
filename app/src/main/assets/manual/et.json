@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Alusta ülevaatust",
-    "body": "Vali Uus ülevaatus, objekt, ülevaatuse tüüp ja kuupäev. Esmalt vali sissekolimine ja Alusta ülevaatust. Väljakolimisel saad valida lõpetatud sissekolimise ülevaatuse võrdlusaluseks. Premiumi mallid annavad ruumide ja elementide struktuuri, mitte varasemaid hinnanguid."
+    "body": "Vali Uus ülevaatus, objekt, ülevaatuse tüüp ja kuupäev. Esmalt vali sissekolimine ja Alusta ülevaatust. Väljakolimisel saad valida lõpetatud sissekolimise ülevaatuse võrdlusaluseks. Premiumi mallid annavad ruumide ja elementide struktuuri, mitte varasemaid hinnanguid.\n\nPremium · Seisukorra võrdlus"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Üleandmise andmed",
+    "title": "4. Üleandmise andmed · Premium",
     "body": "Ava Üleandmise andmed. Märgi võtmed ja ligipääsuvahendid, väljastatud/tagastatud kogused, näidud, kuupäevad ja inventar. Vajadusel lisa mudel, seerianumber ja fotod. Kontrolli triipkoodi või OCR-i tulemust enne salvestamist. Objekti galerii ja dokumendid saab lisada eraldi."
   },
   {
     "id": "step-5",
     "title": "5. Lõpeta ja võrdle",
-    "body": "Kontrolli andmeid ja vali Lõpeta ülevaatus; ülevaatus lukustatakse. Parandamiseks kasuta Loo parandatud redaktsioon; algne jääb alles ja vaja on uusi allkirju. Väljakolimisel seo varasem ülevaatus ja hinda elemente uuesti. Vali Seisukorra võrdlus ja kaks sama objekti ülevaatust. Rakendus ei määra vastutust ega tagatisrahast mahaarvamist."
+    "body": "Kontrolli andmeid ja vali Lõpeta ülevaatus; ülevaatus lukustatakse. Parandamiseks kasuta Loo parandatud redaktsioon; algne jääb alles ja vaja on uusi allkirju. Väljakolimisel seo varasem ülevaatus ja hinda elemente uuesti. Vali Seisukorra võrdlus ja kaks sama objekti ülevaatust. Rakendus ei määra vastutust ega tagatisrahast mahaarvamist.\n\nPremium · Seisukorra võrdlus"
   },
   {
     "id": "step-6",
     "title": "6. Koosta PDF",
-    "body": "Ava PDF-aruanne ülevaatuse või võrdluse ekraanilt. Vali aruande tüüp, keel, A4/A3, fotode arv ja kujundus. Laiendatud võrdlus ja kakskeelne PDF sõltuvad paketist. Vali Loo PDF, vaata eelvaadet ja salvesta või saada Jaga kaudu. PDF-i saab lugeda ilma RentPDF-ita; allkirjade kogumiseks on vaja .rentpdf-faili."
+    "body": "Ava PDF-aruanne ülevaatuse või võrdluse ekraanilt. Vali aruande tüüp, keel, A4/A3, fotode arv ja kujundus. Laiendatud võrdlus ja kakskeelne PDF sõltuvad paketist. Vali Loo PDF, vaata eelvaadet ja salvesta või saada Jaga kaudu. PDF-i saab lugeda ilma RentPDF-ita; allkirjade kogumiseks on vaja .rentpdf-faili.\n\nPremium · Kinnisvara üleandmise-vastuvõtmise akt · Inventuur · Seisukorra võrdlus"
   },
   {
     "id": "step-7",
-    "title": "7. Saada allkirjastamiseks",
+    "title": "7. Saada allkirjastamiseks · Premium",
     "body": "Ava ülevaatusest Allkirjastamine ja failivahetus. Lisa kõigi osapoolte nimed, rollid ja vajalikud manused. Vali Allkirjastamiseks valmis; versioon lukustub. Muudatusteks on vaja uut versiooni ja allkirju. Saada Jaga .rentpdf kaudu igale osapoolele. Konfidentsiaalse sisu puhul vali Jaga krüpteeritud koopiat, kasuta vähemalt 8 märgi pikkust parooli ja edasta see eraldi. Fail võib sisaldada originaalfotosid, metaandmeid ja manuseid: jaga ainult asjakohast."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free ja Premium",
-    "body": "Dokumentide vastuvõtmine ja allkirjastamine on alati tasuta.\n\nTasuta\n• Üks aktiivne objekt\n• Piiramatult ülevaatusi, fotosid ja allkirju\n• Põhilised PDF-id ja seisundi võrdlus\n• Töötab võrguühenduseta\n\nPremium\n• Piiramatult objekte\n• Täiustatud võrdlus-PDF-id ja kakskeelsed aruanded\n• Kontrollimallid\n• Loo krüpteeritud varukoopia\n• Üürileping\n\nAva avalehel Üürileping. Vali objekt, lisa üürileandja ja üürnik, sisesta üür, kuupäevad ja tingimused. Kontrolli ja salvesta mustand enne allkirjastamiseks saatmist. Sisestage oma tingimused. Enne allkirjastamist kontrollige kohalikke nõudeid."
+    "body": "Dokumentide vastuvõtmine ja allkirjastamine on alati tasuta.\n\nTasuta\n• Üks aktiivne objekt\n• Piiramatult ülevaatusi, fotosid ja allkirju\n• Kontrollide põhi-PDF-id\n• Vajalik internetiühendus\n• Reklaamid internetis (plaanis)\n\nPremium\n• Piiramatult objekte\n• Töötab võrguühenduseta\n• Reklaamideta\n• Üleandmise andmed\n• Inventuur\n• Seisukorra võrdlus\n• Täiustatud võrdlus-PDF-id ja kakskeelsed aruanded\n• Kontrollimallid\n• Loo krüpteeritud varukoopia\n• Üürileping\n\nAva avalehel Üürileping. Vali objekt, lisa üürileandja ja üürnik, sisesta üür, kuupäevad ja tingimused. Kontrolli ja salvesta mustand enne allkirjastamiseks saatmist. Sisestage oma tingimused. Enne allkirjastamist kontrollige kohalikke nõudeid.\n\nPremium töötab võrguühenduseta kuni 7 päeva pärast kontrollimist. Juurdepääsu kontrollimiseks loo võrguühendus."
   }
 ]

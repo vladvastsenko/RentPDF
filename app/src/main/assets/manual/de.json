@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Prüfung beginnen",
-    "body": "Wählen Sie Neue Prüfung, Objekt, Prüfart und Datum, dann Prüfung starten. Beim Auszug kann eine abgeschlossene Einzugsprüfung als Grundlage dienen. Premium-Vorlagen übernehmen nur die Struktur."
+    "body": "Wählen Sie Neue Prüfung, Objekt, Prüfart und Datum, dann Prüfung starten. Beim Auszug kann eine abgeschlossene Einzugsprüfung als Grundlage dienen. Premium-Vorlagen übernehmen nur die Struktur.\n\nPremium · Zustand vergleichen"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Übergabe",
+    "title": "4. Übergabe · Premium",
     "body": "Unter Übergabedaten Schlüssel, ausgegebene/zurückgegebene Mengen, Zählerstände, Daten und Inventar erfassen. Fotos, Modell und Seriennummer ergänzen. Barcode/OCR vor dem Speichern kontrollieren. Objektgalerie und Dokumente sind separat."
   },
   {
     "id": "step-5",
     "title": "5. Abschließen und vergleichen",
-    "body": "Prüfen und mit Prüfung abschließen sperren. Korrekturen über Korrigierte Revision erstellen, neue Unterschriften erforderlich. Beim Auszug Zustand neu erfassen. Unter Zustand vergleichen zwei Prüfungen desselben Objekts vergleichen. Keine Entscheidung über Haftung oder Kaution."
+    "body": "Prüfen und mit Prüfung abschließen sperren. Korrekturen über Korrigierte Revision erstellen, neue Unterschriften erforderlich. Beim Auszug Zustand neu erfassen. Unter Zustand vergleichen zwei Prüfungen desselben Objekts vergleichen. Keine Entscheidung über Haftung oder Kaution.\n\nPremium · Zustand vergleichen"
   },
   {
     "id": "step-6",
     "title": "6. PDF erstellen",
-    "body": "PDF-Bericht öffnen, Typ, Sprache, A4/A3, Fotos und Layout wählen. Erweiterte/zweisprachige PDF sind tarifabhängig. PDF erstellen, Vorschau, Teilen. PDF ohne App lesbar; zum Signieren dient .rentpdf."
+    "body": "PDF-Bericht öffnen, Typ, Sprache, A4/A3, Fotos und Layout wählen. Erweiterte/zweisprachige PDF sind tarifabhängig. PDF erstellen, Vorschau, Teilen. PDF ohne App lesbar; zum Signieren dient .rentpdf.\n\nPremium · Übergabeprotokoll für die Immobilie · Inventarliste · Zustand vergleichen"
   },
   {
     "id": "step-7",
-    "title": "7. Zur Unterschrift senden",
+    "title": "7. Zur Unterschrift senden · Premium",
     "body": "Aus der Prüfung Unterzeichnen und Dateiaustausch öffnen. Namen und Rollen aller Parteien sowie Anhänge ergänzen. Mit Bereit zur Unterschrift Version fixieren. Änderungen erfordern neue Version und Unterschriften. .rentpdf teilen an jede Partei. Bei vertraulichen Inhalten Verschlüsselte Kopie teilen und Passwort ab 8 Zeichen separat senden. Datei kann Originalfotos, Metadaten und Anhänge enthalten; nur erforderliche Daten teilen."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free und Premium",
-    "body": "Empfang und Unterzeichnung von Dokumenten sind immer kostenlos.\n\nKostenlos\n• Ein aktives Objekt\n• Unbegrenzte Prüfungen, Fotos und Unterschriften\n• Basis-PDFs und Zustandsvergleich\n• Offline nutzbar\n\nPremium\n• Unbegrenzte Objekte\n• Erweiterte Vergleichs-PDFs und zweisprachige Berichte\n• Prüfvorlagen\n• Verschlüsselte Sicherung erstellen\n• Mietvertrag\n\nÖffnen Sie Mietvertrag auf der Startseite. Wählen Sie das Objekt, fügen Sie Vermieter und Mieter hinzu und geben Sie Miete, Daten und Bedingungen ein. Prüfen und speichern Sie den Entwurf vor dem Versand zur Unterschrift. Geben Sie eigene Bedingungen ein. Prüfen Sie vor der Unterschrift die örtlichen Anforderungen."
+    "body": "Empfang und Unterzeichnung von Dokumenten sind immer kostenlos.\n\nKostenlos\n• Ein aktives Objekt\n• Unbegrenzte Prüfungen, Fotos und Unterschriften\n• Einfache Prüf-PDFs\n• Internetverbindung erforderlich\n• Werbung bei Internetverbindung (geplant)\n\nPremium\n• Unbegrenzte Objekte\n• Offline nutzbar\n• Keine Werbung\n• Übergabedaten\n• Inventarliste\n• Zustand vergleichen\n• Erweiterte Vergleichs-PDFs und zweisprachige Berichte\n• Prüfvorlagen\n• Verschlüsselte Sicherung erstellen\n• Mietvertrag\n\nÖffnen Sie Mietvertrag auf der Startseite. Wählen Sie das Objekt, fügen Sie Vermieter und Mieter hinzu und geben Sie Miete, Daten und Bedingungen ein. Prüfen und speichern Sie den Entwurf vor dem Versand zur Unterschrift. Geben Sie eigene Bedingungen ein. Prüfen Sie vor der Unterschrift die örtlichen Anforderungen.\n\nPremium funktioniert nach der Prüfung bis zu 7 Tage offline. Verbinde dich zur Zugriffsprüfung mit dem Internet."
   }
 ]

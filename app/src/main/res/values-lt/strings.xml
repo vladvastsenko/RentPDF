@@ -224,7 +224,7 @@
     <string name="plan_one_property">Vienas aktyvus objektas</string>
     <string name="plan_unlimited_properties">Neribotas objektų skaičius</string>
     <string name="plan_core">Neribotos apžiūros, nuotraukos ir parašai</string>
-    <string name="plan_basic_reports">Pagrindiniai PDF ir būklės palyginimas</string>
+    <string name="plan_basic_reports">Pagrindiniai apžiūros PDF</string>
     <string name="plan_advanced_reports">Išplėstiniai palyginimo PDF ir dvikalbės ataskaitos</string>
     <string name="plan_offline">Veikia be interneto</string>
     <string name="plan_no_ads">Be reklamų</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Tik kūrimui: Google demonstracinės reklamjuostės pradiniame ekrane. Reikia interneto. Tikri skelbimai ir mokėjimai išjungti.</string>
     <string name="test_ads_unavailable">Bandomasis skelbimas nepasiekiamas. Patikrinkite ryšį ir sutikimą dėl skelbimų.</string>
     <string name="test_ads_privacy">Skelbimų privatumo parinktys</string>
+    <string name="plan_online">Reikalingas interneto ryšys</string>
+    <string name="free_offline_message">Free reikalingas internetas. Prisijunkite, kad tęstumėte; duomenys išsaugomi. Vadovas ir atsakomybės apribojimas pasiekiami neprisijungus.</string>
+    <string name="lease_add_clause">Pridėti sutartą sąlygą</string>
+    <string name="lease_clause_instruction">Pasirinkite temą ir įrašykite tik tai, ką šalys sutarė.</string>
+    <string name="lease_clause_topics">Nuomos mokesčio keitimas|Užstato grąžinimas|Gyventojai ir svečiai|Augintiniai|Rūkymas|Remontas ir priežiūra|Apsilankymai ir prieiga|Subnuoma|Draudimas|Perdavimas ir grąžinimas|Pranešimai|Priedai</string>
+    <string name="dev_preview_free">Free peržiūra (tik bandymams)</string>
 </resources>

@@ -140,6 +140,8 @@ class Repository(private val db:RentDatabase) {
     suspend fun start(propertyId:String,kind:CheckKind,baselineId:String?,observedDate:String=DateOnly.today().toString(),entitlement:Entitlement=PrototypeEntitlements.current(),selection:String?=null,templateId:String?=null):String = db.withTransaction {
         if(!entitlement.canStart(propertyId,dao.propertyIds(),selection))throw PropertyLimitException()
         require(DateOnly.valid(observedDate))
+        check(kind!=CheckKind.KEYS||entitlement.permits(Feature.HANDOVER))
+        check(baselineId==null||entitlement.permits(Feature.BASIC_COMPARISON))
         val p=requireNotNull(dao.property(propertyId))
         val baseline=baselineId?.let { requireNotNull(dao.load(it)) }
         require(baseline==null || (kind==CheckKind.MOVE_OUT && baseline.inspection.kind==CheckKind.MOVE_IN.name && baseline.inspection.completedAt!=null && baseline.inspection.propertyId==p.id))
@@ -210,8 +212,10 @@ class Repository(private val db:RentDatabase) {
         dao.deleteInspectionRoom(room)
         photos.filter{dao.photoReferences(it.original)==0} to photos.mapNotNull{it.annotation}.distinct().filter{dao.annotationReferences(it)==0}
     }
-    suspend fun revise(id:String):String=db.withTransaction {
+    suspend fun revise(id:String,entitlement:Entitlement=PrototypeEntitlements.current()):String=db.withTransaction {
         val old=requireNotNull(dao.load(id));check(old.inspection.completedAt!=null)
+        check(entitlement.permits(Feature.HANDOVER)|| (old.records.isEmpty()&&old.inspection.kind!=CheckKind.KEYS.name))
+        check(old.inspection.baselineId==null||entitlement.permits(Feature.BASIC_COMPARISON))
         val next=old.inspection.copy(id=newId(),createdAt=System.currentTimeMillis(),completedAt=null,revisionOf=id,revision=old.inspection.revision+1)
         dao.insertInspection(next)
         old.rooms.forEach { r->
@@ -234,27 +238,32 @@ class Repository(private val db:RentDatabase) {
     suspend fun setInspectionDate(id:String,date:String)=db.withTransaction{
         require(DateOnly.valid(date));draftInspection(id);check(dao.setInspectionDate(id,date)==1)
     }
-    suspend fun saveRecord(value:HandoverRecord)=db.withTransaction{
+    suspend fun saveRecord(value:HandoverRecord,entitlement:Entitlement=PrototypeEntitlements.current())=db.withTransaction{
+        check(entitlement.permits(Feature.HANDOVER))
         require(value.recordDate.isEmpty()||DateOnly.valid(value.recordDate))
         draftInspection(value.inspectionId); require(value.label.isNotBlank())
         dao.record(value.id)?.let{require(it.inspectionId==value.inspectionId && it.logicalId==value.logicalId && it.category==value.category)}
         require(value.category in RecordKind.entries.map{it.name}&&value.validInventory());dao.saveRecord(value)
     }
-    suspend fun removeRecord(value:HandoverRecord)=db.withTransaction{
+    suspend fun removeRecord(value:HandoverRecord,entitlement:Entitlement=PrototypeEntitlements.current())=db.withTransaction{
+        check(entitlement.permits(Feature.HANDOVER))
         val record=requireNotNull(dao.record(value.id));draftInspection(record.inspectionId)
         val photos=dao.recordPhotos(record.id);dao.deleteRecord(record)
         photos.filter{dao.photoReferences(it.original)==0}.map{it.asPhoto()}
     }
-    suspend fun addRecordPhoto(photo:Photo)=db.withTransaction{
+    suspend fun addRecordPhoto(photo:Photo,entitlement:Entitlement=PrototypeEntitlements.current())=db.withTransaction{
+        check(entitlement.permits(Feature.HANDOVER))
         val record=requireNotNull(dao.record(photo.itemId));draftInspection(record.inspectionId)
         require(photo.annotation==null&&photo.sha256.matches(Regex("[0-9a-f]{64}")))
         dao.insertRecordPhoto(RecordPhoto.from(record.inspectionId,photo))
     }
-    suspend fun removeRecordPhoto(photo:Photo)=db.withTransaction{
+    suspend fun removeRecordPhoto(photo:Photo,entitlement:Entitlement=PrototypeEntitlements.current())=db.withTransaction{
+        check(entitlement.permits(Feature.HANDOVER))
         val current=requireNotNull(dao.recordPhoto(photo.id));draftInspection(current.inspectionId)
         dao.deleteRecordPhoto(current);dao.photoReferences(current.original)==0
     }
-    suspend fun removeSignature(value:Signature)=db.withTransaction{
+    suspend fun removeSignature(value:Signature,entitlement:Entitlement=PrototypeEntitlements.current())=db.withTransaction{
+        check(entitlement.permits(Feature.HANDOVER))
         val signature=requireNotNull(dao.signature(value.id));draftInspection(signature.inspectionId);dao.deleteSignature(signature)
     }
     private suspend fun requireDraft(roomId:String) {

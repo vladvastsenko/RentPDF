@@ -224,7 +224,7 @@
     <string name="plan_one_property">Ena aktivna nepremičnina</string>
     <string name="plan_unlimited_properties">Neomejeno nepremičnin</string>
     <string name="plan_core">Neomejeni pregledi, fotografije in podpisi</string>
-    <string name="plan_basic_reports">Osnovni PDF in primerjava stanja</string>
+    <string name="plan_basic_reports">Osnovni PDF pregledov</string>
     <string name="plan_advanced_reports">Napredni primerjalni PDF in dvojezična poročila</string>
     <string name="plan_offline">Deluje brez povezave</string>
     <string name="plan_no_ads">Brez oglasov</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Samo za razvoj: predstavitvene Googlove pasice na začetnem zaslonu. Potreben je internet. Pravi oglasi in plačila so onemogočeni.</string>
     <string name="test_ads_unavailable">Preizkusni oglas ni na voljo. Preverite povezavo in soglasje za oglase.</string>
     <string name="test_ads_privacy">Zasebnost oglasov</string>
+    <string name="plan_online">Potrebna je internetna povezava</string>
+    <string name="free_offline_message">Free zahteva internet. Ponovno se povežite za nadaljevanje; podatki ostanejo shranjeni. Priročnik in omejitev odgovornosti sta na voljo brez povezave.</string>
+    <string name="lease_add_clause">Dodaj dogovorjeni pogoj</string>
+    <string name="lease_clause_instruction">Izberite temo in vnesite le dogovor strank.</string>
+    <string name="lease_clause_topics">Sprememba najemnine|Vračilo varščine|Stanovalci in gostje|Hišni ljubljenčki|Kajenje|Popravila in vzdrževanje|Obiski in dostop|Podnajem|Zavarovanje|Predaja in vračilo|Obvestila|Priloge</string>
+    <string name="dev_preview_free">Predogled Free (samo test)</string>
 </resources>

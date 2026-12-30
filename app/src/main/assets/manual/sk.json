@@ -12,7 +12,7 @@
   {
     "id": "step-2",
     "title": "2. Začnite obhliadku",
-    "body": "Zvoľte Nová kontrola, byt, typ a dátum, potom Začať kontrolu. Pri vysťahovaní možno pripojiť ukončenú vstupnú obhliadku. Šablóny Premium preberajú štruktúru, nie pozorovania."
+    "body": "Zvoľte Nová kontrola, byt, typ a dátum, potom Začať kontrolu. Pri vysťahovaní možno pripojiť ukončenú vstupnú obhliadku. Šablóny Premium preberajú štruktúru, nie pozorovania.\n\nPremium · Porovnať stav"
   },
   {
     "id": "step-3",
@@ -21,22 +21,22 @@
   },
   {
     "id": "step-4",
-    "title": "4. Odovzdanie",
+    "title": "4. Odovzdanie · Premium",
     "body": "V Údaje o odovzdaní zapíšte kľúče, množstvá, odpočty meradiel, dátumy a inventár. Pridajte foto, model a sériové číslo. Overte čiarový kód/OCR pred uložením. Galéria a dokumenty sú zvlášť."
   },
   {
     "id": "step-5",
     "title": "5. Dokončite a porovnajte",
-    "body": "Skontrolujte a zvoľte Dokončiť kontrolu na uzamknutie. Opravy cez Vytvoriť opravenú revíziu vyžadujú nové podpisy. Pri vysťahovaní posúďte stav znova. V Porovnať stav zvoľte dve obhliadky rovnakého bytu. Aplikácia neurčuje zodpovednosť ani zrážky zo zábezpeky."
+    "body": "Skontrolujte a zvoľte Dokončiť kontrolu na uzamknutie. Opravy cez Vytvoriť opravenú revíziu vyžadujú nové podpisy. Pri vysťahovaní posúďte stav znova. V Porovnať stav zvoľte dve obhliadky rovnakého bytu. Aplikácia neurčuje zodpovednosť ani zrážky zo zábezpeky.\n\nPremium · Porovnať stav"
   },
   {
     "id": "step-6",
     "title": "6. Vytvorte PDF",
-    "body": "Otvorte Správa PDF, zvoľte typ, jazyk, A4/A3, fotografie a rozloženie. Rozšírený/dvojjazyčný PDF závisí od tarifu. Vytvoriť PDF, náhľad, Zdieľať. PDF čitateľný bez aplikácie; .rentpdf slúži na podpis."
+    "body": "Otvorte Správa PDF, zvoľte typ, jazyk, A4/A3, fotografie a rozloženie. Rozšírený/dvojjazyčný PDF závisí od tarifu. Vytvoriť PDF, náhľad, Zdieľať. PDF čitateľný bez aplikácie; .rentpdf slúži na podpis.\n\nPremium · Preberací a odovzdávací protokol nehnuteľnosti · Inventár · Porovnať stav"
   },
   {
     "id": "step-7",
-    "title": "7. Odošlite na podpis",
+    "title": "7. Odošlite na podpis · Premium",
     "body": "Z obhliadky otvorte Podpisovanie a výmena súborov, pridajte mená, roly a prílohy. Pripravený na podpis uzamkne verziu; zmeny vyžadujú novú verziu a podpisy. Každej strane odošlite Zdieľať .rentpdf. Pre dôverné údaje Zdieľať šifrovanú kópiu; heslo najmenej 8 znakov odovzdajte zvlášť. Súbor môže obsahovať originálne fotky, metadáta a prílohy."
   },
   {
@@ -52,6 +52,6 @@
   {
     "id": "step-10",
     "title": "10. Free a Premium",
-    "body": "Prijímanie a podpisovanie dokumentov je vždy bezplatné.\n\nZdarma\n• Jedna aktívna nehnuteľnosť\n• Neobmedzené kontroly, fotografie a podpisy\n• Základné PDF a porovnanie stavu\n• Funguje offline\n\nPremium\n• Neobmedzený počet nehnuteľností\n• Rozšírené porovnávacie PDF a dvojjazyčné správy\n• Šablóny kontrol\n• Vytvoriť šifrovanú zálohu\n• Nájomná zmluva\n\nNa úvodnej obrazovke otvorte Nájomná zmluva. Vyberte nehnuteľnosť, pridajte prenajímateľa a nájomcu, zadajte nájomné, dátumy a podmienky. Pred odoslaním na podpis návrh skontrolujte a uložte. Zadajte vlastné podmienky. Pred podpisom overte miestne požiadavky."
+    "body": "Prijímanie a podpisovanie dokumentov je vždy bezplatné.\n\nZdarma\n• Jedna aktívna nehnuteľnosť\n• Neobmedzené kontroly, fotografie a podpisy\n• Základné PDF kontrol\n• Vyžaduje sa pripojenie na internet\n• Reklamy online (plánované)\n\nPremium\n• Neobmedzený počet nehnuteľností\n• Funguje offline\n• Bez reklám\n• Údaje o odovzdaní\n• Inventár\n• Porovnať stav\n• Rozšírené porovnávacie PDF a dvojjazyčné správy\n• Šablóny kontrol\n• Vytvoriť šifrovanú zálohu\n• Nájomná zmluva\n\nNa úvodnej obrazovke otvorte Nájomná zmluva. Vyberte nehnuteľnosť, pridajte prenajímateľa a nájomcu, zadajte nájomné, dátumy a podmienky. Pred odoslaním na podpis návrh skontrolujte a uložte. Zadajte vlastné podmienky. Pred podpisom overte miestne požiadavky.\n\nPremium funguje offline až 7 dní po overení. Pripojte sa a overte prístup."
   }
 ]

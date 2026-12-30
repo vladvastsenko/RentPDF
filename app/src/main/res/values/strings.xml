@@ -224,7 +224,7 @@
     <string name="plan_one_property">One active property</string>
     <string name="plan_unlimited_properties">Unlimited properties</string>
     <string name="plan_core">Unlimited inspections, photos and signatures</string>
-    <string name="plan_basic_reports">Basic PDFs and condition comparison</string>
+    <string name="plan_basic_reports">Basic inspection PDFs</string>
     <string name="plan_advanced_reports">Advanced comparison PDFs and bilingual reports</string>
     <string name="plan_offline">Works offline</string>
     <string name="plan_no_ads">No ads</string>
@@ -387,4 +387,10 @@
     <string name="test_ads_notice">Development only: Google demo banners on the home screen. Uses the internet. Real ads and payments are not enabled.</string>
     <string name="test_ads_unavailable">Test ad unavailable. Check your connection and ad consent.</string>
     <string name="test_ads_privacy">Ad privacy options</string>
+    <string name="plan_online">Internet connection required</string>
+    <string name="free_offline_message">Free requires an internet connection. Reconnect to continue; your data are saved. The manual and disclaimer remain available offline.</string>
+    <string name="lease_add_clause">Add agreed condition</string>
+    <string name="lease_clause_instruction">Choose a topic and enter only what the parties have agreed.</string>
+    <string name="lease_clause_topics">Rent adjustments|Deposit return|Occupants and guests|Pets|Smoking|Repairs and maintenance|Visits and access|Subletting|Insurance|Handover and return|Notices|Attachments</string>
+    <string name="dev_preview_free">Preview Free (development only)</string>
 </resources>
