@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Dar nepasiekiama.</string>
     <string name="billing_offline_limit">Premium veikia neprisijungus iki %1$d dienų po patikrinimo. Prisijunkite, kad patikrintumėte prieigą.</string>
     <string name="billing_test_mode">Tik mokėjimų testavimas. Naudokite licencijų testuotojo paskyrą ir bandomąjį „Google Play“ mokėjimo būdą. Atšaukite, jei siūlomas tikras mokėjimas.</string>
+    <string name="help_manual">Naudotojo vadovas</string>
+    <string name="help_disclaimer">Atsakomybės ribojimas</string>
+    <string name="help_disclaimer_heading">Svarbi informacija ir atsakomybės ribojimas</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF yra nuomojamo būsto dokumentavimo priemonė, o ne teisinė konsultacija, profesionali statinio apžiūra ar kvalifikuota patikimumo užtikrinimo paslauga. Ataskaitos, palyginimai ir galimi nuomos sutarčių šablonai nenustato atsakomybės, išskaitų iš užstato ar sutarties teisinio galiojimo. Prieš pasirašydami patikrinkite duomenis, priedus, šalis ir vietos teisės reikalavimus; prireikus kreipkitės į specialistą. Ranka įvesti elektroniniai parašai RentPDF nėra kvalifikuoti elektroniniai parašai; vientisumo patikros nepatvirtina pasirašančiojo tapatybės ar įgaliojimų. Saugokite svarbių dokumentų saugias kopijas ir perduokite jas tik įgaliotiems gavėjams. Šis pranešimas nepanaikina ir neapriboja teisių ar atsakomybės, kurių pagal įstatymą negalima panaikinti ar apriboti.</string>
+    <string name="help_open_site">Skaityti svetainėje</string>
+    <string name="help_link_failed">Nepavyko atidaryti svetainės.</string>
 </resources>

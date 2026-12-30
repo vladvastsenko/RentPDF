@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Zatiaľ nedostupné.</string>
     <string name="billing_offline_limit">Premium funguje offline až %1$d dní po overení. Pripojte sa a overte prístup.</string>
     <string name="billing_test_mode">Iba test platieb. Použite účet testera licencií a testovací spôsob platby Google Play. Zrušte, ak sa ponúka skutočná platba.</string>
+    <string name="help_manual">Používateľská príručka</string>
+    <string name="help_disclaimer">Obmedzenie zodpovednosti</string>
+    <string name="help_disclaimer_heading">Dôležité informácie a obmedzenie zodpovednosti</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF je nástroj na dokumentáciu prenajatých nehnuteľností, nie právne poradenstvo, odborná prehliadka budovy ani kvalifikovaná dôveryhodná služba. Správy, porovnania a prípadné vzory nájomných zmlúv neurčujú zodpovednosť, zrážky z kaucie ani právnu platnosť dohody. Pred podpisom skontrolujte údaje, prílohy, strany a miestne právne požiadavky; v prípade potreby vyhľadajte odbornú radu. Ručne vytvorené elektronické podpisy v RentPDF nie sú kvalifikované elektronické podpisy; kontrola integrity neoveruje totožnosť ani oprávnenie podpisujúceho. Bezpečne uchovávajte kópie dôležitých dokumentov a zdieľajte ich len s oprávnenými príjemcami. Toto upozornenie nevylučuje ani neobmedzuje práva alebo zodpovednosť, ktoré podľa zákona nemožno vylúčiť ani obmedziť.</string>
+    <string name="help_open_site">Čítať na webe</string>
+    <string name="help_link_failed">Web sa nepodarilo otvoriť.</string>
 </resources>

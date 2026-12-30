@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Još nije dostupno.</string>
     <string name="billing_offline_limit">Premium radi izvanmrežno do %1$d dana nakon provjere. Poveži se radi provjere pristupa.</string>
     <string name="billing_test_mode">Samo testiranje plaćanja. Koristi račun testera licenci i probni način plaćanja Google Playa. Otkaži ako se ponudi stvarno plaćanje.</string>
+    <string name="help_manual">Korisnički priručnik</string>
+    <string name="help_disclaimer">Ograničenje odgovornosti</string>
+    <string name="help_disclaimer_heading">Važne informacije i ograničenje odgovornosti</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF je alat za dokumentiranje iznajmljenih nekretnina, a ne pravno savjetovanje, stručni pregled zgrade ili kvalificirana usluga povjerenja. Izvješća, usporedbe i mogući predlošci ugovora o najmu ne određuju odgovornost, odbitke od pologa ni pravnu valjanost ugovora. Prije potpisivanja provjerite podatke, priloge, stranke i lokalne zakonske zahtjeve; po potrebi se obratite stručnjaku. Rukom uneseni elektronički potpisi u RentPDF-u nisu kvalificirani elektronički potpisi; provjera cjelovitosti ne potvrđuje identitet ni ovlaštenje potpisnika. Čuvajte sigurne kopije važnih dokumenata i dijelite ih samo s ovlaštenim primateljima. Ova obavijest ne isključuje niti ograničava prava ili odgovornost koji se zakonski ne mogu isključiti niti ograničiti.</string>
+    <string name="help_open_site">Pročitajte na web-stranici</string>
+    <string name="help_link_failed">Web-stranicu nije moguće otvoriti.</string>
 </resources>

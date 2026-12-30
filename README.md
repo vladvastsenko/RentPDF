@@ -278,3 +278,18 @@ material lease changes. Preserve existing inspection history, exported
 PDFs, attachments and signatures. Added Compose transition tests and
 extended lease signing regression coverage. No changes to portable or
 backup schemas, store configuration, or production billing.
+
+
+## 0.7.9 — user guide and liability information in Settings
+
+Settings now offers all users a localized link to the public manual at
+`https://vladi.fi/rentpdf/manual/<language>/` and an offline liability notice.
+The notice reproduces the published `#usage-disclaimer` section from the
+website's `rentpdf/manual/<language>/index.html` files in
+`vladvastsenko/noviproba`, with a direct link to the current online version.
+All 25 interface languages are supported; unrecognized languages use English.
+Opening web pages is external and requires a browser and connectivity,
+but the local disclaimer has no network or Premium requirement.
+No account, inspection, or property information is included in these links.
+The website's manual still identifies Android 0.6.2; its editorial update
+is independent of the app settings changes.

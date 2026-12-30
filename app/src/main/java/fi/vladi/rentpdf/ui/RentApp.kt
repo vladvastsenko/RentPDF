@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalUriHandler
 import android.util.Log
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
@@ -563,6 +564,8 @@ private val ItemSaver=androidx.compose.runtime.saveable.listSaver<Item,String>(s
         OutlinedButton(onClick=pdfProfile,modifier=Modifier.fillMaxWidth().testTag("open-pdf-profile")){Text(l.s(R.string.pdf_profile))}
         OutlinedButton(onClick=backup,modifier=Modifier.fillMaxWidth().testTag("open-backup")){Text(l.s(R.string.backup_title))}
         appLock?.let{ProtectionSettings(l,it)}
+        val browser=LocalUriHandler.current
+        SettingsHelp(l,browser::openUri)
         if(BuildConfig.DEVELOPER_PREMIUM)Text(l.s(R.string.dev_mode),color=MaterialTheme.colorScheme.primary)
         Text("RentPDF ${BuildConfig.VERSION_NAME}");Text("VLADI Mobile Tools & Vision · vladi.fi")
     }

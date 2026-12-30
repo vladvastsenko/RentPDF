@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Ikke tilgjengelig ennå.</string>
     <string name="billing_offline_limit">Premium fungerer frakoblet i opptil %1$d dager etter verifisering. Koble til nettet for å verifisere tilgang.</string>
     <string name="billing_test_mode">Kun betalingstest. Bruk en lisens-testkonto og en testbetalingsmåte i Google Play. Avbryt hvis du tilbys en ekte betaling.</string>
+    <string name="help_manual">Brukerveiledning</string>
+    <string name="help_disclaimer">Ansvarsbegrensning</string>
+    <string name="help_disclaimer_heading">Viktig informasjon og ansvarsbegrensning</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF er et verktøy for dokumentasjon av utleieboliger, ikke juridisk rådgivning, profesjonell bygningsinspeksjon eller en kvalifisert tillitstjeneste. Rapporter, sammenligninger og eventuelle leiekontraktmaler avgjør ikke ansvar, trekk fra depositum eller avtalens rettslige gyldighet. Kontroller opplysninger, vedlegg, parter og lokale lovkrav før signering; søk faglig råd ved behov. Håndskrevne elektroniske signaturer i RentPDF er ikke kvalifiserte elektroniske signaturer; integritetskontroller bekrefter ikke signatarens identitet eller fullmakt. Oppbevar sikre kopier av viktige dokumenter og del dem bare med autoriserte mottakere. Denne informasjonen utelukker eller begrenser ikke rettigheter eller ansvar som ikke lovlig kan utelukkes eller begrenses.</string>
+    <string name="help_open_site">Les på nettstedet</string>
+    <string name="help_link_failed">Kunne ikke åpne nettstedet.</string>
 </resources>

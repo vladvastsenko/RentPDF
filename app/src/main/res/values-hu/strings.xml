@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Még nem érhető el.</string>
     <string name="billing_offline_limit">A Premium az ellenőrzés után legfeljebb %1$d napig működik offline. Csatlakozz a hozzáférés ellenőrzéséhez.</string>
     <string name="billing_test_mode">Csak fizetési teszt. Használj licenctesztelői fiókot és Google Play-tesztfizetési módot. Valódi fizetés esetén szakítsd meg.</string>
+    <string name="help_manual">Felhasználói útmutató</string>
+    <string name="help_disclaimer">Felelősségkorlátozás</string>
+    <string name="help_disclaimer_heading">Fontos tudnivalók és felelősségkorlátozás</string>
+    <string name="help_disclaimer_body" formatted="false">A RentPDF bérelt ingatlanok dokumentálására szolgáló eszköz, nem jogi tanácsadás, szakszerű épületvizsgálat vagy minősített bizalmi szolgáltatás. A jelentések, összehasonlítások és esetleges bérleti szerződésminták nem állapítják meg a felelősséget, a kaucióból levonható összeget vagy a megállapodás jogi érvényességét. Aláírás előtt ellenőrizze az adatokat, mellékleteket, feleket és a helyi jogi követelményeket; szükség esetén kérjen szakértői tanácsot. A RentPDF kézzel rajzolt elektronikus aláírásai nem minősített elektronikus aláírások; az integritás-ellenőrzés nem igazolja az aláíró személyazonosságát vagy jogosultságát. Tárolja biztonságosan a fontos dokumentumok másolatait, és csak jogosult címzettekkel ossza meg őket. Ez a tájékoztatás nem zárja ki és nem korlátozza azokat a jogokat vagy felelősséget, amelyek jogszerűen nem zárhatók ki vagy nem korlátozhatók.</string>
+    <string name="help_open_site">Olvasás a weboldalon</string>
+    <string name="help_link_failed">A weboldalt nem sikerült megnyitni.</string>
 </resources>

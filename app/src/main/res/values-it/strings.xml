@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Non ancora disponibile.</string>
     <string name="billing_offline_limit">Premium funziona offline fino a %1$d giorni dalla verifica. Riconnettiti per verificare l’accesso.</string>
     <string name="billing_test_mode">Solo test dei pagamenti. Usa un account di test delle licenze e un metodo di pagamento di prova di Google Play. Annulla se viene offerto un pagamento reale.</string>
+    <string name="help_manual">Guida utente</string>
+    <string name="help_disclaimer">Limitazione di responsabilità</string>
+    <string name="help_disclaimer_heading">Informazioni importanti e limitazione di responsabilità</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF è uno strumento per documentare immobili in locazione, non una consulenza legale, un\'ispezione edilizia professionale o un servizio fiduciario qualificato. Rapporti, confronti ed eventuali modelli di contratto non determinano responsabilità, trattenute sul deposito cauzionale o validità giuridica di un accordo. Prima di firmare, verificate dati, allegati, parti e requisiti normativi locali; consultate un professionista se necessario. Le firme elettroniche manoscritte in RentPDF non sono firme elettroniche qualificate; i controlli di integrità non verificano l\'identità o i poteri del firmatario. Conservate copie sicure dei documenti importanti e condividetele solo con destinatari autorizzati. Il presente avviso non esclude né limita diritti o responsabilità che per legge non possono essere esclusi o limitati.</string>
+    <string name="help_open_site">Leggi sul sito</string>
+    <string name="help_link_failed">Impossibile aprire il sito.</string>
 </resources>

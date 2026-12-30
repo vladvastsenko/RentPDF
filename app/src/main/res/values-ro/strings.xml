@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Nu este încă disponibil.</string>
     <string name="billing_offline_limit">Premium funcționează offline până la %1$d zile după verificare. Conectează-te pentru a verifica accesul.</string>
     <string name="billing_test_mode">Doar testarea plăților. Folosește un cont de tester de licențe și o metodă de plată de test Google Play. Anulează dacă apare o plată reală.</string>
+    <string name="help_manual">Ghid de utilizare</string>
+    <string name="help_disclaimer">Limitarea răspunderii</string>
+    <string name="help_disclaimer_heading">Informații importante și limitarea răspunderii</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF este un instrument de documentare a locuințelor închiriate, nu consultanță juridică, inspecție profesională a clădirii sau serviciu de încredere calificat. Rapoartele, comparațiile și eventualele modele de contracte de închiriere nu stabilesc răspunderea, reținerile din garanție sau valabilitatea juridică a unui acord. Verificați datele, anexele, părțile și cerințele legale locale înainte de semnare; consultați un specialist dacă este necesar. Semnăturile electronice olografe din RentPDF nu sunt semnături electronice calificate; verificările de integritate nu confirmă identitatea sau împuternicirea semnatarului. Păstrați copii securizate ale documentelor importante și transmiteți-le numai destinatarilor autorizați. Acest avertisment nu exclude și nu limitează drepturile sau răspunderea care nu pot fi excluse ori limitate legal.</string>
+    <string name="help_open_site">Citește pe site</string>
+    <string name="help_link_failed">Site-ul nu a putut fi deschis.</string>
 </resources>

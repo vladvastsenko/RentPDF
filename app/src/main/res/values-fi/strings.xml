@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Ei vielä saatavilla.</string>
     <string name="billing_offline_limit">Premium toimii offline-tilassa enintään %1$d päivää tarkistuksen jälkeen. Tarkista käyttöoikeus verkossa.</string>
     <string name="billing_test_mode">Vain maksujen testaukseen. Käytä lisenssitestaajan tiliä ja Google Playn testimaksutapaa. Peruuta, jos tarjotaan oikeaa maksua.</string>
+    <string name="help_manual">Käyttöohje</string>
+    <string name="help_disclaimer">Vastuunrajoitus</string>
+    <string name="help_disclaimer_heading">Tärkeää tietoa ja vastuun rajoitukset</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF on vuokra-asunnon dokumentointiväline, ei oikeudellista neuvontaa, ammattimaista kuntotarkastusta eikä hyväksytty luottamuspalvelu. Raportit, vertailut ja mahdolliset vuokrasopimusmallit eivät ratkaise vastuuta, vakuudesta tehtäviä vähennyksiä tai sopimuksen oikeudellista pätevyyttä. Tarkista tiedot, liitteet, osapuolet ja paikallisen lainsäädännön vaatimukset ennen allekirjoittamista; käänny tarvittaessa asiantuntijan puoleen. RentPDF:n käsin piirretyt sähköiset allekirjoitukset eivät ole hyväksyttyjä sähköisiä allekirjoituksia; eheystarkistus ei varmista allekirjoittajan henkilöllisyyttä tai toimivaltaa. Säilytä tärkeistä asiakirjoista turvalliset kopiot ja jaa niitä vain oikeutetuille vastaanottajille. Tämä ilmoitus ei poista tai rajoita oikeuksia tai vastuuta, joita lain mukaan ei voida poistaa tai rajoittaa.</string>
+    <string name="help_open_site">Lue verkkosivustolla</string>
+    <string name="help_link_failed">Verkkosivustoa ei voitu avata.</string>
 </resources>

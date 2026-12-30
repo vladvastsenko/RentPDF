@@ -377,4 +377,10 @@
     <string name="billing_personal_planned">Nog niet beschikbaar.</string>
     <string name="billing_offline_limit">Premium werkt tot %1$d dagen na verificatie offline. Maak verbinding om toegang te verifiëren.</string>
     <string name="billing_test_mode">Alleen betalingstest. Gebruik een licentietestaccount en een testbetaalmethode van Google Play. Annuleer als een echte betaling wordt aangeboden.</string>
+    <string name="help_manual">Gebruikershandleiding</string>
+    <string name="help_disclaimer">Aansprakelijkheidsbeperking</string>
+    <string name="help_disclaimer_heading">Belangrijke informatie en aansprakelijkheidsbeperking</string>
+    <string name="help_disclaimer_body" formatted="false">RentPDF is een hulpmiddel voor het documenteren van huurwoningen, geen juridisch advies, professionele gebouwinspectie of gekwalificeerde vertrouwensdienst. Rapporten, vergelijkingen en eventuele huurcontractmodellen bepalen geen aansprakelijkheid, inhoudingen op de waarborgsom of de rechtsgeldigheid van een overeenkomst. Controleer gegevens, bijlagen, partijen en lokale wettelijke vereisten vóór ondertekening; vraag zo nodig deskundig advies. Handgeschreven elektronische handtekeningen in RentPDF zijn geen gekwalificeerde elektronische handtekeningen; integriteitscontroles verifiëren niet de identiteit of bevoegdheid van de ondertekenaar. Bewaar veilige kopieën van belangrijke documenten en deel deze alleen met bevoegde ontvangers. Deze waarschuwing sluit geen rechten of aansprakelijkheid uit en beperkt deze niet voor zover dat wettelijk niet is toegestaan.</string>
+    <string name="help_open_site">Lees op de website</string>
+    <string name="help_link_failed">De website kon niet worden geopend.</string>
 </resources>
