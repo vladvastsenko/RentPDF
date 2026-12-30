@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Odprl(a) in pregledal(a) sem vse priloge.</string>
     <string name="exchange_review_failed">Dokumenta ali dela dokaznega gradiva ni bilo mogoče prikazati. Podpis ni mogoč.</string>
     <string name="pdf_attachment_package_note">Priloge so navedene tukaj. Izvorne datoteke so vključene v paket .rentpdf.</string>
+    <string name="billing_restore">Obnovi nakupe</string>
+    <string name="billing_manage">Upravljaj naročnino</string>
+    <string name="billing_subscribe">Naroči se</string>
+    <string name="billing_renewal">Samodejno podaljšanje. Prekliči v Google Playu.</string>
+    <string name="billing_unavailable">Ponudbe Premium niso na voljo. Preveri Google Play in povezavo ter obnovi nakupe.</string>
+    <string name="billing_pending">Plačilo čaka na potrditev. Premium se aktivira po potrditvi.</string>
+    <string name="billing_offline">Nakupov ni bilo mogoče preveriti. Poveži se in obnovi nakupe.</string>
+    <string name="billing_personal_planned">Še ni na voljo.</string>
+    <string name="billing_offline_limit">Premium deluje brez povezave do %1$d dni po preverjanju. Poveži se za preverjanje dostopa.</string>
 </resources>

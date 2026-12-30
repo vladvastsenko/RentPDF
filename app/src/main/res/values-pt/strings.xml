@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Abri e revi todos os anexos.</string>
     <string name="exchange_review_failed">Não foi possível apresentar o documento ou parte da documentação. A assinatura não está disponível.</string>
     <string name="pdf_attachment_package_note">Os anexos estão aqui listados. Os ficheiros originais estão incluídos no pacote .rentpdf.</string>
+    <string name="billing_restore">Restaurar compras</string>
+    <string name="billing_manage">Gerir subscrição</string>
+    <string name="billing_subscribe">Subscrever</string>
+    <string name="billing_renewal">Renovação automática. Cancele no Google Play.</string>
+    <string name="billing_unavailable">As ofertas Premium não estão disponíveis. Verifique o Google Play e a ligação e restaure as compras.</string>
+    <string name="billing_pending">Pagamento a aguardar confirmação. Premium é ativado após confirmação.</string>
+    <string name="billing_offline">Não foi possível verificar as compras. Ligue-se à Internet e restaure as compras.</string>
+    <string name="billing_personal_planned">Ainda não disponível.</string>
+    <string name="billing_offline_limit">Premium funciona offline até %1$d dias após a verificação. Ligue-se para verificar o acesso.</string>
 </resources>

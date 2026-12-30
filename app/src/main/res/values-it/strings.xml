@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Ho aperto e verificato tutti gli allegati.</string>
     <string name="exchange_review_failed">Impossibile visualizzare il documento o parte della documentazione. La firma non è disponibile.</string>
     <string name="pdf_attachment_package_note">Gli allegati sono elencati qui. I file originali sono inclusi nel pacchetto .rentpdf.</string>
+    <string name="billing_restore">Ripristina acquisti</string>
+    <string name="billing_manage">Gestisci abbonamento</string>
+    <string name="billing_subscribe">Abbonati</string>
+    <string name="billing_renewal">Rinnovo automatico. Annulla in Google Play.</string>
+    <string name="billing_unavailable">Le offerte Premium non sono disponibili. Controlla Google Play e la connessione, poi ripristina gli acquisti.</string>
+    <string name="billing_pending">Pagamento in attesa di conferma. Premium si attiva dopo la conferma.</string>
+    <string name="billing_offline">Impossibile verificare gli acquisti. Riconnettiti e ripristina gli acquisti.</string>
+    <string name="billing_personal_planned">Non ancora disponibile.</string>
+    <string name="billing_offline_limit">Premium funziona offline fino a %1$d giorni dalla verifica. Riconnettiti per verificare l’accesso.</string>
 </resources>

@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Jeg har åbnet og gennemgået alle bilag.</string>
     <string name="exchange_review_failed">Dokumentet eller dele af dokumentationen kunne ikke vises. Underskrift er ikke mulig.</string>
     <string name="pdf_attachment_package_note">Bilagene er angivet her. De originale filer er med i .rentpdf-pakken.</string>
+    <string name="billing_restore">Gendan køb</string>
+    <string name="billing_manage">Administrer abonnement</string>
+    <string name="billing_subscribe">Abonner</string>
+    <string name="billing_renewal">Fornys automatisk. Opsig i Google Play.</string>
+    <string name="billing_unavailable">Premium-tilbud er ikke tilgængelige. Kontrollér Google Play og forbindelsen, og gendan køb.</string>
+    <string name="billing_pending">Betalingen afventer bekræftelse. Premium aktiveres efter bekræftelse.</string>
+    <string name="billing_offline">Køb kunne ikke verificeres. Opret forbindelse, og gendan køb.</string>
+    <string name="billing_personal_planned">Ikke tilgængeligt endnu.</string>
+    <string name="billing_offline_limit">Premium fungerer offline i op til %1$d dage efter verificering. Opret forbindelse for at verificere adgangen.</string>
 </resources>

@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.kapt")
 }
+// This is the Play application PUBLIC license key, never a service-account key.
+val playLicenseKey = providers.gradleProperty("rentpdfPlayPublicKey").orElse("").get().filterNot(Char::isWhitespace)
+require(playLicenseKey.matches(Regex("[A-Za-z0-9+/=]*"))) { "Invalid Play public key encoding" }
+val billingTest = providers.gradleProperty("rentpdfBillingTest").orElse("false").get().toBoolean()
 android {
     namespace = "fi.vladi.rentpdf"
     compileSdk = 36
@@ -11,8 +15,9 @@ android {
         applicationId = "fi.vladi.rentpdf"
         minSdk = 26
         targetSdk = 36
-        versionCode = 26
-        versionName = "0.7.5"
+        versionCode = 27
+        versionName = "0.7.6"
+        buildConfigField("String", "BILLING_PUBLIC_KEY", "\"$playLicenseKey\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
@@ -20,7 +25,7 @@ android {
         debug {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
-            buildConfigField("boolean", "DEVELOPER_PREMIUM", "true")
+            buildConfigField("boolean", "DEVELOPER_PREMIUM", (!billingTest).toString())
         }
     }
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/ocr-assets"))
@@ -39,6 +44,7 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.biometric:biometric:1.1.0")
     implementation("androidx.core:core-ktx:1.15.0")
+    implementation("com.android.billingclient:billing:9.1.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4")
     implementation("androidx.datastore:datastore-preferences:1.1.7")

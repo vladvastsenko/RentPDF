@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Jag har öppnat och granskat alla bilagor.</string>
     <string name="exchange_review_failed">Dokumentet eller vissa underlag kunde inte visas. Underskrift är inte möjlig.</string>
     <string name="pdf_attachment_package_note">Bilagorna listas här. Deras originalfiler ingår i .rentpdf-paketet.</string>
+    <string name="billing_restore">Återställ köp</string>
+    <string name="billing_manage">Hantera prenumeration</string>
+    <string name="billing_subscribe">Prenumerera</string>
+    <string name="billing_renewal">Förnyas automatiskt. Avsluta i Google Play.</string>
+    <string name="billing_unavailable">Premium-erbjudanden är inte tillgängliga. Kontrollera Google Play och anslutningen och återställ sedan köp.</string>
+    <string name="billing_pending">Betalningen väntar på bekräftelse. Premium aktiveras efter bekräftelse.</string>
+    <string name="billing_offline">Köpen kunde inte verifieras. Anslut till internet och återställ köp.</string>
+    <string name="billing_personal_planned">Inte tillgängligt ännu.</string>
+    <string name="billing_offline_limit">Premium fungerar offline i upp till %1$d dagar efter verifiering. Anslut för att verifiera åtkomsten.</string>
 </resources>

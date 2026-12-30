@@ -4,7 +4,7 @@ Native Android app by VLADI Mobile Tools & Vision — https://vladi.fi/rentpdf (
 ## 0.5.0 development prototype
 Kotlin, Jetpack Compose, Room, DataStore; Android API 26–36. No server, registration, analytics, ads or internet permission. Debug package `fi.vladi.rentpdf.dev`; public release build deliberately blocked until production requirements are implemented.
 
-Implemented: native PDF export and preview (A4/A3, bilingual labels, comparison photo pairs, local sharing), SHA-256 integrity and available EXIF capture dates, report revisions, handwritten signatures, key/meter/inventory records, multiple properties, configurable room lists, direct start of an inspection even without preconfigured rooms (rooms added in a draft are stored as a property template), inspection snapshots, six inspection types, nine condition statuses, notes and repair metadata, localized calendar date selection for leases, repair deadlines, actual inspection dates and handover records, camera/gallery imports with separately stored originals and optimized previews, pinch zoom and non-destructive photo markup (arrows, ellipses, rectangles, freehand and text), locked completed reports, linked move-out checks with fresh ratings, comparison by stable room/item IDs. All 25 VLADI locales have complete string catalogs for the implemented interface and PDF labels, with independent PDF language selection (Norwegian uses nb). Translations require native-speaker review. Calendar, document import and encrypted local backups are implemented. Optional Android screen-lock protection and encrypted backup sharing to available cloud providers are implemented. Direct Drive API sync, live billing/UMP and full physical-device QA are pending. All core features work offline in free mode; only debug unlocks developer Premium. No real ads or payments.
+Implemented: native PDF export and preview (A4/A3, bilingual labels, comparison photo pairs, local sharing), SHA-256 integrity and available EXIF capture dates, report revisions, handwritten signatures, key/meter/inventory records, multiple properties, configurable room lists, direct start of an inspection even without preconfigured rooms (rooms added in a draft are stored as a property template), inspection snapshots, six inspection types, nine condition statuses, notes and repair metadata, localized calendar date selection for leases, repair deadlines, actual inspection dates and handover records, camera/gallery imports with separately stored originals and optimized previews, pinch zoom and non-destructive photo markup (arrows, ellipses, rectangles, freehand and text), locked completed reports, linked move-out checks with fresh ratings, comparison by stable room/item IDs. All 25 VLADI locales have complete string catalogs for the implemented interface and PDF labels, with independent PDF language selection (Norwegian uses nb). Translations require native-speaker review. Calendar, document import and encrypted local backups are implemented. Optional Android screen-lock protection and encrypted backup sharing to available cloud providers are implemented. Direct Drive API sync, Play Console setup, live purchase/restore QA, UMP and full physical-device QA are pending. All core features work offline in free mode; standard debug builds unlock developer Premium. No real ads or payments have been activated.
 
 ## 0.4.7 PDF presentation
 
@@ -24,7 +24,7 @@ Password-encrypted local backups use the portable [RENTBACK1 format](docs/RENTBA
 
 Free: one active property at a time (archive without deleting history, reactivate when the slot is free), unlimited checks and photos, offline basic PDFs, on-screen comparisons and signing. Personal (€4.99 one-time) is a grant for one specific property, adding extended comparative and bilingual PDF generation. Premium (€2.99/month or €24.99/year, planned 7-day trial) permits unlimited properties and all extended features. Custom templates and Google Drive are planned; encrypted local backup export is implemented for Premium, restore for all. Free signed-file import, signing, sharing and complete final PDF generation are never gated; optional bilingual output follows the plan. Historic PDFs, existing drafts, corrections and evidence are retained on downgrade. The active Free slot is stored separately from app settings, not as a purchase entitlement; legacy installs select one property deterministically. Repository checks restrict new properties and new checks, not completion of existing drafts.
 
-The native plans screen is available from the top bar. All 25 locales include the planned pricing and feature labels. The prototype entitlement provider returns Free for production and Premium for debug via the compile-time BuildConfig flag. No local purchase toggle, Play Billing SDK, real trial, payment, ad SDK or UMP is enabled. Connecting verified purchases, persisting/restoring a Personal grant's property binding and validating offline entitlements are separate pre-release work. Release remains deliberately blocked.
+The native plans screen is available from the top bar. All 25 locales include feature and purchase-status labels. Since 0.7.6, the Android Play Billing adapter is integrated; checkout is disabled unless a valid Play public license key is configured and the development override is off. Actual eligible offer prices and trial terms come from Play. Personal remains a planned tier with no checkout. Production release remains deliberately blocked; see [Premium setup and QA](docs/PREMIUM.md).
 
 ## 0.4.3 usability and PDF names
 
@@ -234,3 +234,21 @@ These are temporary operating-system URI grants, not an inbox or durable
 copy; if the provider revokes access, reopen the original file. Only the
 specific RentPDF MIME type is registered; files with generic MIME types
 can still be picked manually. The package and backup format are unchanged.
+
+
+## 0.7.6 — Premium billing boundary
+
+Google Play Billing integration, localized store-driven offers, restore and
+subscription management, signed purchase validation, pending/suspended
+purchase handling, and device-local encrypted offline proof. The first
+online check that no longer returns an active verified subscription
+returns the editor to Free without deleting data. Signing and final
+signed PDF export remain free. The local offline allowance is up to
+seven days from the last successful online client query; exact server
+subscription expiry is not available in a signed client receipt.
+No trial is fabricated locally and no production payment has been
+activated. Prices and trial availability are determined by Play.
+The Personal property-bound purchase is deferred. Platform billing
+credentials never enter portable documents or backups. The device test
+for signed PDF evidence now has an explicit Unit return so JUnit can
+execute it. See [PREMIUM.md](docs/PREMIUM.md) for console and QA requirements.

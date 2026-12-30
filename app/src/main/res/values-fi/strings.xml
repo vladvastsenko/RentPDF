@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Olen avannut ja tarkistanut kaikki liitteet.</string>
     <string name="exchange_review_failed">Asiakirjan tai osan aineistosta näyttäminen epäonnistui. Allekirjoittaminen ei ole mahdollista.</string>
     <string name="pdf_attachment_package_note">Liitteet on lueteltu tässä. Alkuperäiset tiedostot sisältyvät .rentpdf-pakettiin.</string>
+    <string name="billing_restore">Palauta ostokset</string>
+    <string name="billing_manage">Hallitse tilausta</string>
+    <string name="billing_subscribe">Tilaa</string>
+    <string name="billing_renewal">Uusitaan automaattisesti. Peruuta Google Playssa.</string>
+    <string name="billing_unavailable">Premium-tarjoukset eivät ole saatavilla. Tarkista Google Play ja yhteys, palauta sitten ostokset.</string>
+    <string name="billing_pending">Maksu odottaa vahvistusta. Premium aktivoituu vahvistuksen jälkeen.</string>
+    <string name="billing_offline">Ostoksia ei voitu tarkistaa. Yhdistä verkkoon ja palauta ostokset.</string>
+    <string name="billing_personal_planned">Ei vielä saatavilla.</string>
+    <string name="billing_offline_limit">Premium toimii offline-tilassa enintään %1$d päivää tarkistuksen jälkeen. Tarkista käyttöoikeus verkossa.</string>
 </resources>

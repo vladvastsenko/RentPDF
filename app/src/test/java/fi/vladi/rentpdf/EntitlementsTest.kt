@@ -38,13 +38,12 @@ class EntitlementsTest {
         assertTrue(premium.canCreateProperty(ids,""))
         assertTrue(Feature.entries.all{premium.permits(it,"b")})
     }
-    @Test fun coreAndSigningAreAlwaysFreeAndNoAdvertisingOrPayments(){
+    @Test fun coreAndSigningAreAlwaysFreeAndNoAdvertising(){
         listOf(free,personal,premium).forEach { grant->
             listOf(Feature.CORE,Feature.BASIC_PDF,Feature.BASIC_COMPARISON,Feature.SIGNING).forEach{assertTrue(grant.permits(it,"outside"))}
             assertFalse(grant.adsEnabled)
         }
         assertFalse(free.permits(Feature.LEASE_BUILDER));assertFalse(personal.permits(Feature.LEASE_BUILDER));assertTrue(premium.permits(Feature.LEASE_BUILDER))
-        assertFalse(BillingPlan.PAYMENTS_ENABLED)
         assertEquals(499,BillingPlan.PROPERTY_UNLOCK_EUR_CENTS)
         assertEquals(299,BillingPlan.MONTHLY_EUR_CENTS)
         assertEquals(2499,BillingPlan.YEARLY_EUR_CENTS)

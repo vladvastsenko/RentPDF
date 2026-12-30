@@ -20,7 +20,7 @@ import java.io.File
 /** The artifact contains fictional fixture data only. CI also inspects the actual PDF text. */
 @RunWith(AndroidJUnit4::class)
 class SignedPdfIntegrityTest{
-    @Test fun renderSignedComparisonWithBothSnapshotsAndEvidence()=runBlocking{
+    @Test fun renderSignedComparisonWithBothSnapshotsAndEvidence()=runBlocking<Unit>{
         val instrumentation=InstrumentationRegistry.getInstrumentation()
         val ctx=instrumentation.targetContext
         val root=File(ctx.cacheDir,"pdf-integrity-"+newId()).apply{mkdirs()}

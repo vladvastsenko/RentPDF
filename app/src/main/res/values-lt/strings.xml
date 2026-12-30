@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Atidariau ir peržiūrėjau visus priedus.</string>
     <string name="exchange_review_failed">Nepavyko parodyti dokumento arba dalies įrodymų. Pasirašyti negalima.</string>
     <string name="pdf_attachment_package_note">Čia išvardyti priedai. Jų originalūs failai yra .rentpdf pakete.</string>
+    <string name="billing_restore">Atkurti pirkinius</string>
+    <string name="billing_manage">Tvarkyti prenumeratą</string>
+    <string name="billing_subscribe">Prenumeruoti</string>
+    <string name="billing_renewal">Atnaujinama automatiškai. Atšaukti galima „Google Play“.</string>
+    <string name="billing_unavailable">Premium pasiūlymai nepasiekiami. Patikrinkite „Google Play“ ir ryšį, tada atkurkite pirkinius.</string>
+    <string name="billing_pending">Mokėjimas laukia patvirtinimo. Premium bus aktyvuota po patvirtinimo.</string>
+    <string name="billing_offline">Nepavyko patikrinti pirkinių. Prisijunkite prie interneto ir atkurkite pirkinius.</string>
+    <string name="billing_personal_planned">Dar nepasiekiama.</string>
+    <string name="billing_offline_limit">Premium veikia neprisijungus iki %1$d dienų po patikrinimo. Prisijunkite, kad patikrintumėte prieigą.</string>
 </resources>

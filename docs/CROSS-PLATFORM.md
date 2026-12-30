@@ -161,3 +161,13 @@ replace an open document. Remove only the exact reference just processed
 or dismissed. Validate untrusted input using the portable container
 contract, never trust the file name or MIME type as proof of authenticity.
 If the operating system revokes access, request the original again.
+
+### Store entitlement
+
+Use a platform-specific store adapter to produce the common feature
+entitlement; never put billing receipts, device cache, trial state or
+store offer tokens in RENTPDF/RENTBACK. Android implements a Google Play
+adapter in 0.7.6; see [Premium setup](PREMIUM.md). Future StoreKit or
+desktop implementations are not part of this change. Free review,
+signing, file return and final signed PDF export must not require store
+connectivity, a purchase, or a shared account.

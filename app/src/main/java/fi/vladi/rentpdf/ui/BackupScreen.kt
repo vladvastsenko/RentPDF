@@ -101,6 +101,7 @@ import kotlinx.coroutines.*
     }
     if(exporting)BackupPasswordDialog(l,true,{exporting=false}){password->
         exporting=false
+        if(!entitlement.permits(Feature.BACKUPS)){failed=true;message=l.s(R.string.premium);return@BackupPasswordDialog}
         if(exportMode=="folder")runWork{
             val target=requireNotNull(folder)
             val presentation=BackupPresentation.from(settingsRepo.values.first())

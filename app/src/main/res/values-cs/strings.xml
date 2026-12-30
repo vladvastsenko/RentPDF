@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Otevřel(a) jsem a zkontroloval(a) všechny přílohy.</string>
     <string name="exchange_review_failed">Dokument nebo část podkladů nelze zobrazit. Podpis není možný.</string>
     <string name="pdf_attachment_package_note">Přílohy jsou zde uvedeny. Jejich původní soubory jsou součástí balíčku .rentpdf.</string>
+    <string name="billing_restore">Obnovit nákupy</string>
+    <string name="billing_manage">Spravovat předplatné</string>
+    <string name="billing_subscribe">Předplatit</string>
+    <string name="billing_renewal">Automatické obnovení. Zrušte v Google Play.</string>
+    <string name="billing_unavailable">Nabídky Premium nejsou dostupné. Zkontrolujte Google Play a připojení a obnovte nákupy.</string>
+    <string name="billing_pending">Platba čeká na potvrzení. Premium se aktivuje po potvrzení.</string>
+    <string name="billing_offline">Nákupy nelze ověřit. Připojte se k internetu a obnovte nákupy.</string>
+    <string name="billing_personal_planned">Zatím nedostupné.</string>
+    <string name="billing_offline_limit">Premium funguje offline až %1$d dní po ověření. Připojte se k internetu a ověřte přístup.</string>
 </resources>

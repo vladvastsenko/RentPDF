@@ -15,20 +15,26 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import fi.vladi.rentpdf.billing.PlayPremiumController
 import fi.vladi.rentpdf.data.*
 import fi.vladi.rentpdf.ui.*
 import fi.vladi.rentpdf.media.PhotoStore
 import fi.vladi.rentpdf.calendar.Reminders
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 class MainActivity:AppCompatActivity(){
     companion object{private val cacheCleanupStarted=java.util.concurrent.atomic.AtomicBoolean(false)}
     private lateinit var appLock:AppLock
+    private lateinit var premium:PlayPremiumController
     private val offReceiver=object:BroadcastReceiver(){override fun onReceive(context:Context,intent:Intent){if(intent.action==Intent.ACTION_SCREEN_OFF)appLock.screenOff()}}
     override fun onStart(){super.onStart();appLock.onStart()}
+    override fun onResume(){super.onResume();premium.refresh()}
     override fun onStop(){appLock.onStop();super.onStop()}
-    override fun onDestroy(){unregisterReceiver(offReceiver);appLock.cancelAuthentication();super.onDestroy()}
+    override fun onDestroy(){unregisterReceiver(offReceiver);appLock.cancelAuthentication();premium.close();super.onDestroy()}
     private val incoming=IncomingExchangeQueue()
     private var incomingError by mutableStateOf(false)
     private fun receive(intent:Intent?){
@@ -47,12 +53,23 @@ class MainActivity:AppCompatActivity(){
             if(!incoming.restore(saved))incomingError=true
         }
         appLock=AppLock(this)
+        premium=PlayPremiumController(applicationContext)
         ContextCompat.registerReceiver(this,offReceiver,IntentFilter(Intent.ACTION_SCREEN_OFF),ContextCompat.RECEIVER_NOT_EXPORTED)
         enableEdgeToEdge()
         val repo=Repository(RentDatabase.get(this))
         val settingsRepo=SettingsRepository(applicationContext)
         val store=PhotoStore(applicationContext)
         setContent{
+            val premiumState by premium.state.collectAsStateWithLifecycle()
+            LaunchedEffect(Unit){
+                lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED){
+                    var ticks=0
+                    while(true){
+                        delay(60_000L);premium.tick()
+                        if(++ticks%30==0)premium.refresh()
+                    }
+                }
+            }
             LaunchedEffect(Unit){
                 withContext(Dispatchers.IO){
                     // Stale plaintext work directories from an interrupted backup are private and removed.
@@ -89,7 +106,11 @@ class MainActivity:AppCompatActivity(){
             MaterialTheme(colorScheme=colors){
                 val showRegularWelcome=remember{!appLock.locked}
                 ProtectionGate(appLock.locked,labels,appLock.authenticating,appLock.available(),{done->appLock.unlock(labels,done)},welcomeName=settings.name){
-                    RentApp(repo,settingsRepo,settings,labels,store,if(appLock.locked)null else incoming.first,appLock=appLock,showInitialWelcome=showRegularWelcome,consumed=incoming::consume)
+                    RentApp(repo,settingsRepo,settings,labels,store,if(appLock.locked)null else incoming.first,
+                        entitlement=premiumState.entitlement,appLock=appLock,showInitialWelcome=showRegularWelcome,
+                        premiumState=premiumState,onRestorePremium=premium::refresh,
+                        onBuyPremium={premium.buy(this@MainActivity,it)},onManagePremium={premium.manage(this@MainActivity)},
+                        consumed=incoming::consume)
                 }
             }
         }

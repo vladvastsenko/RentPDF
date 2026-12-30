@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Ik heb alle bijlagen geopend en bekeken.</string>
     <string name="exchange_review_failed">Het document of een deel van het bewijsmateriaal kon niet worden weergegeven. Ondertekenen is niet mogelijk.</string>
     <string name="pdf_attachment_package_note">De bijlagen staan hier vermeld. De originele bestanden zijn opgenomen in het .rentpdf-pakket.</string>
+    <string name="billing_restore">Aankopen herstellen</string>
+    <string name="billing_manage">Abonnement beheren</string>
+    <string name="billing_subscribe">Abonneren</string>
+    <string name="billing_renewal">Wordt automatisch verlengd. Annuleer in Google Play.</string>
+    <string name="billing_unavailable">Premium-aanbiedingen zijn niet beschikbaar. Controleer Google Play en de verbinding en herstel aankopen.</string>
+    <string name="billing_pending">Betaling wacht op bevestiging. Premium wordt na bevestiging geactiveerd.</string>
+    <string name="billing_offline">Aankopen konden niet worden geverifieerd. Maak verbinding en herstel aankopen.</string>
+    <string name="billing_personal_planned">Nog niet beschikbaar.</string>
+    <string name="billing_offline_limit">Premium werkt tot %1$d dagen na verificatie offline. Maak verbinding om toegang te verifiëren.</string>
 </resources>

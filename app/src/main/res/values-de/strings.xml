@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Ich habe alle Anhänge geöffnet und geprüft.</string>
     <string name="exchange_review_failed">Das Dokument oder Teile der Nachweise konnten nicht angezeigt werden. Eine Unterschrift ist nicht möglich.</string>
     <string name="pdf_attachment_package_note">Die Anhänge sind hier aufgelistet. Die Originaldateien sind im .rentpdf-Paket enthalten.</string>
+    <string name="billing_restore">Käufe wiederherstellen</string>
+    <string name="billing_manage">Abo verwalten</string>
+    <string name="billing_subscribe">Abonnieren</string>
+    <string name="billing_renewal">Automatische Verlängerung. In Google Play kündigen.</string>
+    <string name="billing_unavailable">Premium-Angebote sind nicht verfügbar. Prüfe Google Play und die Verbindung und stelle Käufe wieder her.</string>
+    <string name="billing_pending">Zahlung wartet auf Bestätigung. Premium wird nach Bestätigung aktiviert.</string>
+    <string name="billing_offline">Käufe konnten nicht überprüft werden. Stelle eine Verbindung her und stelle Käufe wieder her.</string>
+    <string name="billing_personal_planned">Noch nicht verfügbar.</string>
+    <string name="billing_offline_limit">Premium funktioniert nach der Prüfung bis zu %1$d Tage offline. Verbinde dich zur Zugriffsprüfung mit dem Internet.</string>
 </resources>

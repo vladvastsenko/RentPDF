@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Megnyitottam és átnéztem az összes mellékletet.</string>
     <string name="exchange_review_failed">A dokumentum vagy a bizonyítékok egy része nem jeleníthető meg. Az aláírás nem érhető el.</string>
     <string name="pdf_attachment_package_note">A mellékletek itt vannak felsorolva. Az eredeti fájlok a .rentpdf csomagban találhatók.</string>
+    <string name="billing_restore">Vásárlások visszaállítása</string>
+    <string name="billing_manage">Előfizetés kezelése</string>
+    <string name="billing_subscribe">Előfizetés</string>
+    <string name="billing_renewal">Automatikusan megújul. Lemondás a Google Playen.</string>
+    <string name="billing_unavailable">A Premium ajánlatok nem érhetők el. Ellenőrizd a Google Playt és a kapcsolatot, majd állítsd vissza a vásárlásokat.</string>
+    <string name="billing_pending">A fizetés megerősítésre vár. A Premium a megerősítés után aktiválódik.</string>
+    <string name="billing_offline">A vásárlásokat nem sikerült ellenőrizni. Csatlakozz, és állítsd vissza a vásárlásokat.</string>
+    <string name="billing_personal_planned">Még nem érhető el.</string>
+    <string name="billing_offline_limit">A Premium az ellenőrzés után legfeljebb %1$d napig működik offline. Csatlakozz a hozzáférés ellenőrzéséhez.</string>
 </resources>

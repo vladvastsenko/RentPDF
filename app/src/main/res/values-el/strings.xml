@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Έχω ανοίξει και εξετάσει όλα τα συνημμένα.</string>
     <string name="exchange_review_failed">Δεν ήταν δυνατή η εμφάνιση του εγγράφου ή μέρους των αποδεικτικών στοιχείων. Η υπογραφή δεν είναι διαθέσιμη.</string>
     <string name="pdf_attachment_package_note">Τα συνημμένα παρατίθενται εδώ. Τα αρχικά αρχεία περιλαμβάνονται στο πακέτο .rentpdf.</string>
+    <string name="billing_restore">Επαναφορά αγορών</string>
+    <string name="billing_manage">Διαχείριση συνδρομής</string>
+    <string name="billing_subscribe">Εγγραφή</string>
+    <string name="billing_renewal">Αυτόματη ανανέωση. Ακύρωση στο Google Play.</string>
+    <string name="billing_unavailable">Οι προσφορές Premium δεν είναι διαθέσιμες. Ελέγξτε το Google Play και τη σύνδεση και επαναφέρετε τις αγορές.</string>
+    <string name="billing_pending">Η πληρωμή εκκρεμεί. Το Premium ενεργοποιείται μετά την επιβεβαίωση.</string>
+    <string name="billing_offline">Δεν ήταν δυνατή η επαλήθευση αγορών. Συνδεθείτε και επαναφέρετε τις αγορές.</string>
+    <string name="billing_personal_planned">Δεν είναι ακόμη διαθέσιμο.</string>
+    <string name="billing_offline_limit">Το Premium λειτουργεί εκτός σύνδεσης έως %1$d ημέρες μετά την επαλήθευση. Συνδεθείτε για επαλήθευση πρόσβασης.</string>
 </resources>

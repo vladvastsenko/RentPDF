@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Am deschis și verificat toate anexele.</string>
     <string name="exchange_review_failed">Documentul sau o parte din dovezi nu au putut fi afișate. Semnarea nu este posibilă.</string>
     <string name="pdf_attachment_package_note">Anexele sunt enumerate aici. Fișierele originale sunt incluse în pachetul .rentpdf.</string>
+    <string name="billing_restore">Restabilește achizițiile</string>
+    <string name="billing_manage">Gestionează abonamentul</string>
+    <string name="billing_subscribe">Abonează-te</string>
+    <string name="billing_renewal">Reînnoire automată. Anulează în Google Play.</string>
+    <string name="billing_unavailable">Ofertele Premium nu sunt disponibile. Verifică Google Play și conexiunea, apoi restabilește achizițiile.</string>
+    <string name="billing_pending">Plata așteaptă confirmarea. Premium se activează după confirmare.</string>
+    <string name="billing_offline">Achizițiile nu au putut fi verificate. Conectează-te și restabilește achizițiile.</string>
+    <string name="billing_personal_planned">Nu este încă disponibil.</string>
+    <string name="billing_offline_limit">Premium funcționează offline până la %1$d zile după verificare. Conectează-te pentru a verifica accesul.</string>
 </resources>

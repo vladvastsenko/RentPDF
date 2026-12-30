@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">I have opened and reviewed all attachments.</string>
     <string name="exchange_review_failed">The document or some evidence could not be displayed. Signing is unavailable.</string>
     <string name="pdf_attachment_package_note">Attachments are listed here. Their original files are included in the .rentpdf package.</string>
+    <string name="billing_restore">Restore purchases</string>
+    <string name="billing_manage">Manage subscription</string>
+    <string name="billing_subscribe">Subscribe</string>
+    <string name="billing_renewal">Renews automatically. Cancel in Google Play.</string>
+    <string name="billing_unavailable">Premium offers are unavailable. Check Google Play and your connection, then restore purchases.</string>
+    <string name="billing_pending">Payment is pending. Premium becomes active after confirmation.</string>
+    <string name="billing_offline">Unable to verify purchases now. Reconnect and restore purchases.</string>
+    <string name="billing_personal_planned">Not available yet.</string>
+    <string name="billing_offline_limit">Premium works offline for up to %1$d days after verification. Reconnect to verify access.</string>
 </resources>

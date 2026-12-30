@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import fi.vladi.rentpdf.BuildConfig
 import fi.vladi.rentpdf.R
 import fi.vladi.rentpdf.data.*
+import fi.vladi.rentpdf.billing.PremiumUiState
 import fi.vladi.rentpdf.media.PhotoStore
 import fi.vladi.rentpdf.media.PhotoMark
 import kotlinx.coroutines.*
@@ -54,7 +55,7 @@ import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:Labels,store:PhotoStore,incoming:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),appLock:fi.vladi.rentpdf.security.AppLock?=null,showInitialWelcome:Boolean=true,consumed:(Uri)->Unit={}){
+fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:Labels,store:PhotoStore,incoming:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),appLock:fi.vladi.rentpdf.security.AppLock?=null,showInitialWelcome:Boolean=true,premiumState:PremiumUiState=PremiumUiState(entitlement),onRestorePremium:()->Unit={},onBuyPremium:(String)->Unit={},onManagePremium:()->Unit={},consumed:(Uri)->Unit={}){
     val properties by repo.dao.properties().collectAsStateWithLifecycle(initialValue=emptyList())
     val inspections by repo.dao.inspections().collectAsStateWithLifecycle(initialValue=emptyList())
     val templates by repo.dao.inspectionTemplates().collectAsStateWithLifecycle(initialValue=emptyList())
@@ -213,7 +214,7 @@ fun RentApp(repo:Repository,settingsRepo:SettingsRepository,settings:Settings,l:
                         else CompareScreen(l,before,after,store,entitlement.permits(Feature.EXTENDED_COMPARISON,after.inspection.propertyId)){page="compare_pdf"}
                     }
                     "settings"->SettingsScreen(l,settings,entitlement,appLock,{page="backup"},{page="pdf_profile"}){value->act{settingsRepo.save(value)}}
-                    "plans"->PlansScreen(l,entitlement)
+                    "plans"->PlansScreen(l,premiumState,onRestorePremium,onBuyPremium,onManagePremium)
                     "exchange","lease"->key(page){ExchangeScreen(l,repo,store,settings,if(page=="lease")null else exchangeSource,incoming,entitlement,consumed,leaseMode=page=="lease",properties=properties,onPlans={showPlans()}){busy=it}}
                     "documents"->DocumentsScreen(l,repo,properties,documentsProperty){busy=it}
                     "calendar"->CalendarScreen(l,repo,settingsRepo,settings,properties,inspections){inspectionId=it;page="inspection"}

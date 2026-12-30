@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Я открыл и просмотрел все вложения.</string>
     <string name="exchange_review_failed">Не удалось отобразить документ или часть материалов. Подписание недоступно.</string>
     <string name="pdf_attachment_package_note">Здесь перечислены вложения. Их исходные файлы находятся в пакете .rentpdf.</string>
+    <string name="billing_restore">Восстановить покупки</string>
+    <string name="billing_manage">Управление подпиской</string>
+    <string name="billing_subscribe">Подписаться</string>
+    <string name="billing_renewal">Автоматическое продление. Отменить можно в Google Play.</string>
+    <string name="billing_unavailable">Предложения Premium недоступны. Проверьте Google Play и интернет, затем восстановите покупки.</string>
+    <string name="billing_pending">Платёж ожидает подтверждения. Premium активируется после подтверждения.</string>
+    <string name="billing_offline">Не удалось проверить покупки. Подключитесь к интернету и восстановите покупки.</string>
+    <string name="billing_personal_planned">Пока недоступно.</string>
+    <string name="billing_offline_limit">Premium работает без интернета до %1$d дней после проверки. Подключитесь к интернету для проверки доступа.</string>
 </resources>

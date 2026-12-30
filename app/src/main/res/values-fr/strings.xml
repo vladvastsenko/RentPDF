@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Je confirme avoir ouvert et examiné toutes les pièces jointes.</string>
     <string name="exchange_review_failed">Le document ou certains éléments de preuve ne peuvent pas être affichés. La signature est indisponible.</string>
     <string name="pdf_attachment_package_note">Les pièces jointes sont listées ici. Leurs fichiers originaux sont inclus dans le paquet .rentpdf.</string>
+    <string name="billing_restore">Restaurer les achats</string>
+    <string name="billing_manage">Gérer l’abonnement</string>
+    <string name="billing_subscribe">S’abonner</string>
+    <string name="billing_renewal">Renouvellement automatique. Annulation dans Google Play.</string>
+    <string name="billing_unavailable">Les offres Premium sont indisponibles. Vérifiez Google Play et la connexion, puis restaurez les achats.</string>
+    <string name="billing_pending">Paiement en attente de confirmation. Premium sera activé après confirmation.</string>
+    <string name="billing_offline">Impossible de vérifier les achats. Reconnectez-vous et restaurez les achats.</string>
+    <string name="billing_personal_planned">Pas encore disponible.</string>
+    <string name="billing_offline_limit">Premium fonctionne hors ligne jusqu’à %1$d jours après vérification. Reconnectez-vous pour vérifier l’accès.</string>
 </resources>

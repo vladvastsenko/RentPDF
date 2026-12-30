@@ -367,4 +367,13 @@
     <string name="exchange_review_attachments">Olen avanud ja üle vaadanud kõik manused.</string>
     <string name="exchange_review_failed">Dokumenti või osa tõenditest ei saanud kuvada. Allkirjastamine ei ole võimalik.</string>
     <string name="pdf_attachment_package_note">Manused on siin loetletud. Nende algfailid sisalduvad .rentpdf-paketis.</string>
+    <string name="billing_restore">Taasta ostud</string>
+    <string name="billing_manage">Halda tellimust</string>
+    <string name="billing_subscribe">Telli</string>
+    <string name="billing_renewal">Pikeneb automaatselt. Tühista Google Plays.</string>
+    <string name="billing_unavailable">Premiumi pakkumised pole saadaval. Kontrolli Google Playd ja ühendust, seejärel taasta ostud.</string>
+    <string name="billing_pending">Makse ootab kinnitust. Premium aktiveerub pärast kinnitamist.</string>
+    <string name="billing_offline">Oste ei saanud kontrollida. Ühendu internetiga ja taasta ostud.</string>
+    <string name="billing_personal_planned">Pole veel saadaval.</string>
+    <string name="billing_offline_limit">Premium töötab võrguühenduseta kuni %1$d päeva pärast kontrollimist. Juurdepääsu kontrollimiseks loo võrguühendus.</string>
 </resources>
