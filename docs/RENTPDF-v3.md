@@ -168,3 +168,20 @@ its local participant reservation from an imported own-tag decision only if
 consistent with any existing reservation; a mismatching participant is
 rejected. Filename codes are a usability aid only; canonical document and
 participant UUIDs are authoritative.
+
+
+## Verified Android file delivery and lease review (0.7.11)
+
+The v3 wire format is unchanged. Android keeps a lease editor scoped to
+the saved document and content hash; invalid intermediate fields and
+unsaved text may survive activity recreation, but stale edits are not
+applied to a different revision. The editor displays the frozen named
+parties separately from the participant/signature list. It does not update
+the property's master record.
+
+A system file-picker save writes an already-generated .rentpdf copy to
+a new empty destination, then verifies the saved byte count and SHA-256.
+The local shared status is updated only after verified save or a successful
+share-chooser handoff; neither status proves that a recipient received or
+read the document. These rules can be implemented with each platform's
+native file APIs, without changing signatures or portable fields.

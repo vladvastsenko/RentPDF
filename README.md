@@ -315,3 +315,29 @@ or conflicting imports. Signed exchange packages retain their original
 bytes in the separate nested-package regression. RENTBACK v1-v4 and
 RENTPDF v1-v3 are unchanged. Purchase grants, identity bindings, private
 security settings and provider permissions remain device-specific.
+
+
+## 0.7.11 — lease editor and verified signing-file delivery
+
+Keep the selected property snapshot and unsaved (including temporarily
+invalid) lease fields through activity recreation or a temporary protection
+gate. An existing editor is scoped to the saved slot and content hash; it
+cannot apply a stale draft to another revision. Keep terms open after a
+failed save. Show the frozen property and named contractual parties while
+editing and reviewing the lease, separately from the list of signers.
+The property itself is not changed.
+
+Reuse the verified file-delivery routine for saving .rentpdf copies.
+A cancelled or failed save does not mark a document as shared; a successful
+save requires byte-count and SHA-256 read-back. A successful share chooser
+handoff is not proof of receipt. Providers that cannot support read-back
+cannot report a verified save.
+
+New instrumentation checks unsaved and invalid form values after saved-state
+restoration, Premium transitions, encrypted directed invitations exchanged
+by two isolated installations, wrong passwords, one role per installation,
+identical signed terms, repeat imports, retained signed revisions and
+Premium-only revision creation. The synthetic multi-page lease PDF is
+also extracted in CI and checked for all 120 clause markers, named parties,
+amounts, contacts and attachment reference. No legal jurisdiction-specific
+terms are generated, no schema or billing changes, no actual iOS device test.

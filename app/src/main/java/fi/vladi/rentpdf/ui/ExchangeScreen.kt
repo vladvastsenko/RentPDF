@@ -19,6 +19,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.window.Dialog
@@ -83,6 +85,13 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         documentCode,partyCode,"r"+s.revision,if(encrypted)safe(this.s(R.string.exchange_password),20)else null
     ).filter{it.isNotBlank()}.joinToString("_")+".rentpdf"
 }
+private val NewLeasePropertySaver=listSaver<Property?,String>(
+    save={p->p?.let{listOf(it.id,it.name,it.address,it.type,it.area,it.owner,it.tenant,it.contact,it.leaseStart,it.leaseEnd,it.deposit,it.currency)}.orEmpty()},
+    restore={if(it.isEmpty())null else Property(it[0],it[1],it[2],it[3],it[4],it[5],it[6],it[7],it[8],it[9],it[10],it[11])}
+)
+private fun Labels.leaseHeader(name:String,address:String,owner:String,tenant:String)=listOf(
+    s(R.string.properties) to name,s(R.string.address) to address,s(R.string.owner) to owner,s(R.string.tenant) to tenant)
+
 @Composable fun ExchangeScreen(l:Labels,repo:Repository,photos:PhotoStore,settings:Settings,sourceId:String?,incomingUri:Uri?=null,entitlement:Entitlement=PrototypeEntitlements.current(),consumed:(Uri)->Unit={},leaseMode:Boolean=false,properties:List<Property> = emptyList(),onPlans:()->Unit={},onBusyChange:(Boolean)->Unit={}){
     val ctx=LocalContext.current;val scope=rememberCoroutineScope()
     val store=remember{ExchangeStore(ctx.applicationContext)}
@@ -106,8 +115,12 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
     var exportTarget by remember{mutableStateOf<String?>(null)}
     var exportChoice by remember{mutableStateOf<Pair<String,String?>?>(null)}
     var pendingExport by rememberSaveable{mutableStateOf<String?>(null)}
-    var chooseProperty by remember{mutableStateOf(false)}
-    var newLeaseProperty by remember{mutableStateOf<Property?>(null)}
+    var pendingExportSlot by rememberSaveable{mutableStateOf<String?>(null)}
+    var pendingSaveUri by rememberSaveable{mutableStateOf<Uri?>(null)}
+    var chooseProperty by rememberSaveable{mutableStateOf(false)}
+    var newLeaseProperty by rememberSaveable(stateSaver=NewLeasePropertySaver){mutableStateOf<Property?>(null)}
+    var editingLeaseKey by rememberSaveable{mutableStateOf<String?>(null)}
+    val leaseEditors=rememberSaveableStateHolder()
     var photoFor by rememberSaveable{mutableStateOf<String?>(null)}
     var recordPhotoFor by rememberSaveable{mutableStateOf(false)}
     var capturePath by rememberSaveable{mutableStateOf("")}
@@ -130,14 +143,14 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             closeCurrent();slot=id;session=opened;opened=null;integrity=true;stamp++
         }finally{opened?.close()}
     }
-    fun mutate(material:Boolean=true,block:(PortableSession)->Unit){
+    fun mutate(material:Boolean=true,onSuccess:()->Unit={},block:(PortableSession)->Unit){
         val id=slot?:return;val old=session;val grant=entitlement
         runWork{
             // Work on a validated private copy. Publish only after successful atomic save.
             var next:PortableSession?=null
             try{
                 withContext(Dispatchers.IO){val s=store.open(id);next=s;check(!material||s.lease==null||grant.permits(Feature.LEASE_BUILDER));block(s);store.save(id,s)}
-                old?.close();session=next;next=null;integrity=true;stamp++;pdf=null;incomingPdf=null;refresh()
+                old?.close();session=next;next=null;integrity=true;stamp++;pdf=null;incomingPdf=null;onSuccess();refresh()
             }catch(e:Exception){
                 // Reopen the current state if the review or saved copy went stale.
                 if(e is StaleSavedCopy||e is ReviewChanged){open(id);refresh()}
@@ -173,23 +186,36 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         }
     }
     val importLauncher=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()){uri->uri?.let{importUri(it)}}
+    fun pendingFile(path:String?):File?=runCatching{
+        val f=File(requireNotNull(path)).canonicalFile
+        val root=File(ctx.cacheDir,"exchange-out").canonicalFile
+        f.takeIf{it.extension=="rentpdf"&&it.parentFile?.parentFile==root&&isUuid(it.parentFile!!.name)}
+    }.getOrNull()
     val exportLauncher=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(Container.MIME)){uri->
-        val path=pendingExport;pendingExport=null
-        if(uri!=null&&path!=null)runWork{withContext(Dispatchers.IO){requireNotNull(ctx.contentResolver.openOutputStream(uri)).use{out->File(path).inputStream().use{it.copyTo(out)}}}}
+        if(uri==null){
+            pendingFile(pendingExport)?.parentFile?.deleteRecursively()
+            pendingExport=null;pendingExportSlot=null;pendingSaveUri=null
+        }else pendingSaveUri=uri
     }
     fun export(mode:String,target:String?=null,password:String?=null){
         val id=slot?:return
-        if(session==null)return
+        if(session==null||pendingExport!=null)return
         runWork{
             val frozen=withContext(Dispatchers.IO){
                 store.shareCopy(id,target,password){copy,destination->l.exchangeName(copy,destination,password!=null)}
-                    .also{store.markShared(id)}
             }
-            open(id);refresh()
-            if(mode=="save"){pendingExport=frozen.path;exportLauncher.launch(frozen.name)}
-            else{
-                val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".files",frozen)
-                ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type=Container.MIME;putExtra(Intent.EXTRA_STREAM,uri);putExtra(Intent.EXTRA_SUBJECT,frozen.nameWithoutExtension);clipData=android.content.ClipData.newRawUri(frozen.name,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},l.s(R.string.share)))
+            if(mode=="save"){
+                pendingExport=frozen.path;pendingExportSlot=id
+                try{exportLauncher.launch(frozen.name)}
+                catch(t:Throwable){pendingExport=null;pendingExportSlot=null;frozen.parentFile?.deleteRecursively();throw t}
+            }else{
+                try{
+                    val uri=FileProvider.getUriForFile(ctx,ctx.packageName+".files",frozen)
+                    ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply{type=Container.MIME;putExtra(Intent.EXTRA_STREAM,uri);putExtra(Intent.EXTRA_SUBJECT,frozen.nameWithoutExtension);clipData=android.content.ClipData.newRawUri(frozen.name,uri);addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)},l.s(R.string.share)))
+                }catch(t:Throwable){frozen.parentFile?.deleteRecursively();throw t}
+                // The chooser only confirms handoff, not receipt by the participant.
+                withContext(Dispatchers.IO){store.markShared(id)}
+                open(id);refresh()
             }
         }
     }
@@ -238,6 +264,29 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
         }
     }
     val locked=LocalProtectionLocked.current
+    // A result may arrive while Activity recreation is reopening the saved slot.
+    // Wait for that work (and any biometric unlock) instead of dropping the result.
+    LaunchedEffect(pendingSaveUri,busy,locked){
+        val destination=pendingSaveUri
+        if(destination!=null&&!busy&&!locked){
+            val file=pendingFile(pendingExport)
+            val id=pendingExportSlot
+            pendingSaveUri=null;pendingExport=null;pendingExportSlot=null
+            runWork{
+                try{
+                    requireNotNull(file);requireNotNull(id)
+                    withContext(Dispatchers.IO){
+                        VerifiedFileDelivery.writeNew(file,
+                            {requireNotNull(ctx.contentResolver.openInputStream(destination))},
+                            {requireNotNull(ctx.contentResolver.openOutputStream(destination,"w"))})
+                        store.markShared(id)
+                    }
+                    if(slot==id)open(id)
+                    refresh()
+                }finally{withContext(NonCancellable+Dispatchers.IO){file?.parentFile?.deleteRecursively()}}
+            }
+        }
+    }
     // Restore a staged conflict after Activity recreation. Never persist its password.
     LaunchedEffect(conflictUri,conflict,busy,passwordUri,locked){
         val retry=conflictUri
@@ -288,11 +337,44 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             }
         },confirmButton={},dismissButton={TextButton(onClick={exportChoice=null}){Text(l.s(R.string.cancel))}})
     }
-    if(!locked&&chooseProperty)LeasePropertyPicker(l,properties,{chooseProperty=false}){p->chooseProperty=false;newLeaseProperty=p}
-    if(!locked)newLeaseProperty?.let{p->LeaseEditor(l,LeaseTerms.from(p),{newLeaseProperty=null},entitlement.permits(Feature.LEASE_BUILDER)){terms->
-        newLeaseProperty=null
-        runWork{open(withContext(Dispatchers.IO){store.createLease(p,terms,entitlement,photos)});refresh()}
-    }}
+    if(!locked&&chooseProperty)LeasePropertyPicker(l,properties,{chooseProperty=false}){p->chooseProperty=false;error=false;newLeaseProperty=p}
+    if(!locked)newLeaseProperty?.let{p->
+        val key="new-lease:"+p.id
+        leaseEditors.SaveableStateProvider(key){
+            fun close(){newLeaseProperty=null;leaseEditors.removeState(key)}
+            LeaseEditor(l,LeaseTerms.from(p),::close,entitlement.permits(Feature.LEASE_BUILDER),busy,
+                l.leaseHeader(p.name,p.address,p.owner,p.tenant),error){terms->
+                runWork{
+                    val id=withContext(Dispatchers.IO){store.createLease(p,terms,entitlement,photos)}
+                    close();open(id);refresh()
+                }
+            }
+        }
+    }
+    // Outside key(stamp): reopening the same revision after rotation must
+    // restore its unsaved text, but a different revision must never inherit it.
+    val editSession=session
+    val currentEditKey=editSession?.let{s->slot?.let{"edit-lease:$it:${s.hash}"}}
+    LaunchedEffect(currentEditKey,busy){
+        if(!busy&&currentEditKey!=null&&editingLeaseKey!=null&&editingLeaseKey!=currentEditKey){
+            editingLeaseKey?.let(leaseEditors::removeState);editingLeaseKey=null
+        }
+    }
+    if(!locked&&editSession!=null&&currentEditKey!=null&&editingLeaseKey==currentEditKey){
+        editSession.lease?.let{terms->
+            leaseEditors.SaveableStateProvider(currentEditKey){
+                val i=editSession.current.inspection
+                fun close(){editingLeaseKey=null;leaseEditors.removeState(currentEditKey)}
+                LeaseEditor(l,terms,::close,editSession.editable&&entitlement.permits(Feature.LEASE_BUILDER),busy,
+                    l.leaseHeader(i.propertyName,i.address,i.owner,i.tenant),error){value->
+                    mutate(onSuccess=::close){copy->
+                        if(copy.hash!=editSession.hash)throw StaleSavedCopy()
+                        copy.putLease(value,entitlement)
+                    }
+                }
+            }
+        }
+    }
     Column(Modifier.fillMaxSize()){
         if(busy)LinearProgressIndicator(Modifier.fillMaxWidth())
         if(error)Text(l.s(R.string.exchange_error),color=MaterialTheme.colorScheme.error)
@@ -339,7 +421,6 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
             var roomAction by remember{mutableStateOf<Pair<String,InspectionRoom?>?>(null)}
             var addingItem by remember{mutableStateOf<String?>(null)}
             var removal by remember{mutableStateOf<Pair<Int,(PortableSession)->Unit>?>(null)}
-            var editingLease by remember{mutableStateOf(false)}
             val current=s.current
             val lease=s.lease
             val mayEdit=s.editable&&(lease==null||entitlement.permits(Feature.LEASE_BUILDER))
@@ -362,9 +443,9 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                     integrity?.let{Text(l.s(if(it)R.string.document_integrity_ok else R.string.document_integrity_failed),color=if(it)MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)}
                 }
                 if(lease!=null)item{
-                    Text(current.inspection.address,style=MaterialTheme.typography.titleMedium)
+                    l.leaseHeader(current.inspection.propertyName,current.inspection.address,current.inspection.owner,current.inspection.tenant).filter{it.second.isNotBlank()}.forEach{(field,value)->Text(field,style=MaterialTheme.typography.labelMedium);Text(value)}
                     l.leaseLines(lease).forEach{(field,value)->Text(field,style=MaterialTheme.typography.labelMedium);Text(value);Spacer(Modifier.height(6.dp))}
-                    if(mayEdit)OutlinedButton(enabled=!busy,onClick={editingLease=true},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.edit))}
+                    if(mayEdit)OutlinedButton(enabled=!busy,onClick={error=false;editingLeaseKey=currentEditKey},modifier=Modifier.fillMaxWidth()){Text(l.s(R.string.edit))}
                 }
                 item{
                     Text(l.s(R.string.exchange_participants),style=MaterialTheme.typography.titleLarge)
@@ -520,7 +601,6 @@ internal fun Labels.exchangeName(s:PortableSession,target:String?=null,encrypted
                 }
                 }
             }
-            if(editingLease&&lease!=null)LeaseEditor(l,lease,{editingLease=false},mayEdit){value->editingLease=false;mutate{it.putLease(value,entitlement)}}
             editingRecord?.let{r->RecordDialog(l,r,photos,r.valueCurrency,{editingRecord=null}){value->editingRecord=null;mutate{it.putRecord(value)}}}
             editingPhoto?.let{p->PhotoEditor(l,s.file(p.original),p.marks,{editingPhoto=null}){marks->editingPhoto=null;mutate{it.annotatePhoto(p.id,marks)}}}
             if(adding)PartyDialog(l,{adding=false},mayEdit){name,role,custom->adding=false;mutate{it.addParty(name,role,custom)}}

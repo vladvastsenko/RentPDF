@@ -245,4 +245,67 @@ class MultiParticipantExchangeTest{
             a.open(slot).useSession{assertEquals(DocumentStatus.REJECTED,it.status)}
         }finally{root.deleteRecursively()}
     }
+    @Test fun leaseAcrossIndependentInstallationsPreservesAllTermsInFinalPdf()=runBlocking<Unit>{
+        val root=File(ctx.cacheDir,"lease-multi-"+newId()).apply{mkdirs()}
+        val a=Installation(File(root,"landlord"),"landlord").store(ctx)
+        val b=Installation(File(root,"tenant"),"tenant").store(ctx)
+        val free=Entitlement(Plan.FREE);val premium=Entitlement(Plan.PREMIUM)
+        try{
+            val p=Property(name="Synthetic lease",address="LEASEADDRESSALPHA 12",owner="LANDLORDALPHA",tenant="TENANTOMEGA")
+            val body=(1..120).joinToString("\n"){i->"CLAUSE"+i.toString().padStart(3,'0')+"MARK — Synthetic content agreed by both fictional parties."}
+            val terms=LeaseTerms(propertyType="APARTMENTALPHA",area="45 m2",ownerContact="OWNERCONTACTALPHA",tenantContact="TENANTCONTACTOMEGA",
+                start="2027-01-01",end="2027-12-31",rent="875.50",currency="EUR",deposit="1200.00",
+                payment="PAYMENTALPHA",utilities="UTILITYOMEGA",termination="TERMINATIONALPHA",terms=body)
+            assertThrows(IllegalStateException::class.java){a.createLease(p,terms,free,PhotoStore(ctx))}
+            val slot=a.createLease(p,terms,premium,PhotoStore(ctx))
+            val ids=a.open(slot).useSession{s->
+                s.addAttachment("LEASEATTACHMENT.txt","text/plain","Synthetic evidence".byteInputStream())
+                s.prepare();a.save(slot,s)
+                s.parties.map{it.id("id")}
+            }
+            a.decide(slot,ids[0])
+            val hash=a.open(slot).useSession{s->assertFalse(s.canDecide(ids[1]));s.hash}
+            val password="LeaseSynthetic-ÄΩ-12345"
+            val invite=a.export(slot,ids[1],password)
+            assertFalse(invite.first.contains(p.address));assertFalse(invite.first.contains(p.tenant))
+            assertThrows(PasswordRequired::class.java){b.accept(invite.second)}
+            assertTrue(runCatching{b.accept(invite.second,"wrong-password")}.isFailure)
+            assertTrue(b.list().isEmpty())
+            val recipient=b.accept(invite.second,password)
+            b.open(recipient).useSession{s->
+                assertEquals(terms,s.lease);assertEquals(hash,s.hash)
+                assertFalse(s.canDecide(ids[0]));assertTrue(s.canDecide(ids[1]))
+                assertThrows(IllegalStateException::class.java){s.putLease(terms.copy(rent="999"),free)}
+                assertEquals("Synthetic evidence",s.file(s.document.getJSONArray("attachments").getJSONObject(0).text("path")).readText())
+            }
+            assertTrue(free.permits(Feature.SIGNING))
+            b.decide(recipient,ids[1])
+            val returned=b.export(recipient).second
+            assertEquals(slot,a.accept(returned));assertEquals(slot,a.accept(returned))
+            a.open(slot).useSession{s->
+                assertTrue(s.allSigned);assertEquals(terms,s.lease);assertEquals(hash,s.contentHash())
+                assertEquals(2,s.signed.map{it.text("deviceTag")}.distinct().size)
+                val decisions=Canonical.encode(s.decisions)
+                val pdf=finalPdf(ctx,s,PdfOptions("en","fi","A4",4))
+                try{
+                    PdfRenderer(ParcelFileDescriptor.open(pdf,ParcelFileDescriptor.MODE_READ_ONLY)).use{assertTrue(it.pageCount>=3)}
+                    assertArrayEquals(decisions,Canonical.encode(s.decisions));assertEquals(hash,s.contentHash())
+                    a.save(slot,s)
+                    // Synthetic fixture only; CI extracts and checks the actual multi-page PDF.
+                    val sample=pdf.readBytes();require(sample.size<=1024*1024)
+                    val chunks=android.util.Base64.encodeToString(sample,android.util.Base64.NO_WRAP).chunked(2500)
+                    android.util.Log.i("RentPDF-QA","SAMPLE_BEGIN ${chunks.size} ${Canonical.hash(sample)}")
+                    chunks.forEachIndexed{index,chunk->android.util.Log.i("RentPDF-QA","SAMPLE_PART $index $chunk");Thread.sleep(4)}
+                    android.util.Log.i("RentPDF-QA","SAMPLE_END")
+                }finally{pdf.parentFile?.deleteRecursively()}
+            }
+            assertEquals(recipient,b.accept(a.export(slot).second))
+            b.open(recipient).useSession{assertTrue(it.allSigned);assertEquals(terms,it.lease)}
+            assertThrows(IllegalStateException::class.java){a.newRevision(slot,free)}
+            val revision=a.newRevision(slot,premium)
+            a.open(revision).useSession{s->assertTrue(s.signed.isEmpty());assertEquals(terms,s.lease);assertNotEquals(hash,s.hash)}
+            a.open(slot).useSession{s->assertTrue(s.allSigned);assertEquals(hash,s.hash)}
+        }finally{root.deleteRecursively()}
+    }
+
 }

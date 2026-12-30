@@ -66,6 +66,8 @@ jobs:
             python3 scripts/extract-pdf-sample.py "$(find app/build/outputs/androidTest-results/connected -name '*PdfPresentationTest-renderAllLanguagesAndProfessionalComparisonSample.txt' -print -quit)" app/build/outputs/RentPDF-layout-sample.pdf || echo '::warning::Synthetic PDF sample could not be exported'
             python3 scripts/extract-pdf-sample.py "$(find app/build/outputs/androidTest-results/connected -name '*SignedPdfIntegrityTest-renderSignedComparisonWithBothSnapshotsAndEvidence.txt' -print -quit)" app/build/outputs/RentPDF-signed-sample.pdf
             python3 scripts/check-signed-pdf.py app/build/outputs/RentPDF-signed-sample.pdf
+            python3 scripts/extract-pdf-sample.py "$(find app/build/outputs/androidTest-results/connected -name '*MultiParticipantExchangeTest-leaseAcrossIndependentInstallationsPreservesAllTermsInFinalPdf.txt' -print -quit)" app/build/outputs/RentPDF-lease-sample.pdf
+            python3 scripts/check-lease-pdf.py app/build/outputs/RentPDF-lease-sample.pdf
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -75,4 +77,5 @@ jobs:
             app/build/reports/androidTests/connected/**
             app/build/outputs/RentPDF-layout-sample.pdf
             app/build/outputs/RentPDF-signed-sample.pdf
+            app/build/outputs/RentPDF-lease-sample.pdf
           if-no-files-found: warn
